@@ -9,10 +9,14 @@ import org.springframework.ui.Model;
 public class controller {
 
 
-    @Autowired
+
     private SensorService sensorService;
 
-    @GetMapping("/data")
+    public controller(SensorService sensorService) {
+        this.sensorService = sensorService;
+    }
+
+    @GetMapping()
     public String showData(Model model){
         // Get the latest distance from the serial reader service
         String latestDistance = sensorService.getLatestDistance();
