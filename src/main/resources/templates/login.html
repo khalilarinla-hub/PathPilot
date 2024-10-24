@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <style>
+    /* General reset for margin and padding */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Body styling */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    /* Container for centering content */
+    .container {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      padding: 20px;
+      width: 400px;
+    }
+
+    /* Form container styling */
+    .form-container {
+      padding: 20px;
+    }
+
+    /* Heading styling */
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    /* Label styling */
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    /* Input field styling */
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+
+    /* Button styling */
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #5cb85c;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    /* Button hover effect */
+    button:hover {
+      background-color: #4cae4c;
+    }
+
+    /* Error and logout message styling */
+    .error-message, .logout-message {
+      background-color: #f8d7da;
+      color: #721c24;
+      padding: 10px;
+      border: 1px solid #f5c6cb;
+      border-radius: 4px;
+      margin-bottom: 15px;
+    }
+
+    .logout-message {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    /* Footer link styling */
+    .form-footer {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .form-footer a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    .form-footer a:hover {
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+
+<body>
+<div class="container">
+  <div class="form-container">
+
+    <div th:if="${param.error}">
+      <div class="error-message">
+        <p>Invalid Username or Password</p>
+      </div>
+    </div>
+
+    <div th:if="${param.logout}">
+      <div class="logout-message">
+        <p>Logout Successful!</p>
+      </div>
+    </div>
+
+    <h2>Login</h2>
+    <form th:action="@{/login}" method="post" role="form" th:object="${user}">
+
+      <label for="username">Username:</label>
+      <input th:field="*{username}" type="text" id="username" name="username"
+             placeholder="Enter your Username" required>
+
+      <label for="password">Password:</label>
+      <input th:field="*{password}" type="password" id="password" name="password"
+             placeholder="Enter your Password" required>
+
+      <button type="submit">Login</button>
+    </form>
+    <p class="form-footer">Don't have an account? <a th:href="@{/register}">Register</a>here.</p>
+  </div>
+</div>
+</body>
+
+</html>
