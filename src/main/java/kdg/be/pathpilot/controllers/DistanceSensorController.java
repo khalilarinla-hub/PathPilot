@@ -1,22 +1,22 @@
-package kdg.be.pathpilot;
+package kdg.be.pathpilot.controllers;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import kdg.be.pathpilot.service.SensorService;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.ui.Model;
 
 @Controller
-public class controller {
+public class DistanceSensorController {
 
 
 
     private SensorService sensorService;
 
-    public controller(SensorService sensorService) {
+    public DistanceSensorController(SensorService sensorService) {
         this.sensorService = sensorService;
     }
 
-    @GetMapping()
+    @GetMapping("/distance")
     public String showData(Model model){
         // Get the latest distance from the serial reader service
         String latestDistance = sensorService.getLatestDistance();
