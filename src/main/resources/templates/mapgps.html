@@ -21,58 +21,54 @@
   </style>
 </head>
 <body>
-<h1>GPS Track</h1>
-
+<h1>GPS Tracker: Antwerp</h1>
+<!-- The map container -->
 <div id="map"></div>
-
 <button onclick="updateLocation()">Update</button>
 
 <script>
   let map;
   let marker;
 
-  // deafult map
+  //deafult map function
   function initMap() {
+    // deafu
     const initialLocation = [
-      /*[[${latitude}]]*/ 51.2194,  //antwerp cordinates
-      /*[[${longitude}]]*/ 4.4025
+      /*[[${latitude}]]*/ 51.2194,  // Latitude (default to Antwerp)
+      /*[[${longitude}]]*/ 4.4025   // Longitude (default to Antwerp)
+    ];
 
-    // map object -> antwerp
+    // Create the map object and set its view to Antwerp, Belgium
     map = L.map('map').setView(initialLocation, 13);
 
-    // osm tiles
+    // Add OpenStreetMap tiles to the map
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
 
-    // initial location
+    // Add a marker at the initial location
     marker = L.marker(initialLocation).addTo(map);
 
-    // update 5 sec
+    // Fetch updated location every 5 seconds
     setInterval(fetchLocation, 5000);
   }
 
-  // latest location
+  // Fetch the latest location from the server
   async function fetchLocation() {
     const response = await fetch('/location');
     const data = await response.json();
     const { latitude: lat, longitude: lng } = data;
 
-    // latest cordinates
+    // Update marker position with the latest coordinates
     const newLocation = [lat, lng];
     marker.setLatLng(newLocation);
 
-    // new location
+    // Move the map to the new location
     map.setView(newLocation, 13);
   }
 
-  // update on click
-  function updateLocation() {
-    fetchLocation();
-  }
-
-  //  initialize map
+  // Initialize the map when the page is loaded
   window.onload = initMap;
 </script>
 </body>
