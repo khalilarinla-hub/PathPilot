@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPS</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    #container {
+      display: flex;
+    }
+    #map {
+      height: 50vh;
+      width: 50%;
+    }
+    #content {
+      width: 50%;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+<h1>GPS Track</h1>
+
+<div id="map"></div>
+
+<button onclick="updateLocation()">Update</button>
+
+<script>
+  let map;
+  let marker;
+
+  // deafult map
+  function initMap() {
+    const initialLocation = [
+      /*[[${latitude}]]*/ 51.2194,  //antwerp cordinates
+      /*[[${longitude}]]*/ 4.4025
+
+    // map object -> antwerp
+    map = L.map('map').setView(initialLocation, 13);
+
+    // osm tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    // initial location
+    marker = L.marker(initialLocation).addTo(map);
+
+    // update 5 sec
+    setInterval(fetchLocation, 5000);
+  }
+
+  // latest location
+  async function fetchLocation() {
+    const response = await fetch('/location');
+    const data = await response.json();
+    const { latitude: lat, longitude: lng } = data;
+
+    // latest cordinates
+    const newLocation = [lat, lng];
+    marker.setLatLng(newLocation);
+
+    // new location
+    map.setView(newLocation, 13);
+  }
+
+  // update on click
+  function updateLocation() {
+    fetchLocation();
+  }
+
+  //  initialize map
+  window.onload = initMap;
+</script>
+</body>
+</html>
