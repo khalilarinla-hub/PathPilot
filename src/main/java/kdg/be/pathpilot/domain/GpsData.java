@@ -7,7 +7,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 @Entity
-public class GpsLocation {
+public class GpsData {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -15,12 +15,14 @@ public class GpsLocation {
 
     private double latitude;
     private double longitude;
+    private String time;
 
 
-    public GpsLocation(){}
-    public GpsLocation(double latitude, double longitude) {
+    public GpsData(){}
+    public GpsData(double latitude, double longitude, String time) {
         this.latitude = latitude;
         this.longitude = longitude;
+        this.time =time;
     }
 
 
@@ -35,5 +37,13 @@ public class GpsLocation {
     }
     public void setLongitude(double longitude) {
         this.longitude = longitude;
+    }
+
+    public String getTime() {
+        return time;
+    }
+
+    public void setTime(String time) {
+        this.time = time;
     }
 }

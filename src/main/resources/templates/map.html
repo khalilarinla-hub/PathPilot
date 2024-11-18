@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPS Location</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.css" />
+  <style>
+    #map {
+      height: 400px;
+      width: 100%;
+    }
+    .info {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+<h1>GPS Location</h1>
+<div id="map"></div>
+<div class="info">
+  <p><strong>Latitude:</strong> [[${latitude}]]</p>
+  <p><strong>Longitude:</strong> [[${longitude}]]</p>
+  <p><strong>Time:</strong> [[${time}]]</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.js"></script>
+<script>
+  var latitude = [[${latitude}]];  // Spring Boot will inject the latitude value here
+  var longitude = [[${longitude}]]; // Spring Boot will inject the longitude value here
+  var time = [[${time}]];  // Spring Boot will inject the time value here
+
+  var map = L.map('map').setView([latitude, longitude], 13); // Set initial view of the map to the GPS coordinates
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
+
+  var marker = L.marker([latitude, longitude]).addTo(map); // Place a marker on the map at the GPS coordinates
+  marker.bindPopup("<b>Latitude:</b> " + latitude + "<br><b>Longitude:</b> " + longitude + "<br><b>Time:</b> " + time).openPopup();
+</script>
+</body>
+</html>
