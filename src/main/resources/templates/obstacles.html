@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Obstacle Counter</title>
+</head>
+<body>
+<h1>Obstacle Counter</h1>
+<p id="obstacleCount">Loading...</p>
+
+<script>
+    async function fetchObstacleCount() {
+        const response = await fetch('/api/obstacles/number');
+        const count = await response.text();
+        document.getElementById('obstacleCount').innerText = count;
+    }
+
+    fetchObstacleCount();
+</script>
+</body>
+</html>
