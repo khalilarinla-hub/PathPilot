@@ -1,6 +1,7 @@
 package kdg.be.pathpilot.controllers;
 
 
+import com.fasterxml.jackson.core.JsonParser;
 import kdg.be.pathpilot.domain.Obstacle;
 import kdg.be.pathpilot.service.ObstacleService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,7 +24,7 @@ public class ObstacleController {
 
     @PostMapping("/api/obstacles")
     public void addObstacle(@RequestBody Obstacle obstacle) {
-        obstacleService.addObstacle(obstacle);
+        obstacleService.addObstacle(obstacle.getDistance());
     }
 
     @GetMapping("/api/obstacles")
