@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Analytics - Smart Blind Stick</title>
+    <div th:insert="~{fragments/fragments::heading}"></div>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <!-- Include the navigation bar from the Thymeleaf fragment -->
+        <div class="col-md-2">
+            <div th:insert="~{fragments/fragments::navbar}"></div>
+        </div>
+        <div class="col-md-10">
+            <div class="content p-4">
+                <h1 class="text-center">Analytics</h1>
+                <p class="text-center mt-4">Explore the analytics by selecting one of the options below.</p>
+                <div class="row row-cols-1 row-cols-md-2 g-4 mt-4">
+                    <!-- Heat Map Card -->
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card h-100">
+                            <img th:src="@{/images/heatmap.jpeg}" class="card-img-top" alt="Heat Map">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Heat Map</h5>
+                                <a th:href="@{/analytics/heatmap}" class="btn btn-primary">View Heat Map</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Obstacle History Card -->
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card h-100">
+                            <img th:src="@{/images/obstacle.png}" class="card-img-top" alt="Obstacle History">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Obstacle History</h5>
+                                <a th:href="@{/analytics/obstacle-history}" class="btn btn-primary">View Obstacle History</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Movement Trends Card -->
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card h-100">
+                            <img th:src="@{/images/trends.png}" class="card-img-top" alt="Movement Trends">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Movement Trends</h5>
+                                <a th:href="@{/analytics/movement-trends}" class="btn btn-primary">View Movement Trends</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Safe Zones Card -->
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card h-100">
+                            <img th:src="@{/images/safe.jpg}" class="card-img-top" alt="Safe Zones">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Safe Zones</h5>
+                                <a th:href="@{/analytics/safe-zones}" class="btn btn-primary">View Safe Zones</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
