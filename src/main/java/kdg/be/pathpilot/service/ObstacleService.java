@@ -22,4 +22,8 @@ public class ObstacleService {
     public List<Obstacle> getAllObstacles() {
         return new ArrayList<>(obstacles);
     }
+
+    public double getTotalDistance() {
+        return obstacles.stream().mapToDouble(Obstacle::getDistance).sum();
+    }
 }

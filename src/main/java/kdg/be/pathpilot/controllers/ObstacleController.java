@@ -30,4 +30,9 @@ public class ObstacleController {
     public List<Obstacle> getAllObstacles() {
         return obstacleService.getAllObstacles();
     }
+
+    @GetMapping("/api/obstacles/total-distance")
+    public double getTotalDistance() {
+        return obstacleService.getTotalDistance();
+    }
 }

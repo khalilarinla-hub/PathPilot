@@ -1,0 +1,16 @@
+### Add an obstacle
+POST http://localhost:8087/api/obstacles
+Content-Type: application/json
+
+{
+  "distance": 5.0
+}
+
+### Get the number of obstacles
+GET http://localhost:8087/api/obstacles/number
+
+### Get all obstacles
+GET http://localhost:8087/api/obstacles
+
+### Get the total distance of all obstacles
+GET http://localhost:8087/api/obstacles/total-distance
