@@ -1,37 +1,34 @@
+
 import serial
 import requests
-import time
 
-# port
-ser = serial.Serial('/dev/tty.usbmodem1201', 9600, timeout=1)
 
-# spring url
-SPRING_BOOT_URL = 'http://localhost:8087/gps/location'
+arduino_port = "/dev/tty.usbmodem11301"  # port
+baud_rate = 9600
 
-def send_to_spring_boot(lat, lon, timestamp):
-    """Send GPS data to Spring Boot server."""
-    payload = {'latitude': lat, 'longitude': lon, 'time': timestamp}
+# spring api
+api_url = "http://localhost:8087/api/location"
+
+#  serial con
+ser = serial.Serial(arduino_port, baud_rate, timeout=1)
+
+while True:
     try:
-        response = requests.post(SPRING_BOOT_URL, json=payload)
-        if response.status_code == 200:
-            print("Data sent successfully")
-        else:
-            print(f"Failed to send data: {response.status_code}")
+        # read data arduino
+        line = ser.readline().decode('utf-8').strip()
+        if line:
+            print("Received:", line)
+
+            # prase gps data
+            latitude, longitude, timestamp = line.split(",")
+
+            # send to backend
+            payload = {
+                "latitude": latitude,
+                "longitude": longitude,
+                "timestamp": timestamp
+            }
+            response = requests.post(api_url, json=payload)
+            print("Response:", response.status_code)
     except Exception as e:
-        print(f"Error sending data: {e}")
-
-def main():
-    while True:
-        #read from ardiuno
-        if ser.in_waiting > 0:
-            data = ser.readline().decode('utf-8').strip()
-            print(f"Received: {data}")
-            try:
-                lat, lon, timestamp = data.split(',')
-                send_to_spring_boot(lat, lon, timestamp)
-            except ValueError as e:
-                print(f"Error parsing data: {e}")
-        time.sleep(1)
-
-if __name__ == "__main__":
-    main()
+        print("Error:", e)
