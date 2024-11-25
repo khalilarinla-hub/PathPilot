@@ -1,5 +1,6 @@
 package kdg.be.pathpilot.controllers;
 
+import kdg.be.pathpilot.service.ObstacleService;
 import kdg.be.pathpilot.service.SensorService;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,16 +11,16 @@ public class DistanceSensorController {
 
 
 
-    private SensorService sensorService;
+    private ObstacleService obstacleService;
 
-    public DistanceSensorController(SensorService sensorService) {
-        this.sensorService = sensorService;
+    public DistanceSensorController(ObstacleService obstacleService) {
+        this.obstacleService = obstacleService;
     }
 
     @GetMapping("/distance")
     public String showData(Model model){
         // Get the latest distance from the serial reader service
-        String latestDistance = sensorService.getLatestDistance();
+        double latestDistance = obstacleService.getLatestDistance();
         model.addAttribute("distance", latestDistance);
         return "dataView";  // This corresponds to the Thymeleaf template name
     }

@@ -1,0 +1,19 @@
+GET http://localhost:8087/api/obstacles
+
+###
+
+POST http://localhost:8087/api/obstacles
+Accept: application/json
+Content-Type: application/json
+
+{
+  "distance": 55
+}
+
+###
+
+GET http://localhost:8087/api/obstacles
+
+###
+
+GET http://localhost:8087/api/obstacles
