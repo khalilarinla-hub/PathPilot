@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <div th:insert="~{fragments/fragments::heading}"></div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div th:insert="~{fragments/fragments::navbar}"></div>
+
+<h1>Latest Distance Data from Arduino</h1>
+<p>Distance: <span th:text="${distance}"></span> cm</p>
+<p>Total Obstacles: <span th:text="${totalObstacles}"></span></p>
+
+
+
+<h2>Obstacle Data Statistics</h2>
+<canvas id="obstacleChart" width="400" height="200"></canvas>
+
+<script th:inline="javascript">
+    const labels = /*[[${obstacleLabels}]]*/ []; // Add dynamic labels
+    const data = /*[[${obstacleData}]]*/ []; // Add dynamic data
+
+    const ctx = document.getElementById('obstacleChart').getContext('2d');
+    const obstacleChart = new Chart(ctx, {
+        type: 'bar', // Change to 'line', 'pie', etc., if preferred
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Obstacle Distances (cm)',
+                data: data,
+                backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                borderColor: 'rgba(75, 192, 192, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

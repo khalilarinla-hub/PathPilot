@@ -63,8 +63,8 @@ public class UserController {
         return "tutorial"; // Returns the tutorial.html page
     }
 
-    @GetMapping("/analytics")
-    public String analytics() {
-        return "analytics"; // Returns the analytics.html page
-    }
+//    @GetMapping("/analytics")
+//    public String analytics() {
+//        return "analytics"; // Returns the analytics.html page
+//    }
 }
