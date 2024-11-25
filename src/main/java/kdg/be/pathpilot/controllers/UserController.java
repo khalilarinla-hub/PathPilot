@@ -29,8 +29,8 @@ public class UserController {
 
     @GetMapping("/home")
     public String home(Model model, Principal principal) {
-        UserDetails userDetails = userDetailsService.loadUserByUsername(principal.getName());
-        model.addAttribute("userdetail", userDetails);
+//        UserDetails userDetails = userDetailsService.loadUserByUsername(principal.getName());
+//        model.addAttribute("userdetail", userDetails);
         return "home";
     }
 
@@ -56,5 +56,15 @@ public class UserController {
         }
         userService.save(userDto);
         return "redirect:/register?success";
+    }
+
+    @GetMapping("/tutorial")
+    public String tutorial() {
+        return "tutorial"; // Returns the tutorial.html page
+    }
+
+    @GetMapping("/analytics")
+    public String analytics() {
+        return "analytics"; // Returns the analytics.html page
     }
 }
