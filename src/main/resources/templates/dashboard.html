@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Smart Stick Dashboard</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <script>
+        function openTab(tabName) {
+            let tabs = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].style.display = "none";
+            }
+            document.getElementById(tabName).style.display = "block";
+        }
+    </script>
+</head>
+<body>
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <h2>Menu</h2>
+        <ul>
+            <li onclick="window.location.href='/map'">GPS</li>
+            <li onclick="openTab('obstacles')">Obstacles</li>
+            <li onclick="openTab('heatmap')">Heatmap</li>
+            <li onclick="openTab('movement')">Movement</li>
+            <li onclick="openTab('zones')">Safe zones</li>
+        </ul>
+    </aside>
+    <main class="content">
+        <header>
+            <h1>Welcome, <span th:text="${username}"></span>!</h1>
+        </header>
+
+        <div id="gps" class="tab-content" style="display: block;">
+            <h2>GPS</h2>
+            <p>GPS </p>
+        </div>
+        <div id="obstacles" class="tab-content" style="display: none;">
+            <h2>Obstacles</h2>
+            <p>Obstacle detection data </p>
+        </div>
+        <div id="heatmap" class="tab-content" style="display: none;">
+            <h2>Heatmap</h2>
+            <p>Heatmap visualization</p>
+        </div>
+    </main>
+</div>
+</body>
+</html>

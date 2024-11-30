@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live GPS Tracker</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+<h1>GPS Location </h1>
+<div id="map" style="height: 500px;"></div>
+
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+  document.addEventListener("DOMContentLoaded", function () {
+    // initialize map
+    const map = L.map('map').setView([0, 0], 2); // Default view
+
+    // osm
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19
+    }).addTo(mapCopy);
+
+    let marker;
+
+    // fetch lcoation
+    async function fetchLocationAndUpdateMap() {
+      try {
+        const response = await fetch('/api/location/latest');
+        const data = await response.json();
+
+        if (data.latitude !== 0 && data.longitude !== 0) {
+          const lat = data.latitude;
+          const lon = data.longitude;
+
+          // update
+          if (!marker) {
+            marker = L.marker([lat, lon]).addTo(mapCopy);
+          } else {
+            marker.setLatLng([lat, lon]);
+          }
+
+          // update viev
+          mapCopy.setView([lat, lon], 15);
+          marker.bindPopup(`Lat: ${lat}, Lon: ${lon}, Time: ${data.timestamp}`).openPopup();
+        }
+      } catch (error) {
+        console.error("Error fetching location data:", error);
+      }
+    }
+
+    // pull location 5 secons
+    setInterval(fetchLocationAndUpdateMap, 5000);
+  });
+</script>
+</body>
+</html>
