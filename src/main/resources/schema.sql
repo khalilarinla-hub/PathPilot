@@ -1,0 +1,4 @@
+-- CREATE TABLE IF NOT EXISTS obstacle (
+--                                         id SERIAL PRIMARY KEY,
+--                                         distance DOUBLE PRECISION NOT NULL
+-- );

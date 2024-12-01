@@ -5,13 +5,15 @@
     <th:block th:fragment="heading">
 
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <link rel="stylesheet" th:href="@{/css/styles.css}">
+
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
 
     </th:block>
 
 </head>
+<body>
 
 <div th:fragment="navbar">
 <nav class="nav flex-column bg-light vh-100 p-3 border-end">
@@ -27,4 +29,9 @@
 
 
 
+
+<footer class="w-100 fixed-bottom ms-2" th:fragment="footer">
+    <p> &copy; All rights reserved by Team 16</p>
+</footer>
+</body>
 </html>
