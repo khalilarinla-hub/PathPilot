@@ -1,20 +1,38 @@
 <!DOCTYPE html>
-<html>
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>Obstacle Counter</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <script>
+        async function fetchObstacleCount() {
+            const response = await fetch('/api/obstacles/number');
+            const count = await response.text();
+            document.getElementById('obstacleCount').innerText = count;
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            fetchObstacleCount();
+        });
+    </script>
 </head>
 <body>
-<h1>Obstacle Counter</h1>
-<p id="obstacleCount">Loading...</p>
-
-<script>
-    async function fetchObstacleCount() {
-        const response = await fetch('/api/obstacles/number');
-        const count = await response.text();
-        document.getElementById('obstacleCount').innerText = count;
-    }
-
-    fetchObstacleCount();
-</script>
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <h2>Menu</h2>
+        <ul>
+            <li onclick="window.location.href='/map'">GPS</li>
+            <li onclick="window.location.href='/dashboard'">Obstacles</li>
+            <li onclick="window.location.href='/tutorial'">Heatmap</li>
+            <li onclick="window.location.href='/navigation'">Movement</li>
+            <li onclick="window.location.href='/analytics'">Safe zones</li>
+        </ul>
+    </aside>
+    <main class="content">
+        <header>
+            <h1>Obstacle Counter</h1>
+        </header>
+        <p>Number of obstacles: <span id="obstacleCount">Loading...</span></p>
+    </main>
+</div>
 </body>
 </html>

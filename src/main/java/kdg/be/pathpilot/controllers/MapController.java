@@ -9,4 +9,14 @@ public class MapController {
     @GetMapping("/map")
     public String showMap() {
         return "map";
-    }}
+
+    }
+
+    @GetMapping("/gps")
+    public String showGps(){
+        return "mapCopy";
+    }
+
+
+
+}
