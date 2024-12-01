@@ -36,4 +36,6 @@ public class ObstacleController {
     public double getTotalDistance() {
         return obstacleService.getTotalDistance();
     }
+
+
 }

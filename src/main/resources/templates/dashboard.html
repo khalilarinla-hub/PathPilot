@@ -16,7 +16,10 @@
 <body>
 <div class="dashboard-container">
     <aside class="sidebar">
-        <h2>Menu</h2>
+
+        <a href="/dashboard" style="text-decoration: none; color: inherit;">
+            <h2>Menu</h2>
+        </a>
         <ul>
             <li onclick="window.location.href='/map'">GPS</li>
             <li onclick="openTab('obstacles')">Obstacles</li>
@@ -31,8 +34,8 @@
         </header>
 
         <div id="gps" class="tab-content" style="display: block;">
-            <h2>GPS</h2>
-            <p>GPS </p>
+            <h2>PathPilot Dashboard</h2>
+
         </div>
         <div id="obstacles" class="tab-content" style="display: none;">
             <h2>Obstacles</h2>
