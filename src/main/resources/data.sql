@@ -1,5 +1,0 @@
--- INSERT INTO obstacle (distance) VALUES (150.5);
--- INSERT INTO obstacle (distance) VALUES (120.7);
--- INSERT INTO obstacle (distance) VALUES (175.2);
--- INSERT INTO obstacle (distance) VALUES (95.3);
--- INSERT INTO obstacle (distance) VALUES (200.0);
