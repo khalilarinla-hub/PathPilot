@@ -15,6 +15,9 @@ body {
     background-color: #333;
     color: white;
     padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .sidebar h2 {
@@ -50,6 +53,10 @@ body {
 
 .sidebar ul li a:hover {
     text-decoration: underline;
+}
+
+.sidebar ul.logout {
+    margin-top: auto;
 }
 
 .content {
