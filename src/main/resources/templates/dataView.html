@@ -1,13 +1,53 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Smart Stick Dashboard</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <script>
+        function openTab(tabName) {
+            let tabs = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].style.display = "none";
+            }
+            document.getElementById(tabName).style.display = "block";
+        }
+    </script>
 </head>
 <body>
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <a href="/dashboard" style="text-decoration: none; color: inherit;">
+            <h2>Menu</h2>
+        </a>
+        <ul>
+            <li onclick="window.location.href='/map'">GPS</li>
+            <li onclick="openTab('obstacles')">Obstacles</li>
+            <li onclick="openTab('heatmap')">Heatmap</li>
+            <li onclick="openTab('movement')">Movement</li>
+            <li onclick="openTab('zones')">Safe zones</li>
+        </ul>
+        <ul class="logout">
+            <li onclick="window.location.href='/logout'">Logout</li>
+        </ul>
+    </aside>
+    <main class="content">
+        <header>
+            <h1>Welcome, <span th:text="${username}"></span>!</h1>
+        </header>
 
-<h1>Latest Distance Data from Arduino</h1>
-<p>Distance: <span th:text="${distance}"></span> cm</p>
-
+        <div id="gps" class="tab-content" style="display: block;">
+            <h2>PathPilot Dashboard</h2>
+        </div>
+        <div id="obstacles" class="tab-content" style="display: none;">
+            <h2>Obstacles</h2>
+            <h1>Latest Distance Data from Arduino</h1>
+            <p>Distance: <span th:text="${distance}"></span> cm</p>
+        </div>
+        <div id="heatmap" class="tab-content" style="display: none;">
+            <h2>Heatmap</h2>
+            <p>Heatmap visualization</p>
+        </div>
+    </main>
+</div>
 </body>
 </html>
