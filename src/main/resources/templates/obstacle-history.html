@@ -1,18 +1,58 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <th:block th:insert="~{fragments/fragments::heading}">
-        <title>Obstacle History</title>
-    </th:block>
+    <title>Obstacle History</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <script>
+        function openTab(tabName) {
+            let tabs = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].style.display = "none";
+            }
+            document.getElementById(tabName).style.display = "block";
+        }
+    </script>
 </head>
 <body>
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <a href="/dashboard" style="text-decoration: none; color: inherit;">
+            <h2>Menu</h2>
+        </a>
+        <ul>
+            <li onclick="window.location.href='/map'">GPS</li>
+            <li onclick="window.location.href='/analytics/obstacle-history'">Obstacle</li>
+            <li onclick="openTab('heatmap')">Heatmap</li>
+            <li onclick="openTab('movement')">Movement</li>
+            <li onclick="openTab('zones')">Safe zones</li>
+        </ul>
+        <ul class="logout">
+            <li onclick="window.location.href='/logout'">
 
+                Logout
+            </li>
+        </ul>
+    </aside>
+    <main class="content">
+        <header>
+            <h1>Welcome, <span th:text="${username}"></span>!</h1>
+        </header>
 
-<div class="container mt-4">
-    <h1>Latest Distance Data from Arduino</h1>
-    <p>Distance: <span th:text="${distance}"></span> cm</p>
-    <p>Total Obstacles: <span th:text="${totalObstacles}"></span></p>
+        <div class="container mt-4">
+            <h1>Latest Distance Data from Arduino</h1>
+            <p>Distance: <span th:text="${distance}"></span> cm</p>
+            <p>Total Obstacles: <span th:text="${totalObstacles}"></span></p>
+        </div>
+
+        <div id="obstacles" class="tab-content" style="display: none;">
+            <h2>Obstacles</h2>
+            <p>Obstacle detection data </p>
+        </div>
+        <div id="heatmap" class="tab-content" style="display: none;">
+            <h2>Heatmap</h2>
+            <p>Heatmap visualization</p>
+        </div>
+    </main>
 </div>
-
 </body>
 </html>
