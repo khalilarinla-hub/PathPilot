@@ -10,4 +10,6 @@ public interface UserService {
     User findByUsername(String username);
 
     User save(UserDto userDto);
+
+    void updateProductId(String username, Long product);
 }
