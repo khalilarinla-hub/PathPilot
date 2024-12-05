@@ -1,26 +1,231 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Home - Smart Blind Stick</title>
-    <div th:insert="~{fragments/fragments::heading}"></div>
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link th:href="@{/webjars/bootstrap/5.3.2/css/bootstrap.min.css}" rel="stylesheet" />
+    <link th:href="@{/css/style.css}" rel="stylesheet" />
+    <script th:src="@{/webjars/bootstrap/5.3.2/js/bootstrap.bundle.min.js}" defer></script>
+    <title>PathPilot Website</title>
 </head>
-
-
 <body>
-<div class="container-fluid">
-    <div class="row">
-        <!-- Include the navigation bar from the Thymeleaf fragment -->
-        <div class="col-md-2">
-            <div th:insert="~{fragments/fragments::navbar}"></div>
+
+<!-- Navigation -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<!--- Image Slider -->
+<div id="slides" class="carousel slide" data-ride="carousel">
+    <div class="carousel-inner">
+        <div class="carousel-item active" data-bs-interval="10000">
+            <img th:src="@{/images/2.png}" alt="" class="d-block w-100">
+            <div class="carousel-caption">
+                <h1 class="display-2">PATHPILOT</h1>
+                <h3>Smart Assistance for the Visually Impaired</h3>
+                <button type="button" class="btn btn-outline-light btn-lg"> VIDEO DEMO</button>
+                <button type="button" class="btn btn-primary btn_lg">Get Started</button>
+            </div>
         </div>
-        <div class="col-md-10">
-            <div class="content p-4">
-                <h1 class="text-center" th:text="'Welcome, ' + ${username} + '!'"></h1>
-                <p class="text-center mt-4">This is the home page of your Smart Blind Stick application.</p>
+        <div class="carousel-item" data-bs-interval="20000">
+            <img th:src="@{/images/1.png}" alt="" class="d-block w-100">
+        </div>
+        <div class="carousel-item">
+            <img th:src="@{/images/3.png}" alt="" class="d-block w-100">
+        </div>
+    </div>
+</div>
+
+<!--- Jumbotron -->
+<div class="container-fluid">
+    <div class="row jumbotron">
+        <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9 col-xl-10">
+            <p class="lead">PathPilot is an IoT-based smart walking stick designed to enhance mobility and independence for visually impaired individuals.</p>
+        </div>
+        <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3 col-xl-2">
+            <a href="#"><button type="button" class="btn btn-outline-secondary btn-lg">Learn More</button></a>
+        </div>
+    </div>
+</div>
+
+<!--- About Section -->
+<div class="container-fluid padding" id="About">
+    <div class="row welcome text-center">
+        <div class="col-12">
+            <h1 class="display-4">Empowering Mobility</h1>
+        </div>
+        <hr>
+        <div class="col-12">
+            <p class="lead">PathPilot bridges the gap between traditional mobility aids and advanced technology,
+                offering cost-effective, portable solutions for the visually impaired.</p>
+        </div>
+    </div>
+</div>
+
+<!--- Feature Section-->
+<div class="container-fluid padding">
+    <div class="row text-center padding">
+        <div class="col-xs-12 col-sm-6 col-md-4">
+            <i class="fas fa-blind"></i>
+            <h3>Obstacle Detection</h3>
+            <p>Ultrasonic sensors and vibration feedback keep users safe from obstacles.</p>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-4">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <h3>Real-Time Navigation</h3>
+            <p>GPS integration ensures route guidance and location tracking.</p>
+        </div>
+        <div class="col-sm-12 col-md-4">
+            <i class="fas fa-chart-line"></i>
+            <h3>Data Insights</h3>
+            <p>Analyze movement trends and obstacle encounters with our companion web app.</p>
+        </div>
+    </div>
+    <hr class="my-4">
+</div>
+
+
+<!--- Tutorial Section-->
+<div class="container-fluid padding" id="Tutorial">
+    <div class="row padding">
+        <div class="col-md-12 col-lg-6">
+            <h2>How PathPilot Works</h2>
+            <p>PathPilot is an intuitive, smart walking stick designed to assist visually impaired individuals in navigating their surroundings with confidence.</p>
+            <p>The device uses ultrasonic sensors to detect obstacles and provides immediate feedback through vibrations, helping users avoid potential hazards.</p>
+            <p>With integrated GPS technology, it offers real-time navigation and location tracking, while caregivers can monitor safety through a companion web app.</p>
+            <br>
+            <a href="#" class="btn btn-primary"> Learn more</a>
+        </div>
+        <div class="col-lg-6">
+            <div class="video-container text-center">
+                <video width="80%" controls>
+                    <source th:src="@{/videos/tutorial.mp4}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
             </div>
         </div>
     </div>
 </div>
+
+<hr class="my-4">
+<!--- Fixed background -->
+<figure>
+    <div class="fixed-wrap">
+        <div id="fixed">
+        </div>
+    </div>
+</figure>
+<!--- Meet the Team Section -->
+<div class="container-fluid padding" id="Team">
+    <div class="row welcome text-center">
+        <div class="col-12">
+            <h1 class="display-4">Meet the Team</h1>
+        </div>
+        <hr>
+    </div>
+</div>
+
+<!--- Team Cards -->
+<div class="container-fluid padding">
+    <div class="row padding">
+        <!-- Team Member 1 -->
+        <div class="col-md-4">
+            <div class="card">
+                <img class="card-img-top" alt="Team Member 1" th:src="@{/images/team1.png}">
+                <div class="card-body">
+                    <h4 class="card-title">John Doe</h4>
+                    <p class="card-text">John leads the project with over 10 years of experience in IoT and accessibility solutions.</p>
+                    <a href="#" class="btn btn-outline-secondary">See Profile</a>
+                </div>
+            </div>
+        </div>
+        <!-- Team Member 2 -->
+        <div class="col-md-4">
+            <div class="card">
+                <img class="card-img-top" alt="Team Member 2" th:src="@{/images/team2.png}">
+                <div class="card-body">
+                    <h4 class="card-title">Mary Jo</h4>
+                    <p class="card-text">Mary is the design expert, crafting user-friendly interfaces with 8 years of experience.</p>
+                    <a href="#" class="btn btn-outline-secondary">See Profile</a>
+                </div>
+            </div>
+        </div>
+        <!-- Team Member 3 -->
+        <div class="col-md-4">
+            <div class="card">
+                <img class="card-img-top" alt="Team Member 3" th:src="@{/images/team3.png}">
+                <div class="card-body">
+                    <h4 class="card-title">Phil Hens</h4>
+                    <p class="card-text">Phil is the lead developer, specializing in IoT systems and integration for the past 5 years.</p>
+                    <a href="#" class="btn btn-outline-secondary">See Profile</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row padding">
+        <!-- Team Member 4 -->
+        <div class="col-md-4">
+            <div class="card">
+                <img class="card-img-top" alt="Team Member 4" th:src="@{/images/team2.png}">
+                <div class="card-body">
+                    <h4 class="card-title">Sarah Lee</h4>
+                    <p class="card-text">Sarah oversees navigation algorithms, ensuring accuracy and reliability in real-time tracking.</p>
+                    <a href="#" class="btn btn-outline-secondary">See Profile</a>
+                </div>
+            </div>
+        </div>
+        <!-- Team Member 5 -->
+        <div class="col-md-4">
+            <div class="card">
+                <img class="card-img-top" alt="Team Member 5" th:src="@{/images/team1.png}">
+                <div class="card-body">
+                    <h4 class="card-title">Alex Kim</h4>
+                    <p class="card-text">Alex handles data analytics, transforming usage data into actionable insights.</p>
+                    <a href="#" class="btn btn-outline-secondary">See Profile</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!--- Two Column Section -->
+<div class="container-fluid padding">
+    <div class="row padding">
+        <div class="col-lg-6">
+            <h2>Our Philosophy</h2>
+            <p>We believe that empowering independence in a connected world requires innovative thinking, empathetic design,
+                and a commitment to accessibility.</p>
+            <p>By harnessing technology and collaboration, PathPilot is transforming mobility for the visually impaired,
+                ensuring no one is left behind.</p>
+            <br>
+        </div>
+        <div class="col-lg-6">
+            <img alt="" th:src="@{/images/3.png}" class="img-fluid">
+        </div>
+    </div>
+    <hr class="my-4">
+</div>
+
+<!--- Connect -->
+<div class="container-fluid padding" id="Connect">
+    <div class="row text-center padding">
+        <div class="col-12">
+            <h2>Connect</h2>
+        </div>
+        <div class="col-12 social padding">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-google-plus-g"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+    </div>
+</div>
+
+<!--- Footer -->
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+<script src="https://kit.fontawesome.com/115a8fa5f1.js" crossorigin="anonymous"></script>
 </body>
 </html>

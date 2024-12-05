@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+</head>
+<body>
+<nav class="navbar navbar-expand-md navbar-light bg-light sticky-top" th:fragment="navbar">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#"><img alt="logo" th:src="@{/images/logo3.png}"></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive"  aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarResponsive">
+            <ul class="navbar-nav me-auto mb-2">
+                <li class="nav-item active">
+                    <a class="nav-link" href="#slides">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#About">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#Tutorial">Tutorial</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#Team">Team</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#Connect">Connect</a>
+                </li>
+            </ul>
+            <div class="col-md-3 text-end">
+                <a class="btn btn-outline-primary me-2" th:href="@{/login}">Login</a>
+                <a class="btn btn-primary" th:href="@{/register}">Sign-up</a>
+            </div>
+        </div>
+    </div>
+</nav>
+</body>
+</html>
