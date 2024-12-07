@@ -14,6 +14,7 @@ public class User {
     private String username;
     private String password;
     private String fullname;
+    private Long productId;
 
     public User() {
 
@@ -56,6 +57,14 @@ public class User {
 
     public void setFullname(String fullname) {
         this.fullname = fullname;
+    }
+
+    public Long getProductId() {
+        return productId;
+    }
+
+    public void setProductId(Long productId) {
+        this.productId = productId;
     }
 
     @Override
