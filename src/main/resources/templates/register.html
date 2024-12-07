@@ -5,14 +5,14 @@
   <meta charset="UTF-8">
   <title>Registration</title>
   <style>
-    /* General reset for margin and padding */
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
-    /* Body styling */
+
     body {
       font-family: Arial, sans-serif;
       background-color: #f4f4f4;
@@ -22,7 +22,7 @@
       height: 100vh;
     }
 
-    /* Form container styling */
+
     .form-container {
       background: white;
       border-radius: 8px;
@@ -31,21 +31,21 @@
       width: 400px;
     }
 
-    /* Heading styling */
+
     h2 {
       text-align: center;
       color: #333;
       margin-bottom: 20px;
     }
 
-    /* Label styling */
+
     label {
       display: block;
       margin-bottom: 5px;
       font-weight: bold;
     }
 
-    /* Input field styling */
+
     input[type="text"],
     input[type="password"] {
       width: 100%;
@@ -56,7 +56,7 @@
       font-size: 16px;
     }
 
-    /* Button styling */
+
     button {
       width: 100%;
       padding: 10px;
@@ -69,12 +69,12 @@
       transition: background-color 0.3s ease;
     }
 
-    /* Button hover effect */
+
     button:hover {
       background-color: #0056b3;
     }
 
-    /* Success message styling */
+
     .success-message {
       background-color: #d4edda;
       color: #155724;
@@ -84,14 +84,14 @@
       margin-bottom: 15px;
     }
 
-    /* Error message styling for existing username */
+
     span {
       display: block;
       margin: 10px 0;
       font-weight: bold;
     }
 
-    /* Footer link styling */
+
     .form-footer {
       text-align: center;
       margin-top: 15px;
@@ -138,7 +138,7 @@
     <span th:if="${Userexist}" style="color: red;">Username is Taken</span>
   </div>
   <div>
-    <span class="form-footer">Already have an account? <a th:href="@{/login1}">Login</a>here.</span>
+    <span class="form-footer">Already have an account? <a th:href="@{/login}">Login</a>here.</span>
   </div>
 </div>
 </body>

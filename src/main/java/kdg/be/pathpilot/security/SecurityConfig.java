@@ -11,7 +11,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+
 
 @Configuration
 @EnableWebSecurity
@@ -24,23 +24,25 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
-   /* @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.csrf().disable().authorizeHttpRequests().requestMatchers("/register").permitAll().requestMatchers("home")
-                .permitAll().and().formLogin().loginPage("/login").loginProcessingUrl("/login")
-                .defaultSuccessUrl("/home", true).permitAll().and().logout().invalidateHttpSession(true)
-                .clearAuthentication(true).logoutRequestMatcher(new AntPathRequestMatcher("/logout"))
-                .logoutSuccessUrl("/login?logout").permitAll();
 
-        return http.build();
-
-    }
-    */
    @Bean
    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-       http.csrf().disable()
-               .authorizeHttpRequests()
-               .anyRequest().permitAll();
+       http
+               .authorizeHttpRequests(authorizeRequests ->
+                       authorizeRequests
+                               .requestMatchers("/dashboard/**").authenticated() // dashboard only after logged in
+                               .anyRequest().permitAll()
+               )
+               .formLogin(formLogin ->
+                       formLogin
+                               .loginPage("/login")
+                               .permitAll()
+               )
+               .logout(logout ->
+                       logout
+                               .logoutSuccessUrl("/")
+                               .permitAll()
+               );
 
        return http.build();
    }
