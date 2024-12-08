@@ -38,7 +38,7 @@ public class DashboardController {
         return "dashboard";
     }
 
-    @GetMapping("/movement")
+    @GetMapping("/dashboard/movement")
     public String showMovementTrends(Model model) {
         List<GpsData> locationDataList = locationService.getAllLocations();
 
