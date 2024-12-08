@@ -8,7 +8,6 @@ import kdg.be.pathpilot.domain.User;
 import kdg.be.pathpilot.dto.UserDto;
 import kdg.be.pathpilot.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -47,10 +46,10 @@ public class UserController {
     }
 
     @PostMapping("/register")
-    public String registerSava(@ModelAttribute("user") UserDto userDto, Model model) {
+    public String registerSave(@ModelAttribute("user") UserDto userDto, Model model) {
         User user = userService.findByUsername(userDto.getUsername());
         if (user != null) {
-            model.addAttribute("Userexist", user);
+            model.addAttribute("User exist", user);
             return "register";
         }
         userService.save(userDto);

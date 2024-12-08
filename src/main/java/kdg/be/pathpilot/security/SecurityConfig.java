@@ -36,6 +36,7 @@ public class SecurityConfig {
                .formLogin(formLogin ->
                        formLogin
                                .loginPage("/login")
+                               .defaultSuccessUrl("/dashboard", true) // Redirect to dashboard after login
                                .permitAll()
                )
                .logout(logout ->
@@ -49,7 +50,5 @@ public class SecurityConfig {
     @Autowired
     public void configureGlobal(AuthenticationManagerBuilder auth) throws Exception {
         auth.userDetailsService(customUserDetailsService).passwordEncoder(passwordEncoder());
-
-
 
     }}
