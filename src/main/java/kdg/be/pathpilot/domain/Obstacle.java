@@ -19,6 +19,14 @@ public class Obstacle {
 
     }
 
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
     public Obstacle(double distance) {
         this.distance = distance;
     }

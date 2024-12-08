@@ -36,14 +36,39 @@ public class SecurityConfig {
 
     }
     */
-   @Bean
-   public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-       http.csrf().disable()
-               .authorizeHttpRequests()
-               .anyRequest().permitAll();
+//   @Bean
+//   public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+//       http.csrf().disable()
+//               .authorizeHttpRequests()
+//               .anyRequest().permitAll();
+//
+//       return http.build();
+//   }
 
-       return http.build();
-   }
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http
+                .authorizeHttpRequests(authorize -> authorize
+                        .requestMatchers("/", "/home","/register ","/webjars/**", "/css/**", "/images/**", "/videos/**", "/js/**").permitAll() // Allow public access to static resources and home page
+                        .anyRequest().authenticated() // Secure other pages
+                )
+                .formLogin(form -> form
+                        .loginPage("/login")
+                        .defaultSuccessUrl("/dashboard", true)
+                        .permitAll()
+                )
+                .logout(logout -> logout
+                        .logoutUrl("/logout")
+                        .logoutSuccessUrl("/home?logout")
+                        .permitAll()
+                );
+
+        return http.build();
+    }
+
+
+
     @Autowired
     public void configureGlobal(AuthenticationManagerBuilder auth) throws Exception {
         auth.userDetailsService(customUserDetailsService).passwordEncoder(passwordEncoder());

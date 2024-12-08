@@ -26,12 +26,12 @@
             <li onclick="openTab('movement')">Movement</li>
             <li onclick="openTab('zones')">Safe zones</li>
         </ul>
-        <ul class="logout">
-            <li onclick="window.location.href='/logout'">
 
+        <form th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" style="background-color: #ff4d4d; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer;">
                 Logout
-            </li>
-        </ul>
+            </button>
+        </form>
     </aside>
     <main class="content">
         <header>
@@ -41,15 +41,10 @@
         <div id="gps" class="tab-content" style="display: block;">
             <h2>PathPilot Dashboard</h2>
         </div>
-        <div id="obstacles" class="tab-content" style="display: none;">
-            <h2>Obstacles</h2>
-            <p>Obstacle detection data </p>
-        </div>
-        <div id="heatmap" class="tab-content" style="display: none;">
-            <h2>Heatmap</h2>
-            <p>Heatmap visualization</p>
-        </div>
+
     </main>
 </div>
+
+
 </body>
 </html>
