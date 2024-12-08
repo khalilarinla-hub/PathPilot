@@ -1,7 +1,6 @@
 package kdg.be.pathpilot.service;
 
 import kdg.be.pathpilot.domain.GpsData;
-import kdg.be.pathpilot.domain.LocationData;
 import kdg.be.pathpilot.domain.Obstacle;
 import kdg.be.pathpilot.repository.GpsLocationRepository;
 import org.springframework.stereotype.Service;

@@ -2,7 +2,7 @@ package kdg.be.pathpilot.controllers;
 
 
 import kdg.be.pathpilot.domain.GpsData;
-import kdg.be.pathpilot.domain.LocationData;
+
 import kdg.be.pathpilot.service.LocationService;
 import kdg.be.pathpilot.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -52,6 +52,27 @@ public class DashboardController {
 
         return "movement";
     }
+
+
+    @GetMapping("/dashboard/heatmap")
+    public String showHeatmap(Model model) {
+        List<GpsData> locationDataList = locationService.getAllLocations();
+
+        List<Double> latitudeData = locationDataList.stream().map(GpsData::getLatitude).toList();
+        List<Double> longitudeData = locationDataList.stream().map(GpsData::getLongitude).toList();
+
+        model.addAttribute("latitudeData", latitudeData);
+        model.addAttribute("longitudeData", longitudeData);
+
+        return "heatmap";
+    }
+
+    @GetMapping("/dashboard/map")
+    public String showMap() {
+        return "map";
+
+    }
+
 
 
 

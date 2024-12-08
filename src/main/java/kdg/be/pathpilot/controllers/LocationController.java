@@ -2,7 +2,6 @@ package kdg.be.pathpilot.controllers;
 
 
 import kdg.be.pathpilot.domain.GpsData;
-import kdg.be.pathpilot.domain.LocationData;
 import kdg.be.pathpilot.repository.GpsLocationRepository;
 import kdg.be.pathpilot.service.LocationService;
 import org.springframework.http.ResponseEntity;
@@ -12,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/location")
 public class LocationController {
 
-    private LocationData latestLocation;
+
     private LocationService locationService;
 
     public LocationController(LocationService locationService) {

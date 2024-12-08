@@ -14,17 +14,6 @@ public class HomeController {
     }
 
 
-    @GetMapping("/product")
-    public String product() {
-        return "product";
-    }
-
-    @GetMapping("/team")
-    public String team() {
-        return "team";
-    }
-
-
 
 
 }
