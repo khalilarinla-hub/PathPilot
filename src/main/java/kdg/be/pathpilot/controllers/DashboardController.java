@@ -67,6 +67,13 @@ public class DashboardController {
         return "heatmap";
     }
 
+    @GetMapping("/dashboard/map")
+    public String showMap() {
+        return "map";
+
+    }
+
+
 
 
 }

@@ -1,15 +1,46 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <title>Movement trends heatmap</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heatmap</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
   <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+  <link rel="stylesheet" href="/css/dashboard.css">
 </head>
 <body>
-<div id="map" style="width: 100%; height: 600px;"></div>
-<script th:inline="javascript">
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <a href="/dashboard" style="text-decoration: none; color: inherit;">
+      <h2>Menu</h2>
+    </a>
+    <ul>
+      <li onclick="window.location.href='/dashboard/map'">GPS</li>
+      <li onclick="window.location.href='/dashboard/obstacle-history'">Obstacle</li>
+      <li onclick="window.location.href='/dashboard/movement'">Movement</li>
+      <li onclick="window.location.href='/dashboard/heatmap'">Heat map</li>
+      <li onclick="window.location.href='/dashboard/safezone'">Safe zones</li>
+    </ul>
+    <ul class="logout">
+      <li>
+        <form th:action="@{/logout}" method="post" style="display: inline;">
+          <button type="submit" style="background: none; border: none; color: inherit; cursor: pointer; padding: 0; font: inherit;">
+            Logout
+          </button>
+        </form>
+      </li>
+    </ul>
+  </aside>
+  <main class="content">
+    <header>
+      <h1>Heat map</h1>
+    </header>
+    <div id="map" style="height: 500px;"></div>
+  </main>
+</div>
 
+<script th:inline="javascript">
   var latitudeData = /*[[${latitudeData}]]*/ [];
   var longitudeData = /*[[${longitudeData}]]*/ [];
 
@@ -17,8 +48,11 @@
   console.log("Longitude Data: ", longitudeData);
 
   var heatData = [];
+  var bounds = new L.LatLngBounds();
   for (var i = 0; i < latitudeData.length; i++) {
-    heatData.push([latitudeData[i], longitudeData[i]]);
+    var latLng = [latitudeData[i], longitudeData[i]];
+    heatData.push(latLng);
+    bounds.extend(latLng);
   }
 
   console.log("Heat Data: ", heatData);
@@ -30,10 +64,12 @@
 
   if (L.heatLayer) {
     L.heatLayer(heatData, { radius: 25 }).addTo(map);
+    map.fitBounds(bounds);
   } else {
     console.error("error");
   }
   /*]]>*/
 </script>
+
 </body>
 </html>

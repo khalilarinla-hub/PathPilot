@@ -26,7 +26,7 @@ public class DistanceSensorController {
 
 
 
-    @GetMapping("/obstacle-history")
+    @GetMapping("/dashboard/obstacle-history")
     public String showData(Model model){
         // Get the latest distance from the serial reader service
         double latestDistance = obstacleService.getLatestDistance();
