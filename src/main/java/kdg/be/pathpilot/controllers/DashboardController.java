@@ -1,6 +1,9 @@
 package kdg.be.pathpilot.controllers;
 
 
+import kdg.be.pathpilot.domain.GpsData;
+import kdg.be.pathpilot.domain.LocationData;
+import kdg.be.pathpilot.service.LocationService;
 import kdg.be.pathpilot.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
@@ -9,11 +12,18 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
+import java.util.List;
+
 @Controller
 public class DashboardController {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private LocationService locationService;
+
+
 
     @GetMapping("/dashboard")
     public String showDashboard(Model model){
@@ -27,4 +37,22 @@ public class DashboardController {
 
         return "dashboard";
     }
+
+    @GetMapping("/movement")
+    public String showMovementTrends(Model model) {
+        List<GpsData> locationDataList = locationService.getAllLocations();
+
+        List<String> timestamps = locationDataList.stream().map(GpsData::getTime).toList();
+        List<Double> latitudeData = locationDataList.stream().map(GpsData::getLatitude).toList();
+        List<Double> longitudeData = locationDataList.stream().map(GpsData::getLongitude).toList();
+
+        model.addAttribute("timestamps", timestamps);
+        model.addAttribute("latitudeData", latitudeData);
+        model.addAttribute("longitudeData", longitudeData);
+
+        return "movement";
+    }
+
+
+
 }

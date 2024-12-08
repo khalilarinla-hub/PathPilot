@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <title>Movement Trends</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <a href="/dashboard" style="text-decoration: none; color: inherit;">
+            <h2>Menu</h2>
+        </a>
+        <ul>
+            <li onclick="window.location.href='/map'">GPS</li>
+            <li onclick="window.location.href='/obstacle-history'">Obstacle</li>
+            <li onclick="window.location.href='/movement'">Movement</li>
+            <li onclick="openTab('heatmap')">Heatmap</li>
+            <li onclick="openTab('zones')">Safe Zones</li>
+        </ul>
+        <form th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" style="background-color: #ff4d4d; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer;">
+                Logout
+            </button>
+        </form>
+    </aside>
+    <main class="content">
+        <header>
+            <h1>Movement Trends</h1>
+        </header>
+        <div id="movement-content">
+            <h2>Location Movement Over Time</h2>
+            <canvas id="movementChart" width="400" height="200"></canvas>
+        </div>
+    </main>
+</div>
+
+<script th:inline="javascript">
+    var timestamps = /*[[${timestamps}]]*/ [];
+    var latitudeData = /*[[${latitudeData}]]*/ [];
+    var longitudeData = /*[[${longitudeData}]]*/ [];
+
+    console.log('Timestamps:', timestamps); // Debugging: Check if timestamps are populated
+    console.log('Latitude Data:', latitudeData); // Debugging: Check latitude data
+    console.log('Longitude Data:', longitudeData); // Debugging: Check longitude data
+
+    // Initialize the chart
+    var ctx = document.getElementById('movementChart').getContext('2d');
+    var movementChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: timestamps, // Use timestamps for X-axis
+            datasets: [
+                {
+                    label: 'Latitude',
+                    data: latitudeData, // Use latitudeData for Y-axis
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    tension: 0.3,
+                    fill: true,
+                },
+                {
+                    label: 'Longitude',
+                    data: longitudeData, // Use longitudeData for Y-axis
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                    tension: 0.3,
+                    fill: true,
+                }
+            ]
+        },
+        options: {
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Timestamp',
+                    }
+                },
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Coordinate Value',
+                    },
+                    beginAtZero: false // Ensure coordinates are not forced to start from zero
+                }
+            }
+        }
+    });
+</script>
+</body>
+</html>

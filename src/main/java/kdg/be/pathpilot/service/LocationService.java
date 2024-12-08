@@ -6,6 +6,8 @@ import kdg.be.pathpilot.domain.Obstacle;
 import kdg.be.pathpilot.repository.GpsLocationRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class LocationService {
     private final GpsLocationRepository locationRepository;
@@ -29,6 +31,13 @@ public class LocationService {
         GpsData latestGps = locationRepository.findFirstByOrderByIdDesc();
         return latestGps;
     }
+
+    public List<GpsData> getAllLocations() {
+        return locationRepository.findAll();
+    }
+
+
+
 
 
 }
