@@ -24,9 +24,16 @@ public class ObstacleService {
         return newObstacle;
     }
 
+//    public int getNumberOfObstacles() {
+//        return obstacles.size();
+//    }
+
     public int getNumberOfObstacles() {
-        return obstacles.size();
+        return (int) obstacleRepository.count();
     }
+
+
+
 
     public List<Obstacle> getAllObstacles() {
         List<Obstacle> obstacles = obstacleRepository.findAll();
@@ -42,6 +49,8 @@ public class ObstacleService {
         return distance;
 
     }
+
+
 
 
 

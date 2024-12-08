@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
 <head>
     <title>Obstacle History</title>
     <link rel="stylesheet" href="/css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
         function openTab(tabName) {
             let tabs = document.getElementsByClassName("tab-content");
@@ -21,38 +22,64 @@
         </a>
         <ul>
             <li onclick="window.location.href='/map'">GPS</li>
-            <li onclick="window.location.href='/analytics/obstacle-history'">Obstacle</li>
+            <li onclick="window.location.href='/obstacle-history'">Obstacle</li>
             <li onclick="openTab('heatmap')">Heatmap</li>
             <li onclick="openTab('movement')">Movement</li>
             <li onclick="openTab('zones')">Safe zones</li>
         </ul>
-        <ul class="logout">
-            <li onclick="window.location.href='/logout'">
-
+        <form th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" style="background-color: #ff4d4d; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer;">
                 Logout
-            </li>
-        </ul>
+            </button>
+        </form>
     </aside>
     <main class="content">
         <header>
-            <h1>Welcome, <span th:text="${username}"></span>!</h1>
+            <h1>Obstacle History</h1>
         </header>
 
-        <div class="container mt-4">
-            <h1>Latest Distance Data from Arduino</h1>
-            <p>Distance: <span th:text="${distance}"></span> cm</p>
-            <p>Total Obstacle: <span th:text="${totalObstacles}"></span></p>
+        <div id="obstacles" class="tab-content" style="display: block;">
+            <h2>Obstacle History</h2>
+            <p>Latest Obstacle Distance: <span th:text="${latestDistance ?: 'No data'}"></span> cm</p>
+            <p>Total Obstacles: <span th:text="${totalObstacles ?: 'No data'}"></span></p>
+            <canvas id="obstacleChart" width="400" height="200"></canvas>
         </div>
 
-        <div id="obstacles" class="tab-content" style="display: none;">
-            <h2>Obstacles</h2>
-            <p>Obstacle detection data </p>
-        </div>
-        <div id="heatmap" class="tab-content" style="display: none;">
-            <h2>Heatmap</h2>
-            <p>Heatmap visualization</p>
-        </div>
     </main>
 </div>
+
+<script th:inline="javascript">
+    // Fetch data from Thymeleaf
+    var labels = /*[[${obstacleLabels}]]*/ [];
+    var data = /*[[${obstacleData}]]*/ [];
+
+    console.log('Labels:', labels); // Debugging: Check if labels are populated
+    console.log('Data:', data);     // Debugging: Check if data is populated
+
+    // Initialize the chart
+    var ctx = document.getElementById('obstacleChart').getContext('2d');
+    var obstacleChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels, // Use obstacleLabels for X-axis
+            datasets: [{
+                label: 'Obstacle Distance Over Time',
+                data: data, // Use obstacleData for Y-axis
+                borderColor: 'rgba(75, 192, 192, 1)',
+                fill: false,
+                tension: 0.1
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+
+
 </body>
 </html>

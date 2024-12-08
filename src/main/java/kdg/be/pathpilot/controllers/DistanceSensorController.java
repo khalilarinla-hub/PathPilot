@@ -12,16 +12,19 @@ import java.util.stream.IntStream;
 import java.util.List;
 
 @Controller
-@RequestMapping("/analytics")
 public class DistanceSensorController {
 
 
 
-    private ObstacleService obstacleService;
+    private final ObstacleService obstacleService;
 
     public DistanceSensorController(ObstacleService obstacleService) {
         this.obstacleService = obstacleService;
     }
+
+
+
+
 
     @GetMapping("/obstacle-history")
     public String showData(Model model){
@@ -36,7 +39,10 @@ public class DistanceSensorController {
                 .mapToObj(i -> "Obstacle " + i)
                 .toList();
 
-        model.addAttribute("distance", latestDistance);
+//        System.out.println("Labels: " + labels);
+//        System.out.println("Distances: " + distances);
+
+        model.addAttribute("latestDistance", latestDistance);
         model.addAttribute("totalObstacles", totalObstacles);
         model.addAttribute("obstacleLabels", labels);
         model.addAttribute("obstacleData", distances);
