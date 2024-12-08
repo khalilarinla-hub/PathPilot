@@ -10,8 +10,18 @@ import org.springframework.web.bind.annotation.RestController;
 public class HomeController {
     @GetMapping("/")
     public String home(Model model) {
-        model.addAttribute("username", "User");
-        return "home";
+        return "mainpage";
+    }
+
+
+    @GetMapping("/product")
+    public String product() {
+        return "product";
+    }
+
+    @GetMapping("/team")
+    public String team() {
+        return "team";
     }
 
 

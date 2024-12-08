@@ -2,18 +2,45 @@ GET http://localhost:8087/api/obstacles
 
 ###
 
+GET http://localhost:8087/api/location/latest
+
+###
+
+POST http://localhost:8087/api/arduino
+Accept: application/json
+Content-Type: application/json
+
+{
+  "distance": 159,
+  "latitude": 51.2259334,
+  "longitude": 4.4364418,
+  "time": "11.55.58"
+}
+
+###
+
 POST http://localhost:8087/api/obstacles
 Accept: application/json
 Content-Type: application/json
 
 {
-  "distance": 55
+  "distance": 58
 }
 
 ###
 
-GET http://localhost:8087/api/obstacles
+POST http://10.134.178.166:8087/api/obstacles
+Accept: application/json
+Content-Type: application/json
+
+{
+  "distance": 19
+}
 
 ###
 
-GET http://localhost:8087/api/obstacles
+GET http://10.134.178.166:8087/api/obstacles
+
+###
+
+GET http://localhost:8087/api/location/latest

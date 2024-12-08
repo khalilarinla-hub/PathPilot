@@ -1,8 +1,9 @@
 package kdg.be.pathpilot.controllers;
 
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.*;
 import kdg.be.pathpilot.domain.User;
 import kdg.be.pathpilot.dto.UserDto;
 import kdg.be.pathpilot.service.UserService;
@@ -10,9 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
 
 import java.security.Principal;
 
@@ -66,5 +65,11 @@ public class UserController {
     @GetMapping("/analytics")
     public String analytics() {
         return "analytics"; // Returns the analytics.html page
+    }
+
+    @PostMapping("/{username}/product")
+    public ResponseEntity<String> updateProduct(@PathVariable String username,@RequestBody Long productId){
+        userService.updateProductId(username,productId);
+        return ResponseEntity.ok("product id updated");
     }
 }

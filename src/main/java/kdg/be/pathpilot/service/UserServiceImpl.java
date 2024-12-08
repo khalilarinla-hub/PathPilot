@@ -30,4 +30,13 @@ public class UserServiceImpl implements UserService {
                 userDto.getFullname());
         return userRepository.save(user);
     }
+
+    @Override
+    public void updateProductId(String username, Long productId){
+        User user = userRepository.findByUsername(username);
+        if(user != null){
+            user.setProductId(productId);
+            userRepository.save(user);
+        }
+    }
 }
