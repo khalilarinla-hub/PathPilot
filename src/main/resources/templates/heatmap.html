@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Movement trends heatmap</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+</head>
+<body>
+<div id="map" style="width: 100%; height: 600px;"></div>
+<script th:inline="javascript">
+
+  var latitudeData = /*[[${latitudeData}]]*/ [];
+  var longitudeData = /*[[${longitudeData}]]*/ [];
+
+  console.log("Latitude Data: ", latitudeData);
+  console.log("Longitude Data: ", longitudeData);
+
+  var heatData = [];
+  for (var i = 0; i < latitudeData.length; i++) {
+    heatData.push([latitudeData[i], longitudeData[i]]);
+  }
+
+  console.log("Heat Data: ", heatData);
+
+  var map = L.map('map').setView([0, 0], 2);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
+
+  if (L.heatLayer) {
+    L.heatLayer(heatData, { radius: 25 }).addTo(map);
+  } else {
+    console.error("error");
+  }
+  /*]]>*/
+</script>
+</body>
+</html>
