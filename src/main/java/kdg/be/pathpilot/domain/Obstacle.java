@@ -15,6 +15,8 @@ public class Obstacle {
     @Column(name = "distance", nullable = false)
     private double distance;
 
+    private String time;
+
     public Obstacle() {
 
     }
@@ -29,5 +31,13 @@ public class Obstacle {
 
     public void setDistance(double distance) {
         this.distance = distance;
+    }
+
+    public String getTime() {
+        return time;
+    }
+
+    public void setTime(String time) {
+        this.time = time;
     }
 }
