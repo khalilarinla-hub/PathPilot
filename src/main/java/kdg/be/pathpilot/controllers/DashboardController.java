@@ -3,6 +3,7 @@ package kdg.be.pathpilot.controllers;
 
 import kdg.be.pathpilot.domain.GpsData;
 
+import kdg.be.pathpilot.service.HeatmapService;
 import kdg.be.pathpilot.service.LocationService;
 import kdg.be.pathpilot.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +23,9 @@ public class DashboardController {
 
     @Autowired
     private LocationService locationService;
+
+    @Autowired
+    private HeatmapService heatmapService;
 
 
 
@@ -56,13 +60,10 @@ public class DashboardController {
 
     @GetMapping("/dashboard/heatmap")
     public String showHeatmap(Model model) {
-        List<GpsData> locationDataList = locationService.getAllLocations();
+        List<GpsData> matchedGpsData = heatmapService.getMatchedGpsData();
+        model.addAttribute("latitudeData", matchedGpsData.stream().map(GpsData::getLatitude).toArray());
+        model.addAttribute("longitudeData", matchedGpsData.stream().map(GpsData::getLongitude).toArray());
 
-        List<Double> latitudeData = locationDataList.stream().map(GpsData::getLatitude).toList();
-        List<Double> longitudeData = locationDataList.stream().map(GpsData::getLongitude).toList();
-
-        model.addAttribute("latitudeData", latitudeData);
-        model.addAttribute("longitudeData", longitudeData);
 
         return "heatmap";
     }
@@ -72,6 +73,7 @@ public class DashboardController {
         return "map";
 
     }
+
 
 
 
