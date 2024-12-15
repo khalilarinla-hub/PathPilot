@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stats</title>
+
+  <link rel="stylesheet" href="/css/dashboard.css">
+
+
+
+
+</head>
+<body>
+
+
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <a href="/dashboard" style="text-decoration: none; color: inherit;">
+      <h2>Menu</h2>
+    </a>
+    <ul>
+      <li onclick="window.location.href='/dashboard/map'">GPS</li>
+      <li onclick="window.location.href='/dashboard/stats'">Statistics</li>
+      <li onclick="window.location.href='/dashboard/movement'">Movement</li>
+      <li onclick="window.location.href='/dashboard/heatmap'">Heat map</li>
+      <li onclick="window.location.href='/dashboard/safezone'">Safe zones</li>
+    </ul>
+    <ul class="logout">
+      <li>
+        <form th:action="@{/logout}" method="post" style="display: inline;">
+          <button type="submit" style="background: none; border: none; color: inherit; cursor: pointer; padding: 0; font: inherit;">
+            Logout
+          </button>
+        </form>
+      </li>
+    </ul>
+  </aside>
+  <main class="content">
+    <header>
+      <h1>Statistics</h1>
+    </header>
+
+    <!-- Stats Cards -->
+    <section class="stats-cards">
+      <div class="card">
+        <h2>Total Obstacles Today</h2>
+        <p th:text="${totalObstaclesToday}">--</p>
+      </div>
+
+      <div class="card">
+        <h2>Average Obstacle Distance</h2>
+        <p th:text="${averageObstacleDistance}">--</p>
+      </div>
+
+      <div class="card">
+        <h2>Travel Distance Today</h2>
+        <p th:text="${travelDistanceToday}">--</p>
+      </div>
+
+      <div class="card">
+        <h2>Walk Duration for Today</h2>
+        <p th:text="${walkDuration}">Loading...</p>
+      </div>
+
+
+      <div class="card">
+        <h2>Start Location</h2>
+        <p th:text="${startStreet}">--</p>
+      </div>
+
+      <div class="card">
+        <h2>End Location</h2>
+        <p th:text="${endStreet}">--</p>
+      </div>
+    </section>
+
+
+  </main>
+</div>
+
+
+
+
+</body>
+</html>
