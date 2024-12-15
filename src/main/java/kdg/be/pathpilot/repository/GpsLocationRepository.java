@@ -10,4 +10,6 @@ public interface GpsLocationRepository extends JpaRepository<GpsData, Integer> {
 
     GpsData findFirstByOrderByIdDesc();
     List<GpsData> findAll();
+    GpsData findFirstByOrderByIdAsc();
+
 }

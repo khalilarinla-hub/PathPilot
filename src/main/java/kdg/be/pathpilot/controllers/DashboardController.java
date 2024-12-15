@@ -2,9 +2,11 @@ package kdg.be.pathpilot.controllers;
 
 
 import kdg.be.pathpilot.domain.GpsData;
+import kdg.be.pathpilot.domain.Obstacle;
 
 import kdg.be.pathpilot.service.HeatmapService;
 import kdg.be.pathpilot.service.LocationService;
+import kdg.be.pathpilot.service.ObstacleService;
 import kdg.be.pathpilot.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
@@ -14,6 +16,8 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Controller
 public class DashboardController {
@@ -26,6 +30,9 @@ public class DashboardController {
 
     @Autowired
     private HeatmapService heatmapService;
+
+    @Autowired
+    private ObstacleService obstacleService;
 
 
 
@@ -42,17 +49,19 @@ public class DashboardController {
         return "dashboard";
     }
 
+
+
     @GetMapping("/dashboard/movement")
     public String showMovementTrends(Model model) {
-        List<GpsData> locationDataList = locationService.getAllLocations();
+        List<GpsData> gpsDataList = locationService.getAllLocations();
+        GpsData startPoint = locationService.getFirstLocation();
+        GpsData endPoint = locationService.getLastLocation();
 
-        List<String> timestamps = locationDataList.stream().map(GpsData::getTime).toList();
-        List<Double> latitudeData = locationDataList.stream().map(GpsData::getLatitude).toList();
-        List<Double> longitudeData = locationDataList.stream().map(GpsData::getLongitude).toList();
-
-        model.addAttribute("timestamps", timestamps);
-        model.addAttribute("latitudeData", latitudeData);
-        model.addAttribute("longitudeData", longitudeData);
+        model.addAttribute("timestamps", gpsDataList.stream().map(GpsData::getTime).toList());
+        model.addAttribute("latitudeData", gpsDataList.stream().map(GpsData::getLatitude).toList());
+        model.addAttribute("longitudeData", gpsDataList.stream().map(GpsData::getLongitude).toList());
+        model.addAttribute("startPoint", startPoint);
+        model.addAttribute("endPoint", endPoint);
 
         return "movement";
     }
@@ -72,6 +81,22 @@ public class DashboardController {
     public String showMap() {
         return "map";
 
+    }
+
+
+    @GetMapping("/dashboard/stats")
+    public String statsPage(Model model) {
+        // Obstacle Stats
+        model.addAttribute("totalObstaclesToday", obstacleService.getObstaclesForToday().size());
+        model.addAttribute("averageObstacleDistance", obstacleService.getAverageObstacleDistance());
+
+        // Travel Stats
+        model.addAttribute("travelDistanceToday", locationService.getTotalDistanceTraveledToday());
+        model.addAttribute("walkDuration", locationService.getWalkDurationForToday());
+        model.addAttribute("startStreet", locationService.getStartStreet());
+        model.addAttribute("endStreet", locationService.getEndStreet());
+
+        return "stats";
     }
 
 
