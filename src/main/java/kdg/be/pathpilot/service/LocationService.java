@@ -29,7 +29,7 @@ public class LocationService {
         GpsData newGps = new GpsData();
         newGps.setLatitude(latitude);
         newGps.setLongitude(longitude);
-        newGps.setTime(time);
+        newGps.setTime(timeStamp);
         locationRepository.save(newGps);        return newGps;
     }
 
@@ -47,6 +47,8 @@ public class LocationService {
         LocalDate startOfDay = LocalDate.parse(date);
         LocalDateTime start = startOfDay.atStartOfDay();
         LocalDateTime end = startOfDay.atTime(23, 59, 59);
+
+    return locationRepository.findByTimeBetween(start, end);}
 
     public GpsData getFirstLocation() {
         return locationRepository.findFirstByOrderByIdAsc(); // Fetch the record with the smallest ID
@@ -121,8 +123,10 @@ public class LocationService {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
         return allLocations.stream()
-                .filter(gps -> gps.getTime().startsWith(date.format(formatter)))
+                .filter(gps -> gps.getTime().toLocalDate().equals(date))
                 .collect(Collectors.toList());
+//                .filter(gps -> gps.getTime().startsWith(date.format(formatter)))
+//                .collect(Collectors.toList());
     }
 
     public double getTotalDistanceTraveledForDate(LocalDate date) {
@@ -147,8 +151,8 @@ public class LocationService {
             return "No data available";
         }
 
-        String startTime = locations.get(0).getTime();
-        String endTime = locations.get(locations.size() - 1).getTime();
+        String startTime = String.valueOf(locations.get(0).getTime());
+        String endTime = String.valueOf(locations.get(locations.size() - 1).getTime());
 
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         LocalDateTime start = LocalDateTime.parse(startTime, formatter);
