@@ -13,6 +13,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Controller
@@ -42,21 +43,23 @@ public class DashboardController {
         return "dashboard";
     }
 
-    @GetMapping("/dashboard/movement")
-    public String showMovementTrends(Model model) {
-        List<GpsData> locationDataList = locationService.getAllLocations();
+    @GetMapping("/dashboard/movement-trends")
+    public String showMovementTrends() {
+/*        List<GpsData> locationDataList = locationService.getAllLocations();
 
-        List<String> timestamps = locationDataList.stream().map(GpsData::getTime).toList();
+        List<LocalDateTime> timestamps = locationDataList.stream().map(GpsData::getTimeStamp).toList();
         List<Double> latitudeData = locationDataList.stream().map(GpsData::getLatitude).toList();
         List<Double> longitudeData = locationDataList.stream().map(GpsData::getLongitude).toList();
 
         model.addAttribute("timestamps", timestamps);
         model.addAttribute("latitudeData", latitudeData);
-        model.addAttribute("longitudeData", longitudeData);
-
-        return "movement";
+        model.addAttribute("longitudeData", longitudeData);*/
+        return "movement-trends";
     }
-
+    @GetMapping("/dashboard/frequent-routes")
+    public String showFrequentRoutes() {
+        return "frequent-routes";
+    }
 
     @GetMapping("/dashboard/heatmap")
     public String showHeatmap(Model model) {

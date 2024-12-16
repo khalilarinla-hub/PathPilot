@@ -58,7 +58,7 @@ public class UserController {
 
     @GetMapping("/tutorial")
     public String tutorial() {
-        return "tutorial"; // Returns the tutorial.html page
+        return "frequent-routes"; // Returns the frequent-routes.html page
     }
 
     @GetMapping("/analytics")

@@ -1,0 +1,17 @@
+{
+  "name": "main",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.com/kdg-ti/integration-2.1/24-25/team-16/pathpilot.git"
+  },
+  "private": true,
+  "dependencies": {
+    "leaflet.heat": "^0.2.0"
+  }
+}

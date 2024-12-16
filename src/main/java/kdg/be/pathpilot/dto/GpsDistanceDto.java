@@ -1,11 +1,13 @@
 package kdg.be.pathpilot.dto;
 
+import java.time.LocalDateTime;
+
 public class GpsDistanceDto {
 
 
     private double latitude;
     private double longitude;
-    private String time;
+    private LocalDateTime time;
     private double distance;
 
     // Getters and setters
@@ -25,11 +27,11 @@ public class GpsDistanceDto {
         this.longitude = longitude;
     }
 
-    public String getTime() {
+    public LocalDateTime getTime() {
         return time;
     }
 
-    public void setTime(String time) {
+    public void setTime(LocalDateTime time) {
         this.time = time;
     }
 
