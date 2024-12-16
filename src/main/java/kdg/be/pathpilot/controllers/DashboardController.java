@@ -15,6 +15,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -110,6 +111,14 @@ public class DashboardController {
         model.addAttribute("selectedDate", selectedDate);
 
         return "stats";
+    }
+
+
+    @GetMapping("/dashboard/stats/trends")
+    @ResponseBody
+    public Map<String, Integer> getObstacleTrends(@RequestParam String date) {
+        LocalDate selectedDate = LocalDate.parse(date); // Convert date from request
+        return obstacleService.getObstacleTrendsForDay(selectedDate);
     }
 
 
