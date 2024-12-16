@@ -38,13 +38,22 @@
   <main class="content">
     <header>
       <h1>Statistics</h1>
+      <form method="get" th:action="@{/dashboard/stats}">
+        <label for="date">Select Date:</label>
+        <input type="date" id="date" name="date"
+               th:value="${selectedDate}"
+               max="${#dates.format(java.time.LocalDate.now(), 'yyyy-MM-dd')}">
+        <button type="submit">Filter</button>
+      </form>
     </header>
 
     <!-- Stats Cards -->
     <section class="stats-cards">
+      <h2 th:text="'Statistics for: ' + ${selectedDate}">Statistics for: --</h2>
+
       <div class="card">
-        <h2>Total Obstacles Today</h2>
-        <p th:text="${totalObstaclesToday}">--</p>
+        <h2>Total Obstacles</h2>
+        <p th:text="${totalObstacles}">--</p>
       </div>
 
       <div class="card">
@@ -53,15 +62,14 @@
       </div>
 
       <div class="card">
-        <h2>Travel Distance Today (km)</h2>
-        <p th:text="${travelDistanceToday}">--</p>
+        <h2>Travel Distance (km)</h2>
+        <p th:text="${travelDistance}">--</p>
       </div>
 
       <div class="card">
-        <h2>Walk Duration for Today</h2>
-        <p th:text="${walkDuration}">Loading...</p>
+        <h2>Walk Duration</h2>
+        <p th:text="${walkDuration}">--</p>
       </div>
-
 
       <div class="card">
         <h2>Start Location</h2>
@@ -73,6 +81,7 @@
         <p th:text="${endStreet}">--</p>
       </div>
     </section>
+
 
 
   </main>

@@ -54,20 +54,21 @@ public class ObstacleService {
 
 
 
-    public List<Obstacle> getObstaclesForToday() {
-        LocalDate today = LocalDate.now();
+
+    public List<Obstacle> getObstaclesForDate(LocalDate date) {
         return obstacleRepository.findAll().stream()
-                .filter(obstacle -> obstacle.getTime().startsWith(today.toString()))
+                .filter(obstacle -> obstacle.getTime().startsWith(date.toString()))
                 .toList();
     }
 
-    public double getAverageObstacleDistance() {
-        List<Obstacle> obstacles = getObstaclesForToday();
+    public double getAverageObstacleDistanceForDate(LocalDate date) {
+        List<Obstacle> obstacles = getObstaclesForDate(date);
         double average = obstacles.stream().mapToDouble(Obstacle::getDistance).average().orElse(0.0);
 
         // Round to 2 decimal places
         return roundToTwoDecimalPlaces(average);
     }
+
 
 
     private double roundToTwoDecimalPlaces(double value) {
