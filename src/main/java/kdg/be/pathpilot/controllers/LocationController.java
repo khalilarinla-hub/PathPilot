@@ -2,7 +2,6 @@ package kdg.be.pathpilot.controllers;
 
 
 import kdg.be.pathpilot.domain.GpsData;
-import kdg.be.pathpilot.repository.GpsLocationRepository;
 import kdg.be.pathpilot.service.LocationService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -11,8 +10,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/location")
 public class LocationController {
 
-
-    private LocationService locationService;
+    private final LocationService locationService;
 
     public LocationController(LocationService locationService) {
         this.locationService = locationService;
@@ -22,9 +20,9 @@ public class LocationController {
     public ResponseEntity<String> addGpsData(@RequestBody GpsData gpsData) {
         if (gpsData != null) {
              locationService.addGpsData(gpsData.getLatitude(), gpsData.getLongitude(), gpsData.getTime());
-            return ResponseEntity.ok("location recived");
+            return ResponseEntity.ok("location received");
         } else {
-            System.out.println("no locaiton data");
+            System.out.println("no location data");
             return ResponseEntity.badRequest().body("wrong location data");
         }
     }

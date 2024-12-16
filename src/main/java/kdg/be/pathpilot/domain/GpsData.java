@@ -3,6 +3,8 @@ package kdg.be.pathpilot.domain;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "gps_data")
 public class GpsData {
@@ -13,11 +15,10 @@ public class GpsData {
 
     private double latitude;
     private double longitude;
-    private String time;
-
+    private LocalDateTime time;
 
     public GpsData(){}
-    public GpsData(double latitude, double longitude, String time) {
+    public GpsData(double latitude, double longitude, LocalDateTime time) {
         this.latitude = latitude;
         this.longitude = longitude;
         this.time =time;
@@ -37,11 +38,11 @@ public class GpsData {
         this.longitude = longitude;
     }
 
-    public String getTime() {
+    public LocalDateTime getTime() {
         return time;
     }
 
-    public void setTime(String time) {
+    public void setTime(LocalDateTime time) {
         this.time = time;
     }
 }

@@ -52,23 +52,23 @@ public class DashboardController {
         return "dashboard";
     }
 
+    @GetMapping("/dashboard/movement-trends")
+    public String showMovementTrends() {
+/*        List<GpsData> locationDataList = locationService.getAllLocations();
 
+        List<LocalDateTime> timestamps = locationDataList.stream().map(GpsData::getTimeStamp).toList();
+        List<Double> latitudeData = locationDataList.stream().map(GpsData::getLatitude).toList();
+        List<Double> longitudeData = locationDataList.stream().map(GpsData::getLongitude).toList();
 
-    @GetMapping("/dashboard/movement")
-    public String showMovementTrends(Model model) {
-        List<GpsData> gpsDataList = locationService.getAllLocations();
-        GpsData startPoint = locationService.getFirstLocation();
-        GpsData endPoint = locationService.getLastLocation();
-
-        model.addAttribute("timestamps", gpsDataList.stream().map(GpsData::getTime).toList());
-        model.addAttribute("latitudeData", gpsDataList.stream().map(GpsData::getLatitude).toList());
-        model.addAttribute("longitudeData", gpsDataList.stream().map(GpsData::getLongitude).toList());
-        model.addAttribute("startPoint", startPoint);
-        model.addAttribute("endPoint", endPoint);
-
-        return "movement";
+        model.addAttribute("timestamps", timestamps);
+        model.addAttribute("latitudeData", latitudeData);
+        model.addAttribute("longitudeData", longitudeData);*/
+        return "movement-trends";
     }
-
+    @GetMapping("/dashboard/frequent-routes")
+    public String showFrequentRoutes() {
+        return "frequent-routes";
+    }
 
     @GetMapping("/dashboard/heatmap")
     public String showHeatmap(Model model) {

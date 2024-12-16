@@ -1,7 +1,6 @@
 package kdg.be.pathpilot.service;
 
 import kdg.be.pathpilot.domain.GpsData;
-import kdg.be.pathpilot.domain.Obstacle;
 import kdg.be.pathpilot.repository.GpsLocationRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
@@ -26,7 +25,7 @@ public class LocationService {
     }
 
 
-    public GpsData addGpsData(double latitude, double longitude, String time) {
+    public GpsData addGpsData(double latitude, double longitude, LocalDateTime timeStamp) {
         GpsData newGps = new GpsData();
         newGps.setLatitude(latitude);
         newGps.setLongitude(longitude);
@@ -44,6 +43,10 @@ public class LocationService {
         return locationRepository.findAll();
     }
 
+    public List<GpsData> getLocationsByDate(String date) {
+        LocalDate startOfDay = LocalDate.parse(date);
+        LocalDateTime start = startOfDay.atStartOfDay();
+        LocalDateTime end = startOfDay.atTime(23, 59, 59);
 
     public GpsData getFirstLocation() {
         return locationRepository.findFirstByOrderByIdAsc(); // Fetch the record with the smallest ID
