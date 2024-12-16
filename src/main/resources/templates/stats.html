@@ -5,6 +5,9 @@
     <title>Stats</title>
 
   <link rel="stylesheet" href="/css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/js/obstacle-trends.js"></script>
+
 
 
 
@@ -38,13 +41,22 @@
   <main class="content">
     <header>
       <h1>Statistics</h1>
+      <form method="get" th:action="@{/dashboard/stats}">
+        <label for="date">Select Date:</label>
+        <input type="date" id="date" name="date"
+               th:value="${selectedDate}"
+               max="${#dates.format(java.time.LocalDate.now(), 'yyyy-MM-dd')}">
+        <button type="submit">Filter</button>
+      </form>
     </header>
 
     <!-- Stats Cards -->
     <section class="stats-cards">
+<!--      <h2 th:text="'Statistics for: ' + ${selectedDate}">Statistics for: &#45;&#45;</h2>-->
+
       <div class="card">
-        <h2>Total Obstacles Today</h2>
-        <p th:text="${totalObstaclesToday}">--</p>
+        <h2>Total Obstacles</h2>
+        <p th:text="${totalObstacles}">--</p>
       </div>
 
       <div class="card">
@@ -53,15 +65,14 @@
       </div>
 
       <div class="card">
-        <h2>Travel Distance Today</h2>
-        <p th:text="${travelDistanceToday}">--</p>
+        <h2>Travel Distance (km)</h2>
+        <p th:text="${travelDistance}">--</p>
       </div>
 
       <div class="card">
-        <h2>Walk Duration for Today</h2>
-        <p th:text="${walkDuration}">Loading...</p>
+        <h2>Walk Duration</h2>
+        <p th:text="${walkDuration}">--</p>
       </div>
-
 
       <div class="card">
         <h2>Start Location</h2>
@@ -73,6 +84,21 @@
         <p th:text="${endStreet}">--</p>
       </div>
     </section>
+
+
+    <br><br><br><br><br><br><br><br>
+    <section class="obstacle-trends">
+      <h2>Obstacle Trends</h2>
+
+      <!-- Date Filter -->
+      <label for="trend-date">Select Date:</label>
+      <input type="date" id="trend-date" onchange="fetchObstacleTrends()" />
+
+      <!-- Chart -->
+      <canvas id="obstacle-trends-chart" width="400" height="200"></canvas>
+    </section>
+
+
 
 
   </main>

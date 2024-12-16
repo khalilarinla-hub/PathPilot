@@ -14,8 +14,10 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -86,19 +88,39 @@ public class DashboardController {
 
 
     @GetMapping("/dashboard/stats")
-    public String statsPage(Model model) {
+    public String statsPage(
+            @RequestParam(required = false) String date,
+            Model model
+    ) {
+        // Parse the date or use today's date as default
+        LocalDate selectedDate = (date != null && !date.isEmpty())
+                ? LocalDate.parse(date)
+                : LocalDate.now();
+
         // Obstacle Stats
-        model.addAttribute("totalObstaclesToday", obstacleService.getObstaclesForToday().size());
-        model.addAttribute("averageObstacleDistance", obstacleService.getAverageObstacleDistance());
+        model.addAttribute("totalObstacles", obstacleService.getObstaclesForDate(selectedDate).size());
+        model.addAttribute("averageObstacleDistance", obstacleService.getAverageObstacleDistanceForDate(selectedDate));
 
         // Travel Stats
-        model.addAttribute("travelDistanceToday", locationService.getTotalDistanceTraveledToday());
-        model.addAttribute("walkDuration", locationService.getWalkDurationForToday());
-        model.addAttribute("startStreet", locationService.getStartStreet());
-        model.addAttribute("endStreet", locationService.getEndStreet());
+        model.addAttribute("travelDistance", locationService.getTotalDistanceTraveledForDate(selectedDate));
+        model.addAttribute("walkDuration", locationService.getWalkDurationForDate(selectedDate));
+        model.addAttribute("startStreet", locationService.getStartStreetForDate(selectedDate));
+        model.addAttribute("endStreet", locationService.getEndStreetForDate(selectedDate));
+
+        // Add selected date to model for display
+        model.addAttribute("selectedDate", selectedDate);
 
         return "stats";
     }
+
+
+    @GetMapping("/dashboard/stats/trends")
+    @ResponseBody
+    public Map<String, Integer> getObstacleTrends(@RequestParam String date) {
+        LocalDate selectedDate = LocalDate.parse(date); // Convert date from request
+        return obstacleService.getObstacleTrendsForDay(selectedDate);
+    }
+
 
 
 
