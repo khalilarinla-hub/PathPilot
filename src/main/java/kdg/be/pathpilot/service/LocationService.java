@@ -79,20 +79,47 @@ public class LocationService {
         try {
             // Call API and get address
             Map<String, Object> response = restTemplate.getForObject(url, Map.class);
-            Map<String, String> address = (Map<String, String>) response.get("address");
-            return address.getOrDefault("road", "Unknown Street");
+
+            // Check if response contains the address key
+            if (response != null && response.containsKey("address")) {
+                Map<String, Object> address = (Map<String, Object>) response.get("address");
+
+                // Safely extract street and postcode
+                String street = (address.get("road") != null) ? address.get("road").toString() : "Unknown Street";
+                String postcode = (address.get("postcode") != null) ? address.get("postcode").toString() : "Unknown Postcode";
+
+                // Return combined result
+                return street + " (" + postcode + ")";
+            }
+
+            return "Address Not Found";
         } catch (Exception e) {
             return "Address Not Found";
         }
     }
 
+
+
+
     public String getStartStreet() {
-        GpsData startLocation = getFirstLocation();
+        List<GpsData> todayLocations = getLocationsForToday();
+        if (todayLocations.isEmpty()) {
+            return "No data available for today"; // Handle the case where there's no data for today
+        }
+
+        GpsData startLocation = todayLocations.get(0); // Get the first location of the day
         return getStreetName(startLocation.getLatitude(), startLocation.getLongitude());
     }
 
+
+
     public String getEndStreet() {
-        GpsData endLocation = getLastLocation();
+        List<GpsData> todayLocations = getLocationsForToday();
+        if (todayLocations.isEmpty()) {
+            return "No data available for today"; // Handle the case where there's no data for today
+        }
+
+        GpsData endLocation = todayLocations.get(todayLocations.size() - 1); // Get the last location of the day
         return getStreetName(endLocation.getLatitude(), endLocation.getLongitude());
     }
 
