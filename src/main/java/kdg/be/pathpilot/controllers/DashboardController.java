@@ -2,9 +2,11 @@ package kdg.be.pathpilot.controllers;
 
 
 import kdg.be.pathpilot.domain.GpsData;
+import kdg.be.pathpilot.domain.Obstacle;
 
 import kdg.be.pathpilot.service.HeatmapService;
 import kdg.be.pathpilot.service.LocationService;
+import kdg.be.pathpilot.service.ObstacleService;
 import kdg.be.pathpilot.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
@@ -15,6 +17,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Controller
 public class DashboardController {
@@ -27,6 +31,9 @@ public class DashboardController {
 
     @Autowired
     private HeatmapService heatmapService;
+
+    @Autowired
+    private ObstacleService obstacleService;
 
 
 
@@ -75,6 +82,22 @@ public class DashboardController {
     public String showMap() {
         return "map";
 
+    }
+
+
+    @GetMapping("/dashboard/stats")
+    public String statsPage(Model model) {
+        // Obstacle Stats
+        model.addAttribute("totalObstaclesToday", obstacleService.getObstaclesForToday().size());
+        model.addAttribute("averageObstacleDistance", obstacleService.getAverageObstacleDistance());
+
+        // Travel Stats
+        model.addAttribute("travelDistanceToday", locationService.getTotalDistanceTraveledToday());
+        model.addAttribute("walkDuration", locationService.getWalkDurationForToday());
+        model.addAttribute("startStreet", locationService.getStartStreet());
+        model.addAttribute("endStreet", locationService.getEndStreet());
+
+        return "stats";
     }
 
 

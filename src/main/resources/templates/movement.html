@@ -3,7 +3,8 @@
 <head>
     <title>Movement Trends</title>
     <link rel="stylesheet" href="/css/dashboard.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
 <div class="dashboard-container">
@@ -32,65 +33,34 @@
         <header>
             <h1>Movement Trends</h1>
         </header>
-        <div id="movement-content">
-            <h2>Location Movement Over Time</h2>
-            <canvas id="movementChart" width="400" height="200"></canvas>
+
+        <!-- Summary Section -->
+        <div id="movement-summary">
+            <h2>Movement Summary</h2>
+            <p>
+                <strong>Start Point:</strong>
+                <span th:text="${startPoint != null ? '(' + startPoint.latitude + ', ' + startPoint.longitude + ') at ' + startPoint.time : 'N/A'}"></span>
+            </p>
+            <p>
+                <strong>End Point:</strong>
+                <span th:text="${endPoint != null ? '(' + endPoint.latitude + ', ' + endPoint.longitude + ') at ' + endPoint.time : 'N/A'}"></span>
+            </p>
         </div>
+
+        <!-- Map Section -->
+        <div id="map" style="height: 500px; margin-top: 20px;"
+             data-start-lat="${startPoint.latitude}"
+             data-start-lng="${startPoint.longitude}"
+             data-end-lat="${endPoint.latitude}"
+             data-end-lng="${endPoint.longitude}"></div>
     </main>
 </div>
 
-<script th:inline="javascript">
-    var timestamps = /*[[${timestamps}]]*/ [];
-    var latitudeData = /*[[${latitudeData}]]*/ [];
-    var longitudeData = /*[[${longitudeData}]]*/ [];
+<!--<script src="/js/movement-map.js"></script>-->
 
-    console.log('Timestamps:', timestamps); // Debugging: Check if timestamps are populated
-    console.log('Latitude Data:', latitudeData); // Debugging: Check latitude data
-    console.log('Longitude Data:', longitudeData); // Debugging: Check longitude data
 
-    // Initialize the chart
-    var ctx = document.getElementById('movementChart').getContext('2d');
-    var movementChart = new Chart(ctx, {
-        type: 'line',
-        data: {
-            labels: timestamps, // Use timestamps for X-axis
-            datasets: [
-                {
-                    label: 'Latitude',
-                    data: latitudeData, // Use latitudeData for Y-axis
-                    borderColor: 'rgba(75, 192, 192, 1)',
-                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
-                    tension: 0.3,
-                    fill: true,
-                },
-                {
-                    label: 'Longitude',
-                    data: longitudeData, // Use longitudeData for Y-axis
-                    borderColor: 'rgba(255, 99, 132, 1)',
-                    backgroundColor: 'rgba(255, 99, 132, 0.2)',
-                    tension: 0.3,
-                    fill: true,
-                }
-            ]
-        },
-        options: {
-            scales: {
-                x: {
-                    title: {
-                        display: true,
-                        text: 'Timestamp',
-                    }
-                },
-                y: {
-                    title: {
-                        display: true,
-                        text: 'Coordinate Value',
-                    },
-                    beginAtZero: false // Ensure coordinates are not forced to start from zero
-                }
-            }
-        }
-    });
-</script>
+
+
+
 </body>
 </html>
