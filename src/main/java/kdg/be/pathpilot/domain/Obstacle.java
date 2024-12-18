@@ -2,6 +2,9 @@ package kdg.be.pathpilot.domain;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "obstacle")
 public class Obstacle {
@@ -15,7 +18,7 @@ public class Obstacle {
     @Column(name = "distance", nullable = false)
     private double distance;
 
-    private String time;
+    private LocalDateTime time;
 
     public Obstacle() {
 
@@ -33,11 +36,11 @@ public class Obstacle {
         this.distance = distance;
     }
 
-    public String getTime() {
+    public LocalDateTime getTime() {
         return time;
     }
 
-    public void setTime(String time) {
+    public void setTime(LocalDateTime time) {
         this.time = time;
     }
 }

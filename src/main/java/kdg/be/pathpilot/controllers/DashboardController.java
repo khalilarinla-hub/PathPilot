@@ -110,15 +110,23 @@ public class DashboardController {
         // Add selected date to model for display
         model.addAttribute("selectedDate", selectedDate);
 
+        Map<String, Integer> trends = obstacleService.getAllObstacleTrends();
+        model.addAttribute("obstacleTrends", trends);
+
+        Map<String, String> busiestAndLeastBusy = obstacleService.getBusiestAndLeastBusyHours();
+        model.addAttribute("busiestHour", busiestAndLeastBusy.get("busiest"));
+        model.addAttribute("leastBusyHour", busiestAndLeastBusy.get("leastBusy"));
+
         return "stats";
     }
 
 
     @GetMapping("/dashboard/stats/trends")
     @ResponseBody
-    public Map<String, Integer> getObstacleTrends(@RequestParam String date) {
-        LocalDate selectedDate = LocalDate.parse(date); // Convert date from request
-        return obstacleService.getObstacleTrendsForDay(selectedDate);
+    public Map<String, Integer> getObstacleTrends() {
+        return obstacleService.getAllObstacleTrends();
+
+
     }
 
 
