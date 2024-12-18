@@ -123,10 +123,8 @@ public class LocationService {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
         return allLocations.stream()
-                .filter(gps -> gps.getTime().toLocalDate().equals(date))
+                .filter(gps -> gps.getTime().toLocalDate().equals(date)) // Compare only the date part
                 .collect(Collectors.toList());
-//                .filter(gps -> gps.getTime().startsWith(date.format(formatter)))
-//                .collect(Collectors.toList());
     }
 
     public double getTotalDistanceTraveledForDate(LocalDate date) {

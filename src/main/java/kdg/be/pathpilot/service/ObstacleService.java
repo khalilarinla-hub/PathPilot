@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.*;
 
@@ -55,7 +56,7 @@ public class ObstacleService {
 
     public List<Obstacle> getObstaclesForDate(LocalDate date) {
         return obstacleRepository.findAll().stream()
-                .filter(obstacle -> obstacle.getTime().startsWith(date.toString()))
+                .filter(obstacle -> obstacle.getTime().toLocalDate().equals(date))
                 .toList();
     }
 
@@ -77,39 +78,59 @@ public class ObstacleService {
 
 
 
-    public Map<String, Integer> getObstacleTrendsForDay(LocalDate date) {
-        List<Obstacle> obstaclesForDay = obstacleRepository.findAll().stream()
-                .filter(obstacle -> obstacle.getTime().startsWith(date.toString()))
-                .toList();
+    public Map<String, Integer> getAllObstacleTrends() {
+        List<Obstacle> allObstacles = obstacleRepository.findAll();
 
-        // Define time ranges
-        Map<String, Integer> trends = new HashMap<>();
-        trends.put("00:00-06:00", 0);
-        trends.put("06:00-12:00", 0);
-        trends.put("12:00-18:00", 0);
-        trends.put("18:00-24:00", 0);
+        // Initialize hour ranges
+        Map<String, Integer> hourRanges = new LinkedHashMap<>();
+        hourRanges.put("00:00-06:00", 0);
+        hourRanges.put("06:00-12:00", 0);
+        hourRanges.put("12:00-18:00", 0);
+        hourRanges.put("18:00-24:00", 0);
 
-        // Categorize obstacles into time ranges
-        for (Obstacle obstacle : obstaclesForDay) {
-            String time = obstacle.getTime().split(" ")[1];
-            LocalTime obstacleTime = LocalTime.parse(time);
+        // Group obstacles into hourly ranges
+        for (Obstacle obstacle : allObstacles) {
+            LocalDateTime time = obstacle.getTime(); // Assuming time is stored as "yyyy-MM-dd HH:mm:ss"
+            int hour = time.getHour();
 
-            if (obstacleTime.isBefore(LocalTime.of(6, 0))) {
-                trends.put("00:00-06:00", trends.get("00:00-06:00") + 1);
-            } else if (obstacleTime.isBefore(LocalTime.of(12, 0))) {
-                trends.put("06:00-12:00", trends.get("06:00-12:00") + 1);
-            } else if (obstacleTime.isBefore(LocalTime.of(18, 0))) {
-                trends.put("12:00-18:00", trends.get("12:00-18:00") + 1);
-            } else {
-                trends.put("18:00-24:00", trends.get("18:00-24:00") + 1);
+            if (hour >= 0 && hour < 6) {
+                hourRanges.put("00:00-06:00", hourRanges.get("00:00-06:00") + 1);
+            } else if (hour >= 6 && hour < 12) {
+                hourRanges.put("06:00-12:00", hourRanges.get("06:00-12:00") + 1);
+            } else if (hour >= 12 && hour < 18) {
+                hourRanges.put("12:00-18:00", hourRanges.get("12:00-18:00") + 1);
+            } else if (hour >= 18 && hour < 24) {
+                hourRanges.put("18:00-24:00", hourRanges.get("18:00-24:00") + 1);
             }
         }
 
-        return trends;
+        return hourRanges;
     }
 
+    // Get busiest and least busy hours
+    public Map<String, String> getBusiestAndLeastBusyHours() {
+        Map<String, Integer> trends = getAllObstacleTrends();
+        int max = trends.values().stream().max(Integer::compareTo).orElse(0);
+        int min = trends.values().stream().min(Integer::compareTo).orElse(0);
 
+        String busiest = trends.entrySet().stream()
+                .filter(entry -> entry.getValue() == max)
+                .map(Map.Entry::getKey)
+                .findFirst()
+                .orElse("No data");
 
+        String leastBusy = trends.entrySet().stream()
+                .filter(entry -> entry.getValue() == min)
+                .map(Map.Entry::getKey)
+                .findFirst()
+                .orElse("No data");
+
+        Map<String, String> result = new HashMap<>();
+        result.put("busiest", busiest);
+        result.put("leastBusy", leastBusy);
+
+        return result;
+    }
 
 
 

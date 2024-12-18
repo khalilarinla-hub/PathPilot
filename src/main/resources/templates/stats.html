@@ -22,11 +22,11 @@
       <h2>Menu</h2>
     </a>
     <ul>
-      <li onclick="window.location.href='/dashboard/map'">GPS</li>
-      <li onclick="window.location.href='/dashboard/stats'">Statistics</li>
-      <li onclick="window.location.href='/dashboard/movement'">Movement</li>
-      <li onclick="window.location.href='/dashboard/heatmap'">Heat map</li>
-      <li onclick="window.location.href='/dashboard/safezone'">Safe zones</li>
+        <li onclick="window.location.href='/dashboard/map'">GPS</li>
+        <li onclick="window.location.href='/dashboard/stats'">Statistics</li>
+        <li onclick="window.location.href='/dashboard/movement-trends'">Movement</li>
+        <li onclick="window.location.href='/dashboard/heatmap'">Heat map</li>
+        <li onclick="window.location.href='/dashboard/frequent-routes'">Frequent Routes</li>
     </ul>
     <ul class="logout">
       <li>
@@ -52,7 +52,7 @@
 
     <!-- Stats Cards -->
     <section class="stats-cards">
-<!--      <h2 th:text="'Statistics for: ' + ${selectedDate}">Statistics for: &#45;&#45;</h2>-->
+
 
       <div class="card">
         <h2>Total Obstacles</h2>
@@ -90,12 +90,14 @@
     <section class="obstacle-trends">
       <h2>Obstacle Trends</h2>
 
-      <!-- Date Filter -->
-      <label for="trend-date">Select Date:</label>
-      <input type="date" id="trend-date" onchange="fetchObstacleTrends()" />
+
 
       <!-- Chart -->
       <canvas id="obstacle-trends-chart" width="400" height="200"></canvas>
+      <strong> <p>Busiest Hours: <span th:text="${busiestHour}">--</span></p> </strong>
+      <strong> <p>Least Busy Hours: <span th:text="${leastBusyHour}">--</span></p> </strong>
+
+
     </section>
 
 
