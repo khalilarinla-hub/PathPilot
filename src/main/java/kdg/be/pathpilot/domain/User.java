@@ -20,11 +20,12 @@ public class User {
 
     }
 
-    public User(String username, String password, String fullname) {
+    public User(String username, String password, String fullname,Long productId) {
         super();
         this.username = username;
         this.password = password;
         this.fullname = fullname;
+        this.productId = productId;
     }
 
     public Long getId() {

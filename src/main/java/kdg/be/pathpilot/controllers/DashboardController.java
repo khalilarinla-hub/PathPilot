@@ -43,7 +43,7 @@ public class DashboardController {
     public String showDashboard(Model model){
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication == null || !authentication.isAuthenticated() || "anonymousUser".equals(authentication.getName())) {
-            return "redirect:/login"; // Redirect to login page if not authenticated
+            return "redirect:/login";
         }
         String username = authentication.getName();
 
