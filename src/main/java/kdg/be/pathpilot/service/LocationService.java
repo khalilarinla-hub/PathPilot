@@ -49,6 +49,8 @@ public class LocationService {
         LocalDateTime start = startOfDay.atStartOfDay();
         LocalDateTime end = startOfDay.atTime(23, 59, 59);
 
+        return locationRepository.findByTimeBetween(start, end);}
+
     public GpsData getFirstLocation() {
         return locationRepository.findFirstByOrderByIdAsc(); // Fetch the record with the smallest ID
     }
@@ -59,22 +61,6 @@ public class LocationService {
     }
 
 
-    public double getTotalDistanceTraveledToday() {
-        List<GpsData> todayLocations = getLocationsForToday();
-        if (todayLocations.size() < 2) {
-            return 0.0; // Not enough data points to calculate distance
-        }
-
-        double totalDistance = 0.0;
-        for (int i = 0; i < todayLocations.size() - 1; i++) {
-            GpsData point1 = todayLocations.get(i);
-            GpsData point2 = todayLocations.get(i + 1);
-            totalDistance += calculateDistance(point1, point2);
-        }
-        return roundToTwoDecimalPlaces(totalDistance);
-    }
-
-
 
 
     public String getStreetName(double latitude, double longitude) {
@@ -82,33 +68,25 @@ public class LocationService {
         try {
             // Call API and get address
             Map<String, Object> response = restTemplate.getForObject(url, Map.class);
-            Map<String, String> address = (Map<String, String>) response.get("address");
-            return address.getOrDefault("road", "Unknown Street");
+
+            // Check if response contains the address key
+            if (response != null && response.containsKey("address")) {
+                Map<String, Object> address = (Map<String, Object>) response.get("address");
+
+                // Safely extract street and postcode
+                String street = (address.get("road") != null) ? address.get("road").toString() : "Unknown Street";
+                String postcode = (address.get("postcode") != null) ? address.get("postcode").toString() : "Unknown Postcode";
+
+                // Return combined result
+                return street + " (" + postcode + ")";
+            }
+
+            return "Address Not Found";
         } catch (Exception e) {
             return "Address Not Found";
         }
     }
 
-    public String getStartStreet() {
-        GpsData startLocation = getFirstLocation();
-        return getStreetName(startLocation.getLatitude(), startLocation.getLongitude());
-    }
-
-    public String getEndStreet() {
-        GpsData endLocation = getLastLocation();
-        return getStreetName(endLocation.getLatitude(), endLocation.getLongitude());
-    }
-
-
-    public List<GpsData> getLocationsForToday() {
-        List<GpsData> allLocations = getAllLocations(); // Ensure this fetches all GPS data
-        LocalDate today = LocalDate.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-
-        return allLocations.stream()
-                .filter(gps -> gps.getTime().startsWith(today.format(formatter)))
-                .collect(Collectors.toList());
-    }
 
 
     private double calculateDistance(GpsData point1, GpsData point2) {
@@ -139,26 +117,45 @@ public class LocationService {
     }
 
 
-    public String getWalkDurationForToday() {
-        List<GpsData> todayLocations = getLocationsForToday();
+    public List<GpsData> getLocationsForDate(LocalDate date) {
+        List<GpsData> allLocations = getAllLocations();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
-        if (todayLocations.isEmpty()) {
-            return "No data available"; // No GPS data for today
+        return allLocations.stream()
+                .filter(gps -> gps.getTime().toLocalDate().equals(date)) // Compare only the date part
+                .collect(Collectors.toList());
+    }
+
+    public double getTotalDistanceTraveledForDate(LocalDate date) {
+        List<GpsData> locations = getLocationsForDate(date);
+        if (locations.size() < 2) {
+            return 0.0; // Not enough data points
         }
 
-        // Get the earliest and latest times from today's locations
-        String startTime = todayLocations.get(0).getTime();
-        String endTime = todayLocations.get(todayLocations.size() - 1).getTime();
+        double totalDistance = 0.0;
+        for (int i = 0; i < locations.size() - 1; i++) {
+            GpsData point1 = locations.get(i);
+            GpsData point2 = locations.get(i + 1);
+            totalDistance += calculateDistance(point1, point2);
+        }
+        return roundToTwoDecimalPlaces(totalDistance);
+    }
 
-        // Parse times as LocalDateTime
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+    public String getWalkDurationForDate(LocalDate date) {
+        List<GpsData> locations = getLocationsForDate(date);
+
+        if (locations.isEmpty()) {
+            return "No data available";
+        }
+
+        String startTime = String.valueOf(locations.get(0).getTime());
+        String endTime = String.valueOf(locations.get(locations.size() - 1).getTime());
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm");
         LocalDateTime start = LocalDateTime.parse(startTime, formatter);
         LocalDateTime end = LocalDateTime.parse(endTime, formatter);
 
-        // Calculate duration
         Duration duration = Duration.between(start, end);
-
-        // Format the duration as HH:mm:ss
         long hours = duration.toHours();
         long minutes = duration.toMinutes() % 60;
         long seconds = duration.getSeconds() % 60;
@@ -166,10 +163,25 @@ public class LocationService {
         return String.format("%02d:%02d:%02d", hours, minutes, seconds);
     }
 
+    public String getStartStreetForDate(LocalDate date) {
+        List<GpsData> locations = getLocationsForDate(date);
+        if (locations.isEmpty()) {
+            return "No data available";
+        }
 
+        GpsData startLocation = locations.get(0);
+        return getStreetName(startLocation.getLatitude(), startLocation.getLongitude());
+    }
 
+    public String getEndStreetForDate(LocalDate date) {
+        List<GpsData> locations = getLocationsForDate(date);
+        if (locations.isEmpty()) {
+            return "No data available";
+        }
 
-
+        GpsData endLocation = locations.get(locations.size() - 1);
+        return getStreetName(endLocation.getLatitude(), endLocation.getLongitude());
+    }
 
 
 }

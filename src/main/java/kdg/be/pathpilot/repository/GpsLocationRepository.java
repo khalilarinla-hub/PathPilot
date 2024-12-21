@@ -15,8 +15,6 @@ public interface GpsLocationRepository extends JpaRepository<GpsData, Integer> {
     GpsData findFirstByOrderByIdDesc();
     List<GpsData> findAll();
     List<GpsData> findByTimeBetween(LocalDateTime start, LocalDateTime end);
-
-    @Query("SELECT g FROM GpsData g WHERE DATE(g.time) = :selectedDate ORDER BY g.time")
-    List<GpsData> findByDate(@Param("selectedDate") LocalDate selectedDate);
+    GpsData findFirstByOrderByIdAsc();
 
 }
