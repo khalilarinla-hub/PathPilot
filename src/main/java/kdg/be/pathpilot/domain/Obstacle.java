@@ -18,6 +18,7 @@ public class Obstacle {
     @Column(name = "distance", nullable = false)
     private double distance;
 
+    @Column(name = "time")
     private LocalDateTime time;
 
     public Obstacle() {
