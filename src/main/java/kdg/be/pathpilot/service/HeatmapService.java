@@ -20,13 +20,18 @@ public class HeatmapService {
     private ObstacleRepository obstacleRepository;
 
     public List<GpsData> getMatchedGpsData() {
-        List<GpsData> gpsDataList = gpsDataRepository.findAll();
-        List<Obstacle> obstacleList = obstacleRepository.findAll();
+        try {
+            List<GpsData> gpsDataList = gpsDataRepository.findAll();
+            List<Obstacle> obstacleList = obstacleRepository.findAll();
 
-        return gpsDataList.stream()
-                .filter(gpsData -> obstacleList.stream()
-                        .anyMatch(obstacle -> obstacle.getTime() != null && obstacle.getTime().equals(gpsData.getTime())
-                        && obstacle.getDistance()<=10))
-                .collect(Collectors.toList());
+            return gpsDataList.stream()
+                    .filter(gpsData -> obstacleList.stream()
+                            .anyMatch(obstacle -> obstacle.getTime() != null
+                                    && obstacle.getTime().equals(gpsData.getTime())
+                                    && obstacle.getDistance() <= 10))
+                    .collect(Collectors.toList());
+        } catch (Exception e) {
+            throw new RuntimeException("Error while retrieving matched GPS data", e);
+        }
     }
 }

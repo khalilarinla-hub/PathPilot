@@ -39,6 +39,41 @@
             <h2>PathPilot Dashboard</h2>
 
         </div>
+        <!-- Goals Section -->
+        <div class="goals-section">
+            <h3>Your Goals</h3>
+            <div class="goals">
+                <div class="goal">
+                    <h4>Weekly Distance Goal</h4>
+                    <progress value="75" max="100"></progress>
+                    <p>75/100 km completed</p>
+                </div>
+                <div class="goal">
+                    <h4>New Routes</h4>
+                    <progress value="3" max="5"></progress>
+                    <p>3/5 new routes this month</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Suggestions Section -->
+        <div class="suggestions">
+            <h3>Suggestions for You</h3>
+            <ul>
+                <li>Explore the downtown area to add new points to your heat map!</li>
+                <li>Check your movement trends for this month.</li>
+            </ul>
+        </div>
+
+        <!-- Favorites Section -->
+        <div class="favorites">
+            <h3>Your Favorites</h3>
+            <div class="actions">
+                <button onclick="window.location.href='/dashboard/map'">Track GPS Now</button>
+                <button onclick="window.location.href='/dashboard/heatmap'">View Heat Map</button>
+                <button onclick="window.location.href='/dashboard/frequent-routes'">Frequent Routes</button>
+            </div>
+        </div>
     </main>
 </div>
 </body>

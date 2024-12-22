@@ -30,7 +30,8 @@ public class LocationService {
         newGps.setLatitude(latitude);
         newGps.setLongitude(longitude);
         newGps.setTime(timeStamp);
-        locationRepository.save(newGps);        return newGps;
+        locationRepository.save(newGps);
+        return newGps;
     }
 
 
@@ -60,8 +61,6 @@ public class LocationService {
     }
 
 
-
-
     public String getStreetName(double latitude, double longitude) {
         String url = "https://nominatim.openstreetmap.org/reverse?format=json&lat=" + latitude + "&lon=" + longitude + "&addressdetails=1";
         try {
@@ -85,8 +84,6 @@ public class LocationService {
             return "Address Not Found";
         }
     }
-
-
 
     private double calculateDistance(GpsData point1, GpsData point2) {
         final int EARTH_RADIUS = 6371; // Radius of Earth in kilometers
@@ -114,8 +111,6 @@ public class LocationService {
         bd = bd.setScale(2, RoundingMode.HALF_UP);
         return bd.doubleValue();
     }
-
-
 
 
     public List<GpsData> getLocationsForDate(LocalDate date) {
@@ -183,12 +178,5 @@ public class LocationService {
         GpsData endLocation = locations.get(locations.size() - 1);
         return getStreetName(endLocation.getLatitude(), endLocation.getLongitude());
     }
-
-
-
-
-
-
-
 
 }

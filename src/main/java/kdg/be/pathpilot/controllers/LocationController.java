@@ -3,6 +3,8 @@ package kdg.be.pathpilot.controllers;
 
 import kdg.be.pathpilot.domain.GpsData;
 import kdg.be.pathpilot.service.LocationService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,6 +13,8 @@ import org.springframework.web.bind.annotation.*;
 public class LocationController {
 
     private final LocationService locationService;
+    private static final Logger logger = LoggerFactory.getLogger(LocationController.class);
+
 
     public LocationController(LocationService locationService) {
         this.locationService = locationService;
@@ -19,21 +23,24 @@ public class LocationController {
     @PostMapping
     public ResponseEntity<String> addGpsData(@RequestBody GpsData gpsData) {
         if (gpsData != null) {
-             locationService.addGpsData(gpsData.getLatitude(), gpsData.getLongitude(), gpsData.getTime());
-            return ResponseEntity.ok("location received");
+            logger.info("Received GPS data: {}", gpsData);
+            locationService.addGpsData(gpsData.getLatitude(), gpsData.getLongitude(), gpsData.getTime());
+            return ResponseEntity.ok("Location received");
         } else {
-            System.out.println("no location data");
-            return ResponseEntity.badRequest().body("wrong location data");
+            logger.warn("No location data provided in request");
+            return ResponseEntity.badRequest().body("Invalid location data");
         }
     }
 
-
     @GetMapping("/latest")
     public ResponseEntity<GpsData> getLatestLocation() {
-        if (locationService.getLatestLocation() != null) {
-            return ResponseEntity.ok(locationService.getLatestLocation());
+        GpsData latestLocation = locationService.getLatestLocation();
+        if (latestLocation != null) {
+            logger.info("Returning latest GPS data: {}", latestLocation);
+            return ResponseEntity.ok(latestLocation);
         } else {
-            System.out.println("no latest data");
+            logger.warn("No latest GPS data available");
             return ResponseEntity.ok(new GpsData());
         }
-    }}
+    }
+}

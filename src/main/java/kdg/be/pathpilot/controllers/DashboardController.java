@@ -9,6 +9,8 @@ import kdg.be.pathpilot.service.HeatmapService;
 import kdg.be.pathpilot.service.LocationService;
 import kdg.be.pathpilot.service.ObstacleService;
 import kdg.be.pathpilot.service.UserService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -38,96 +40,101 @@ public class DashboardController {
     @Autowired
     private ObstacleService obstacleService;
 
+    private static final Logger logger = LoggerFactory.getLogger(DashboardController.class);
 
 
     @GetMapping("/dashboard")
-    public String showDashboard(Model model){
+    public String showDashboard(Model model) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication == null || !authentication.isAuthenticated() || "anonymousUser".equals(authentication.getName())) {
+            logger.warn("Unauthorized access attempt to /dashboard");
             return "redirect:/login";
         }
+
         String username = authentication.getName();
+        logger.info("User {} accessed the dashboard", username);
+
         User user = userService.findByUsername(username);
-
-
         model.addAttribute("username", username);
-        model.addAttribute("productId" , user.getProductId());
+        model.addAttribute("productId", user.getProductId());
 
         return "dashboard";
     }
 
     @GetMapping("/dashboard/movement-trends")
     public String showMovementTrends() {
-
+        logger.info("Accessing movement trends page");
         return "movement-trends";
     }
+
     @GetMapping("/dashboard/frequent-routes")
     public String showFrequentRoutes() {
+        logger.info("Accessing frequent routes page");
         return "frequent-routes";
     }
 
     @GetMapping("/dashboard/heatmap")
     public String showHeatmap(Model model) {
-        List<GpsData> matchedGpsData = heatmapService.getMatchedGpsData();
-        model.addAttribute("latitudeData", matchedGpsData.stream().map(GpsData::getLatitude).toArray());
-        model.addAttribute("longitudeData", matchedGpsData.stream().map(GpsData::getLongitude).toArray());
-
-
-        return "heatmap";
+        try {
+            logger.info("Accessing heatmap page");
+            List<GpsData> matchedGpsData = heatmapService.getMatchedGpsData();
+            model.addAttribute("latitudeData", matchedGpsData.stream().map(GpsData::getLatitude).toArray());
+            model.addAttribute("longitudeData", matchedGpsData.stream().map(GpsData::getLongitude).toArray());
+            return "heatmap";
+        } catch (Exception e) {
+            logger.error("Error generating heatmap data: {}", e.getMessage());
+            return "error";
+        }
     }
 
     @GetMapping("/dashboard/map")
     public String showMap() {
+        logger.info("Accessing map page");
         return "map";
-
     }
-
 
     @GetMapping("/dashboard/stats")
-    public String statsPage(
-            @RequestParam(required = false) String date,
-            Model model
-    ) {
-        // Parse the date or use today's date as default
-        LocalDate selectedDate = (date != null && !date.isEmpty())
-                ? LocalDate.parse(date)
-                : LocalDate.now();
+    public String statsPage(@RequestParam(required = false) String date, Model model) {
+        try {
+            logger.info("Accessing stats page for date: {}", date != null ? date : "Today");
+            LocalDate selectedDate = (date != null && !date.isEmpty()) ? LocalDate.parse(date) : LocalDate.now();
 
-        // Obstacle Stats
-        model.addAttribute("totalObstacles", obstacleService.getObstaclesForDate(selectedDate).size());
-        model.addAttribute("averageObstacleDistance", obstacleService.getAverageObstacleDistanceForDate(selectedDate));
+            // Obstacle Stats
+            model.addAttribute("totalObstacles", obstacleService.getObstaclesForDate(selectedDate).size());
+            model.addAttribute("averageObstacleDistance", obstacleService.getAverageObstacleDistanceForDate(selectedDate));
 
-        // Travel Stats
-        model.addAttribute("travelDistance", locationService.getTotalDistanceTraveledForDate(selectedDate));
-        model.addAttribute("walkDuration", locationService.getWalkDurationForDate(selectedDate));
-        model.addAttribute("startStreet", locationService.getStartStreetForDate(selectedDate));
-        model.addAttribute("endStreet", locationService.getEndStreetForDate(selectedDate));
+            // Travel Stats
+            model.addAttribute("travelDistance", locationService.getTotalDistanceTraveledForDate(selectedDate));
+            model.addAttribute("walkDuration", locationService.getWalkDurationForDate(selectedDate));
+            model.addAttribute("startStreet", locationService.getStartStreetForDate(selectedDate));
+            model.addAttribute("endStreet", locationService.getEndStreetForDate(selectedDate));
 
-        // Add selected date to model for display
-        model.addAttribute("selectedDate", selectedDate);
+            // Add selected date to model for display
+            model.addAttribute("selectedDate", selectedDate);
 
-        Map<String, Integer> trends = obstacleService.getAllObstacleTrends();
-        model.addAttribute("obstacleTrends", trends);
+            Map<String, Integer> trends = obstacleService.getAllObstacleTrends();
+            model.addAttribute("obstacleTrends", trends);
 
-        Map<String, String> busiestAndLeastBusy = obstacleService.getBusiestAndLeastBusyHours();
-        model.addAttribute("busiestHour", busiestAndLeastBusy.get("busiest"));
-        model.addAttribute("leastBusyHour", busiestAndLeastBusy.get("leastBusy"));
+            Map<String, String> busiestAndLeastBusy = obstacleService.getBusiestAndLeastBusyHours();
+            model.addAttribute("busiestHour", busiestAndLeastBusy.get("busiest"));
+            model.addAttribute("leastBusyHour", busiestAndLeastBusy.get("leastBusy"));
 
-        return "stats";
+            return "stats";
+        } catch (Exception e) {
+            logger.error("Error retrieving stats: {}", e.getMessage());
+            return "error";
+        }
     }
-
 
     @GetMapping("/dashboard/stats/trends")
     @ResponseBody
     public Map<String, Integer> getObstacleTrends() {
-        return obstacleService.getAllObstacleTrends();
-
-
+        try {
+            logger.info("Fetching obstacle trends");
+            return obstacleService.getAllObstacleTrends();
+        } catch (Exception e) {
+            logger.error("Error fetching obstacle trends: {}", e.getMessage());
+            throw new RuntimeException("Failed to fetch obstacle trends");
+        }
     }
-
-
-
-
-
-
 }

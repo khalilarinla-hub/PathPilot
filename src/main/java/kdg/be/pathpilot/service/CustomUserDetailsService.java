@@ -15,21 +15,23 @@ import java.util.Collection;
 
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
 
     public CustomUserDetailsService(UserRepository userRepository) {
-        super();
         this.userRepository = userRepository;
     }
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-
-        User user = userRepository.findByUsername(username);
-        if (user == null) {
-            throw new UsernameNotFoundException(" not found");
+        try {
+            User user = userRepository.findByUsername(username);
+            if (user == null) {
+                throw new UsernameNotFoundException("User with username " + username + " not found");
+            }
+            return new CustomUserDetails(user.getUsername(), user.getPassword(), authorities(), user.getFullname());
+        } catch (Exception e) {
+            throw new UsernameNotFoundException("Error occurred while loading user by username: " + username, e);
         }
-        return new CustomUserDetails(user.getUsername(), user.getPassword(), authorities(), user.getFullname());
     }
 
     public Collection<? extends GrantedAuthority> authorities() {
