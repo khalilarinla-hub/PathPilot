@@ -1,21 +1,45 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <link rel="stylesheet" href="/css/dashboard.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PathPilot - Map Visualization</title>
     <!-- Include Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <style>
-        #map {
-            height: 600px;
-            width: 100%;
-        }
-    </style>
 </head>
 <body>
-<div id="map" style="height: 600px; width: 100%;"></div>
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <a href="/dashboard" style="text-decoration: none; color: inherit;">
+            <h2>Menu</h2>
+        </a>
+        <ul>
+            <li onclick="window.location.href='/dashboard/map'">GPS</li>
+            <li onclick="window.location.href='/dashboard/stats'">Statistics</li>
+            <li onclick="window.location.href='/dashboard/movement-trends'">Movement</li>
+            <li onclick="window.location.href='/dashboard/heatmap'">Heat map</li>
+            <li onclick="window.location.href='/dashboard/frequent-routes'">Frequent Routes</li>
+        </ul>
+        <ul class="logout">
+            <li>
+                <form th:action="@{/logout}" method="post" style="display: inline;">
+                    <button type="submit" style="background: none; border: none; color: inherit; cursor: pointer; padding: 0; font: inherit;">
+                        Logout
+                    </button>
+                </form>
+            </li>
+        </ul>
+    </aside>
+    <main class="content">
+        <header>
+            <h1>Frequent Routes</h1>
+        </header>
+        <div id="map" style="height: 600px; width: 100%;"></div>
+    </main>
+
+</div>
 
 <script th:src="@{/js/frequentRoutes.js}"></script>
 </body>
