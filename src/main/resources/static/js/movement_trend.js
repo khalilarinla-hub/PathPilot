@@ -52,26 +52,4 @@ function loadLocations() {
             console.error("Error fetching GPS data:", error);
             alert("Failed to load GPS data for the selected date.");
         });
-            // Loop through GPS data and add markers/polylines
-/*            const latLngs = [];
-            data.forEach(location => {
-                const latLng = [location.latitude, location.longitude];
-                latLngs.push(latLng);
-
-                // Add a marker for each location
-                L.marker(latLng)
-                    .addTo(map)
-                    .bindPopup(`<strong>Time:</strong> ${location.time}`)
-                    .openPopup();
-            });*/
-
-            // Fit map bounds to the markers
-/*            if (latLngs.length > 0) {
-                const bounds = L.latLngBounds(latLngs);
-                map.fitBounds(bounds);
-
-                // Add a polyline to connect the points
-                L.polyline(latLngs, { color: 'blue' }).addTo(map);
-            }*/
-
 }

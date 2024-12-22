@@ -27,8 +27,7 @@ public class UserController {
 
     @GetMapping("/home")
     public String home(Model model, Principal principal) {
-//        UserDetails userDetails = userDetailsService.loadUserByUsername(principal.getName());
-//        model.addAttribute("userdetail", userDetails);
+
         return "home";
     }
 

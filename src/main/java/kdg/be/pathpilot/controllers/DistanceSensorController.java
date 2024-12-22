@@ -39,8 +39,7 @@ public class DistanceSensorController {
                 .mapToObj(i -> "Obstacle " + i)
                 .toList();
 
-//        System.out.println("Labels: " + labels);
-//        System.out.println("Distances: " + distances);
+
 
         model.addAttribute("latestDistance", latestDistance);
         model.addAttribute("totalObstacles", totalObstacles);

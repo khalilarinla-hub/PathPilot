@@ -46,10 +46,7 @@ public class ObstacleController {
         return obstacleService.getNumberOfObstacles();
     }
 
-//    @PostMapping("/api/obstacles")
-//    public void addObstacle(@RequestBody Obstacle obstacle) {
-//        obstacleService.addObstacle(obstacle.getDistance());
-//    }
+
 
     @GetMapping("/api/obstacles")
     public List<Obstacle> getAllObstacles() {
