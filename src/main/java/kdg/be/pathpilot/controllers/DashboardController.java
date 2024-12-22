@@ -4,6 +4,7 @@ package kdg.be.pathpilot.controllers;
 import kdg.be.pathpilot.domain.GpsData;
 import kdg.be.pathpilot.domain.Obstacle;
 
+import kdg.be.pathpilot.domain.User;
 import kdg.be.pathpilot.service.HeatmapService;
 import kdg.be.pathpilot.service.LocationService;
 import kdg.be.pathpilot.service.ObstacleService;
@@ -43,11 +44,14 @@ public class DashboardController {
     public String showDashboard(Model model){
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication == null || !authentication.isAuthenticated() || "anonymousUser".equals(authentication.getName())) {
-            return "redirect:/login"; // Redirect to login page if not authenticated
+            return "redirect:/login";
         }
         String username = authentication.getName();
+        User user = userService.findByUsername(username);
+
 
         model.addAttribute("username", username);
+        model.addAttribute("productId" , user.getProductId());
 
         return "dashboard";
     }
