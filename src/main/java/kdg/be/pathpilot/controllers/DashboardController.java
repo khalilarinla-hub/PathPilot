@@ -54,17 +54,9 @@ public class DashboardController {
 
     @GetMapping("/dashboard/movement-trends")
     public String showMovementTrends() {
-/*        List<GpsData> locationDataList = locationService.getAllLocations();
-
-        List<LocalDateTime> timestamps = locationDataList.stream().map(GpsData::getTimeStamp).toList();
-        List<Double> latitudeData = locationDataList.stream().map(GpsData::getLatitude).toList();
-        List<Double> longitudeData = locationDataList.stream().map(GpsData::getLongitude).toList();
-
-        model.addAttribute("timestamps", timestamps);
-        model.addAttribute("latitudeData", latitudeData);
-        model.addAttribute("longitudeData", longitudeData);*/
         return "movement-trends";
     }
+
     @GetMapping("/dashboard/frequent-routes")
     public String showFrequentRoutes() {
         return "frequent-routes";
@@ -75,7 +67,6 @@ public class DashboardController {
         List<GpsData> matchedGpsData = heatmapService.getMatchedGpsData();
         model.addAttribute("latitudeData", matchedGpsData.stream().map(GpsData::getLatitude).toArray());
         model.addAttribute("longitudeData", matchedGpsData.stream().map(GpsData::getLongitude).toArray());
-
 
         return "heatmap";
     }
@@ -126,12 +117,6 @@ public class DashboardController {
     public Map<String, Integer> getObstacleTrends() {
         return obstacleService.getAllObstacleTrends();
 
-
     }
-
-
-
-
-
 
 }

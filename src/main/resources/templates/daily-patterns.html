@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <title>Daily Obstacle Patterns</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div style="width: 80%; margin: auto;">
+    <h2>Daily Obstacle Patterns</h2>
+    <canvas id="dailyChart"></canvas>
+</div>
+
+<script th:inline="javascript">
+    // Pass the Thymeleaf model data to JavaScript
+    const dailyPatterns = /*[[${dailyPatterns}]]*/ [];
+
+    // Prepare data for Chart.js
+    const labels = dailyPatterns.map(item => item.day_of_week);
+    const data = dailyPatterns.map(item => item.obstacle_count);
+
+    // Create the chart
+    const ctx = document.getElementById('dailyChart').getContext('2d');
+    const dailyChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Obstacle Count',
+                data: data,
+                backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                borderColor: 'rgba(75, 192, 192, 1)',
+                borderWidth: 1,
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Day of the Week'
+                    }
+                },
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Obstacle Count'
+                    }
+                }
+            }
+        }
+    });
+</script>
+</body>
+</html>

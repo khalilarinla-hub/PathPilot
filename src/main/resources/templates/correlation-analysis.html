@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Correlation Analysis Results</title>
+</head>
+<body>
+<div style="width: 80%; margin: auto;">
+  <h2>Correlation Analysis</h2>
+  <div id="correlationResults">
+    <p th:text="'Correlation Coefficient: ' + ${correlationData.correlation}"></p>
+    <p th:text="'P-Value: ' + ${correlationData.p_value}"></p>
+  </div>
+  <canvas id="obstacleChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script th:inline="javascript">
+  const obstacleCounts = /*[[${correlationData.obstacle_counts}]]*/ {};
+  const labels = Object.keys(obstacleCounts);
+  const counts = Object.values(obstacleCounts);
+
+  const ctx = document.getElementById('obstacleChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'Obstacle Counts by Time of Day',
+        data: counts,
+        backgroundColor: 'rgba(75, 192, 192, 0.6)',
+        borderColor: 'rgba(75, 192, 192, 1)',
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        x: { title: { display: true, text: 'Time of Day' } },
+        y: { title: { display: true, text: 'Obstacle Counts' } }
+      }
+    }
+  });
+</script>
+</body>
+</html>

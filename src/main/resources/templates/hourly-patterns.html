@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Hourly Obstacle Patterns</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div style="width: 80%; margin: auto;">
+    <h2>Hourly Obstacle Patterns</h2>
+    <canvas id="hourlyChart"></canvas>
+</div>
+
+<script th:inline="javascript">
+    // Pass the Thymeleaf model data to JavaScript
+    const hourlyPatterns = /*[[${hourlyPatterns}]]*/ [];
+
+    // Prepare data for Chart.js
+    const labels = hourlyPatterns.map(item => item.hour);
+    const data = hourlyPatterns.map(item => item.obstacle_count);
+
+    // Create the chart
+    const ctx = document.getElementById('hourlyChart').getContext('2d');
+    const hourlyChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Obstacle Count',
+                data: data,
+                borderColor: 'blue',
+                backgroundColor: 'rgba(0, 0, 255, 0.1)',
+                fill: true,
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Hour of the Day'
+                    }
+                },
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Obstacle Count'
+                    }
+                }
+            }
+        }
+    });
+</script>
+</body>
+</html>
