@@ -1,5 +1,5 @@
 // Initialize the map
-const map = L.map('map').setView([51.505, -0.09], 13); // Default center and zoom level
+const map = L.map('map').setView([0,0], 2); // Default center and zoom level
 
 // Add a tile layer (you can replace this URL with other map providers like OpenStreetMap, Mapbox, etc.)
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
