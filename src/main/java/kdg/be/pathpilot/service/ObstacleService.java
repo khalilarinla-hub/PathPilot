@@ -21,9 +21,10 @@ public class ObstacleService {
         this.obstacleRepository = obstacleRepository;
     }
 
-    public Obstacle addObstacle(double distance) {
+    public Obstacle addObstacle(double distance, LocalDateTime time) {
         Obstacle newObstacle = new Obstacle();
         newObstacle.setDistance(distance);
+        newObstacle.setTime(time);
         obstacleRepository.save(newObstacle);
         return newObstacle;
     }

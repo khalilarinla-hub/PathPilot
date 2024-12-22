@@ -17,13 +17,13 @@ This combination ensures a robust, scalable, and user-friendly solution to aid v
 ### Running the Project
 1. Clone the Repository:
    - Clone this repository to your local machine. <br>
-   `git clone https://gitlab.com/kdg-ti/integration-2.1/24-25/team-16/pathpilot.git`
+   ``git clone https://gitlab.com/kdg-ti/integration-2.1/24-25/team-16/pathpilot.git``
 
 2. Database Configuration:
-   - Make sure that in `application.properties` file, the data source is set to `10.134.178.166:5432/pathpilot` which is our database server.  
+   - Make sure that in `application.properties` file, the data source is set to ``10.134.178.166:5432/pathpilot`` which is our database server.  
 
 3. Build and Run:
-    - Build and run the application with `./gradlew bootRun`
+    - Build and run the application with ``./gradlew bootRun``
 
 4. Access the Application:
     - Once the application is running, access it through your web browser at: `http://localhost:8087`

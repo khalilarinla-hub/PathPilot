@@ -31,7 +31,7 @@ public class ObstacleController {
     public ResponseEntity<String> addGpsDistanceData(@RequestBody GpsDistanceDto gpsDistanceDto) {
         if (gpsDistanceDto != null) {
             locationService.addGpsData(gpsDistanceDto.getLatitude(), gpsDistanceDto.getLongitude(), gpsDistanceDto.getTime());
-            obstacleService.addObstacle(gpsDistanceDto.getDistance());
+            obstacleService.addObstacle(gpsDistanceDto.getDistance(), gpsDistanceDto.getTime());
             return ResponseEntity.ok("location recived");
         } else {
             System.out.println("no locaiton data");
