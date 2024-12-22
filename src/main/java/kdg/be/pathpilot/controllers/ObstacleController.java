@@ -1,12 +1,10 @@
 package kdg.be.pathpilot.controllers;
 
 
-import com.fasterxml.jackson.core.JsonParser;
-import kdg.be.pathpilot.domain.GpsData;
 import kdg.be.pathpilot.domain.Obstacle;
 import kdg.be.pathpilot.dto.GpsDistanceDto;
-import kdg.be.pathpilot.service.LocationService;
-import kdg.be.pathpilot.service.ObstacleService;
+import kdg.be.pathpilot.service.LocationServiceImp;
+import kdg.be.pathpilot.service.ObstacleServiceImp;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,10 +17,10 @@ import java.util.List;
 @RestController
 public class ObstacleController {
     @Autowired
-    private ObstacleService obstacleService;
-    private LocationService locationService;
+    private ObstacleServiceImp obstacleService;
+    private LocationServiceImp locationService;
 
-    public ObstacleController(ObstacleService obstacleService, LocationService locationService) {
+    public ObstacleController(ObstacleServiceImp obstacleService, LocationServiceImp locationService) {
         this.obstacleService = obstacleService;
         this.locationService = locationService;
     }

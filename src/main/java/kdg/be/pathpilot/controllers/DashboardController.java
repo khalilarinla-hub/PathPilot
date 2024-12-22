@@ -2,13 +2,9 @@ package kdg.be.pathpilot.controllers;
 
 
 import kdg.be.pathpilot.domain.GpsData;
-import kdg.be.pathpilot.domain.Obstacle;
 
 import kdg.be.pathpilot.domain.User;
-import kdg.be.pathpilot.service.HeatmapService;
-import kdg.be.pathpilot.service.LocationService;
-import kdg.be.pathpilot.service.ObstacleService;
-import kdg.be.pathpilot.service.UserService;
+import kdg.be.pathpilot.service.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,7 +19,6 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 @Controller
 public class DashboardController {

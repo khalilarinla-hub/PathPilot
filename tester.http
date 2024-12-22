@@ -27,8 +27,8 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "latitude": 51.225755,
-  "longitude": 4.436555,
+  "latitude": 51.225777,
+  "longitude": 4.436567,
   "time": "2024-12-20T12:12:12",
-  "distance": 5
+  "distance": 8
 }

@@ -42,7 +42,7 @@ public class MovementTrendsController {
         }
     }
 
-    @GetMapping("/{date}")
+    @GetMapping("/movement-trends/{date}")
     public ResponseEntity<List<GpsData>> getLocationsByDate(@PathVariable String date) {
         try {
             logger.info("Fetching locations for date: {}", date);
@@ -54,7 +54,7 @@ public class MovementTrendsController {
         }
     }
 
-    @GetMapping("/routes")
+    @GetMapping("/api/routes")
     public ResponseEntity<List<FrequentRoutes>> getFrequentRoutes() {
         try {
             logger.info("Fetching frequent routes");
