@@ -152,7 +152,7 @@ public class LocationService {
         String startTime = String.valueOf(locations.get(0).getTime());
         String endTime = String.valueOf(locations.get(locations.size() - 1).getTime());
 
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
         LocalDateTime start = LocalDateTime.parse(startTime, formatter);
         LocalDateTime end = LocalDateTime.parse(endTime, formatter);
 

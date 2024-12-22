@@ -27,16 +27,6 @@ public class LocationController {
         }
     }
 
-//    @PostMapping
-//    public ResponseEntity<String> receiveLocation(@RequestBody LocationData locationData) {
-//        if (locationData != null) {
-//            latestLocation = locationData;
-//            return ResponseEntity.ok("location recived");
-//        } else {
-//            System.out.println("no locaiton data");
-//            return ResponseEntity.badRequest().body("wrong location data");
-//        }
-//    }
 
     @GetMapping("/latest")
     public ResponseEntity<GpsData> getLatestLocation() {

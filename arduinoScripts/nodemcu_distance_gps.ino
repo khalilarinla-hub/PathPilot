@@ -4,8 +4,6 @@
 #include <ESP8266HTTPClient.h>
 
 // Replace with your Wi-Fi credentials
-// const char* ssid = "telenet-C2ABD21";
-// const char* password = "Y4uBjdcjp7bz";
 const char* ssid = "nomad";
 const char* password = "poze1234";
 
@@ -39,9 +37,12 @@ void loop() {
       float latitude = data["latitude"];
       float longitude = data["longitude"];
       String timestamp = data["time"];
+      String date = data["date"]; // Add this to read the date
+
+      bool emButton = data["emButton"]; // Read emergency button state
 
       // Send to backend
-      sendDataToBackend(distance, latitude, longitude, timestamp);
+      sendDataToBackend(distance, latitude, longitude, timestamp, date, emButton);
     } else {
       // JSON parsing failed
       Serial.println("Invalid Json Object");
@@ -49,7 +50,7 @@ void loop() {
   }
 }
 
-void sendDataToBackend(long distance, float latitude, float longitude, String timestamp) {
+void sendDataToBackend(long distance, float latitude, float longitude, String timestamp, String date, bool emButton) {
   if (WiFi.status() == WL_CONNECTED) {
     WiFiClient client; // Create a WiFiClient instance
     HTTPClient http;
@@ -58,10 +59,14 @@ void sendDataToBackend(long distance, float latitude, float longitude, String ti
     http.addHeader("Content-Type", "application/json"); // Set the content type
 
     // Create JSON payload
-    String payload = "{\"distance\": " + String(distance) +
-                     ", \"latitude\": " + String(latitude, 6) +
-                     ", \"longitude\": " + String(longitude, 6) +
-                     ", \"timestamp\": \"" + timestamp + "\"}";
+    String payload = "{";
+    payload += "\"distance\": " + String(distance) + ", ";
+    payload += "\"latitude\": " + String(latitude, 6) + ", ";
+    payload += "\"longitude\": " + String(longitude, 6) + ", ";
+    payload += "\"timestamp\": \"" + timestamp + "\", ";
+    payload += "\"date\": \"" + date + "\", ";
+    payload += "\"emButton\": " + String(emButton ? "true" : "false");
+    payload += "}";
 
     // Debugging the JSON payload
     Serial.print("JSON Payload: ");

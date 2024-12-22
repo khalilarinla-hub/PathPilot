@@ -15,6 +15,7 @@ public class GpsData {
 
     private double latitude;
     private double longitude;
+    @Column(name = "time", nullable = false)
     private LocalDateTime time;
 
     public GpsData(){}
