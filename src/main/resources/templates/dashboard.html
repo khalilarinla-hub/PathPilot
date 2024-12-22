@@ -18,8 +18,10 @@
             <li onclick="window.location.href='/dashboard/heatmap'">Heat map</li>
             <li onclick="window.location.href='/dashboard/frequent-routes'">Frequent Routes</li>
         </ul>
+        <p> Product ID: <span th:text="${productId}"></span></p>
         <ul class="logout">
             <li>
+
                 <form th:action="@{/logout}" method="post" style="display: inline;">
                     <button type="submit" style="background: none; border: none; color: inherit; cursor: pointer; padding: 0; font: inherit;">
                         Logout
@@ -35,6 +37,7 @@
 
         <div id="gps" class="tab-content" style="display: block;">
             <h2>PathPilot Dashboard</h2>
+
         </div>
     </main>
 </div>
