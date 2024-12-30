@@ -1,10 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-<!--  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Movement trends</title>
-  <link rel="stylesheet" href="/css/dashboard.css">-->
+  <link rel="stylesheet" href="/css/dashboard.css">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PathPilot - Map Visualization</title>
@@ -23,17 +20,17 @@
   </style>
 </head>
 <body>
-<!--<div class="dashboard-container">
+<div class="dashboard-container">
   <aside class="sidebar">
     <a href="/dashboard" style="text-decoration: none; color: inherit;">
       <h2>Menu</h2>
     </a>
     <ul>
       <li onclick="window.location.href='/dashboard/map'">GPS</li>
-      <li onclick="window.location.href='/dashboard/obstacle-history'">Obstacle</li>
-      <li onclick="window.location.href='/dashboard/movement'">Movement</li>
+      <li onclick="window.location.href='/dashboard/stats'">Statistics</li>
+      <li onclick="window.location.href='/dashboard/movement-trends'">Movement</li>
       <li onclick="window.location.href='/dashboard/heatmap'">Heat map</li>
-      <li onclick="window.location.href='/dashboard/safezone'">Safe zones</li>
+      <li onclick="window.location.href='/dashboard/frequent-routes'">Frequent Routes</li>
     </ul>
     <ul class="logout">
       <li>
@@ -47,18 +44,18 @@
   </aside>
   <main class="content">
     <header>
-      <h1>Movement Trends</h1>
+      <h1>Movement Trend</h1>
     </header>
-    <div id="movement-trends" style="height: 500px;"></div>
+    <div class="controls">
+      <label for="date">Select Date:</label>
+      <input type="date" id="date" />
+      <button onclick="loadLocations()">Show Locations</button>
+    </div>
+    <div id="map"></div>
   </main>
-</div>-->
-<div class="controls">
-  <label for="date">Select Date:</label>
-  <input type="date" id="date" />
-  <button onclick="loadLocations()">Show Locations</button>
+
 </div>
-<div id="map"></div>
 <!-- Include Leaflet JS -->
-<script th:src="@{/js/script.js}"></script>
+<script th:src="@{/js/movement_trend.js}"></script>
 </body>
 </html>

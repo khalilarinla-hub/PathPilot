@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
     // Initialize the map
-    const map = L.map("map").setView([51.505, -0.09], 13); // Set default location
+    const map = L.map("map").setView([0,0], 2); // Set default location
 
     // Add a tile layer (map appearance)
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {

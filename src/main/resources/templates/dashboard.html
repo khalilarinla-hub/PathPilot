@@ -3,15 +3,7 @@
 <head>
     <title>PathPilot Dashboard</title>
     <link rel="stylesheet" href="/css/dashboard.css">
-    <script>
-        function openTab(tabName) {
-            let tabs = document.getElementsByClassName("tab-content");
-            for (let i = 0; i < tabs.length; i++) {
-                tabs[i].style.display = "none";
-            }
-            document.getElementById(tabName).style.display = "block";
-        }
-    </script>
+    <script src="/js/dashboard.js"></script>
 </head>
 <body>
 <div class="dashboard-container">
@@ -26,8 +18,10 @@
             <li onclick="window.location.href='/dashboard/heatmap'">Heat map</li>
             <li onclick="window.location.href='/dashboard/frequent-routes'">Frequent Routes</li>
         </ul>
+        <p> Product ID: <span th:text="${productId}"></span></p>
         <ul class="logout">
             <li>
+
                 <form th:action="@{/logout}" method="post" style="display: inline;">
                     <button type="submit" style="background: none; border: none; color: inherit; cursor: pointer; padding: 0; font: inherit;">
                         Logout
@@ -43,6 +37,42 @@
 
         <div id="gps" class="tab-content" style="display: block;">
             <h2>PathPilot Dashboard</h2>
+
+        </div>
+        <!-- Goals Section -->
+        <div class="goals-section">
+            <h3>Your Goals</h3>
+            <div class="goals">
+                <div class="goal">
+                    <h4>Weekly Distance Goal</h4>
+                    <progress value="75" max="100"></progress>
+                    <p>75/100 km completed</p>
+                </div>
+                <div class="goal">
+                    <h4>New Routes</h4>
+                    <progress value="3" max="5"></progress>
+                    <p>3/5 new routes this month</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Suggestions Section -->
+        <div class="suggestions">
+            <h3>Suggestions for You</h3>
+            <ul>
+                <li>Explore the downtown area to add new points to your heat map!</li>
+                <li>Check your movement trends for this month.</li>
+            </ul>
+        </div>
+
+        <!-- Favorites Section -->
+        <div class="favorites">
+            <h3>Your Favorites</h3>
+            <div class="actions">
+                <button onclick="window.location.href='/dashboard/map'">Track GPS Now</button>
+                <button onclick="window.location.href='/dashboard/heatmap'">View Heat Map</button>
+                <button onclick="window.location.href='/dashboard/frequent-routes'">Frequent Routes</button>
+            </div>
         </div>
     </main>
 </div>

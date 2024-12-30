@@ -16,4 +16,19 @@ GET http://localhost:8087/api/obstacles
 
 ###
 
-GET http://localhost:8087/api/obstacles
+GET http://localhost:8087/api/location/latest
+
+
+###
+
+
+POST http://localhost:8087/api/arduino
+Content-Type: application/json
+Accept: application/json
+
+{
+  "latitude": 51.225777,
+  "longitude": 4.436567,
+  "time": "2024-12-20T12:12:12",
+  "distance": 8
+}

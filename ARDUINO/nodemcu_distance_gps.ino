@@ -1,15 +1,14 @@
 #include <ArduinoJson.h>
-#include <WiFiClient.h> // Add this include for WiFiClient
-#include <ESP8266WiFi.h> // For ESP8266. Use <WiFi.h> for ESP32.
-#include <ESP8266HTTPClient.h> // For ESP8266. Use <HTTPClient.h> for ESP32.
+#include <WiFiClient.h>
+#include <ESP8266WiFi.h>
+#include <ESP8266HTTPClient.h>
 
 // Replace with your Wi-Fi credentials
-const char* ssid = "telenet-C2ABD21";
-const char* password = "Y4uBjdcjp7bz";
+const char* ssid = "nomad";
+const char* password = "poze1234";
 
-//192.168.0.225
 // Backend URL
-const String serverUrl = "http://192.168.0.225:8087/api/obstacles"; // Replace 192.168.x.x with the IP of your Java backend
+const String serverUrl = "http://192.168.69.218:8087/api/arduino"; // Replace with your backend's IP and port
 
 void setup() {
   Serial.begin(9600);
@@ -18,7 +17,7 @@ void setup() {
   Serial.println("Connecting to WiFi...");
   while (WiFi.status() != WL_CONNECTED) {
     delay(1000);
-    Serial.print(".");
+    Serial.print(".-");
   }
   Serial.println("\nWiFi Connected!");
 }
@@ -28,18 +27,22 @@ void loop() {
     // Read incoming JSON data
     String input = Serial.readStringUntil('\n'); // Read until newline
 
-    StaticJsonBuffer<200> jsonBuffer;
+    StaticJsonBuffer<300> jsonBuffer; // Updated size to accommodate additional fields
     JsonObject& data = jsonBuffer.parseObject(input);
 
     if (data.success()) {
       // JSON parsed successfully
       Serial.println("JSON Object Received");
       long distance = data["distance"];
-      Serial.print("Received Distance: ");
-      Serial.println(distance);
+      float latitude = data["latitude"];
+      float longitude = data["longitude"];
+      String timestamp = data["time"];
+      String date = data["date"]; // Add this to read the date
+
+      bool emButton = data["emButton"]; // Read emergency button state
 
       // Send to backend
-      sendDistanceToBackend(distance);
+      sendDataToBackend(distance, latitude, longitude, timestamp, date, emButton);
     } else {
       // JSON parsing failed
       Serial.println("Invalid Json Object");
@@ -47,7 +50,7 @@ void loop() {
   }
 }
 
-void sendDistanceToBackend(long distance) {
+void sendDataToBackend(long distance, float latitude, float longitude, String timestamp, String date, bool emButton) {
   if (WiFi.status() == WL_CONNECTED) {
     WiFiClient client; // Create a WiFiClient instance
     HTTPClient http;
@@ -56,7 +59,18 @@ void sendDistanceToBackend(long distance) {
     http.addHeader("Content-Type", "application/json"); // Set the content type
 
     // Create JSON payload
-    String payload = "{\"distance\": " + String(distance) + "}";
+    String payload = "{";
+    payload += "\"distance\": " + String(distance) + ", ";
+    payload += "\"latitude\": " + String(latitude, 6) + ", ";
+    payload += "\"longitude\": " + String(longitude, 6) + ", ";
+    payload += "\"timestamp\": \"" + timestamp + "\", ";
+    payload += "\"date\": \"" + date + "\", ";
+    payload += "\"emButton\": " + String(emButton ? "true" : "false");
+    payload += "}";
+
+    // Debugging the JSON payload
+    Serial.print("JSON Payload: ");
+    Serial.println(payload);
 
     // Send HTTP POST request
     int httpResponseCode = http.POST(payload);
@@ -75,35 +89,3 @@ void sendDistanceToBackend(long distance) {
     Serial.println("WiFi not connected!");
   }
 }
-
-
-//------------------------------------
-
-
-// #include <ArduinoJson.h>
-
-// void setup() {
-//   Serial.begin(9600); // Monitor output
-//   Serial.println("NodeMCU Ready");
-// }
-
-// void loop() {
-//   if (Serial.available()) {
-//     // Read incoming JSON data
-//     String input = Serial.readStringUntil('\n'); // Read until newline
-
-//     StaticJsonBuffer<200> jsonBuffer;
-//     JsonObject& data = jsonBuffer.parseObject(input);
-
-//     if (data.success()) {
-//       // JSON parsed successfully
-//       Serial.println("JSON Object Received");
-//       long distance = data["distance"];
-//       Serial.print("Received Distance: ");
-//       Serial.println(distance);
-//     } else {
-//       // JSON parsing failed
-//       Serial.println("Invalid Json Object");
-//     }
-//   }
-// }
