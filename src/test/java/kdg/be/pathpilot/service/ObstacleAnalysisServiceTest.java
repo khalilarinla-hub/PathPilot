@@ -22,8 +22,8 @@ class ObstacleAnalysisServiceTest {
     @Autowired
     private ObstacleRepository obstacleRepository;
 
-    LocalDateTime startDate = LocalDateTime.of(2024, 10, 1, 0, 0);
-    LocalDateTime endDate = LocalDateTime.of(2024, 11, 30, 23, 59);
+    LocalDateTime startDate = LocalDateTime.of(2025, 1, 1, 8, 0);
+    LocalDateTime endDate = LocalDateTime.of(2025, 3, 31, 23, 59);
 
     LocalDateTime currentDate = startDate;
     Random random = new Random();

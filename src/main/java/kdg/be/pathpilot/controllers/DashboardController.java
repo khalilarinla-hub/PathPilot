@@ -35,6 +35,9 @@ public class DashboardController {
     @Autowired
     private ObstacleService obstacleService;
 
+    @Autowired
+    private ObstacleAnalysisService obstacleAnalysisService;
+
     private static final Logger logger = LoggerFactory.getLogger(DashboardController.class);
 
 
@@ -131,5 +134,15 @@ public class DashboardController {
             logger.error("Error fetching obstacle trends: {}", e.getMessage());
             throw new RuntimeException("Failed to fetch obstacle trends");
         }
+    }
+
+    @GetMapping("/dashboard/report")
+    public String getCombinedAnalysis(Model model) {
+        Map<String, Object> obstacleData = obstacleAnalysisService.getObstacleAnalysisReport();
+        Map<String, Object> correlationData = obstacleAnalysisService.getCorrelationAnalysis();
+
+        model.addAttribute("obstacleData", obstacleData);
+        model.addAttribute("correlationData", correlationData);
+        return "analysis-report"; // Thymeleaf view name
     }
 }
