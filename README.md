@@ -5,8 +5,8 @@
 - **Mirislom M.** &emsp; - &emsp; Arduino, Server Configuration, Spring Backend
 - **Sebastian Gondek**  &emsp; - &emsp; Spring Backend, Frontend
 - **Megan Karol** &emsp; - &emsp; Database Setup, Data&AI part
-- **Khalil Arinla** &emsp; - &emsp; Frontend, Spring Backend
-- **Alexander Uwandu** &emsp; - &emsp; Server Configuration
+- **Khalil Arinla** &emsp; - &emsp; Frontend, Spring Backend, Data&AI part
+- **Alexander Uwandu** &emsp; - &emsp; Server Configuration, Frontend
 
 ## Overview
 **PathPilot** aims to help the blind people and their caregiver by enhancing the traditional white cane with integrating smart technologies to provide real-time GPS tracking, obstacle detection, and environmental awareness.
