@@ -73,8 +73,13 @@ public class DashboardController {
         try {
             logger.info("Accessing heatmap page");
             List<GpsData> matchedGpsData = heatmapService.getMatchedGpsData();
-            model.addAttribute("latitudeData", matchedGpsData.stream().map(GpsData::getLatitude).toArray());
-            model.addAttribute("longitudeData", matchedGpsData.stream().map(GpsData::getLongitude).toArray());
+            if (matchedGpsData.isEmpty()) {
+                logger.warn("No matched GPS data found");
+            } else {
+                logger.info("Matched GPS data found: {}", matchedGpsData.size());
+            }
+            model.addAttribute("latitudeData", matchedGpsData.stream().map(GpsData::getLatitude).toArray(Double[]::new));
+            model.addAttribute("longitudeData", matchedGpsData.stream().map(GpsData::getLongitude).toArray(Double[]::new));
             return "heatmap";
         } catch (Exception e) {
             logger.error("Error generating heatmap data: {}", e.getMessage());
