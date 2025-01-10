@@ -18,7 +18,11 @@ public class GpsData {
     @Column(name = "time", nullable = false)
     private LocalDateTime time;
 
+
     public GpsData(){}
+
+
+
     public GpsData(double latitude, double longitude, LocalDateTime time) {
         this.latitude = latitude;
         this.longitude = longitude;
@@ -46,4 +50,8 @@ public class GpsData {
     public void setTime(LocalDateTime time) {
         this.time = time;
     }
+
+
+
+
 }

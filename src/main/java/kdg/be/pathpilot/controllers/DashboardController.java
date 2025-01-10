@@ -150,4 +150,11 @@ public class DashboardController {
         model.addAttribute("correlationData", correlationData);
         return "analysis-report"; // Thymeleaf view name
     }
+
+    @GetMapping("/dashboard/emergency")
+    public String showEmergency(Model model) {
+
+        return "emergency";
+    }
+
 }

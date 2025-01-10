@@ -30,8 +30,11 @@ public class LocationServiceImp implements LocationService {
         newGps.setLatitude(latitude);
         newGps.setLongitude(longitude);
         newGps.setTime(timeStamp);
-        locationRepository.save(newGps);        return newGps;
+        locationRepository.save(newGps);
+        return newGps;
     }
+
+
 
 
     public GpsData getLatestLocation(){
@@ -179,6 +182,9 @@ public class LocationServiceImp implements LocationService {
         GpsData endLocation = locations.get(locations.size() - 1);
         return getStreetName(endLocation.getLatitude(), endLocation.getLongitude());
     }
+
+
+
 
 
 

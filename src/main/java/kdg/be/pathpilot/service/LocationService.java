@@ -9,6 +9,7 @@ import java.util.List;
 public interface LocationService {
 
     GpsData addGpsData(double latitude, double longitude, LocalDateTime timeStamp);
+
     GpsData getLatestLocation();
     List<GpsData> getAllLocations();
     List<GpsData> getLocationsByDate(String date);

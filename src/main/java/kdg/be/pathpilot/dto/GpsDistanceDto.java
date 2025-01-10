@@ -10,6 +10,7 @@ public class GpsDistanceDto {
     private LocalDateTime time;
     private double distance;
 
+
     // Getters and setters
     public double getLatitude() {
         return latitude;
@@ -42,4 +43,6 @@ public class GpsDistanceDto {
     public void setDistance(double distance) {
         this.distance = distance;
     }
+
+
 }
