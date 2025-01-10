@@ -149,14 +149,10 @@ public class LocationServiceImp implements LocationService {
             return "No data available";
         }
 
-        String startTime = String.valueOf(locations.get(0).getTime());
-        String endTime = String.valueOf(locations.get(locations.size() - 1).getTime());
+        LocalDateTime startTime = locations.get(0).getTime();
+        LocalDateTime endTime = locations.get(locations.size() - 1).getTime();
 
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
-        LocalDateTime start = LocalDateTime.parse(startTime, formatter);
-        LocalDateTime end = LocalDateTime.parse(endTime, formatter);
-
-        Duration duration = Duration.between(start, end);
+        Duration duration = Duration.between(startTime, endTime);
         long hours = duration.toHours();
         long minutes = duration.toMinutes() % 60;
         long seconds = duration.getSeconds() % 60;
