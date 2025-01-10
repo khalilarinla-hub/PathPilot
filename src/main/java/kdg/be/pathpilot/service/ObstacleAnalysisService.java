@@ -11,7 +11,7 @@ import java.util.Map;
 public class ObstacleAnalysisService {
 
     private final RestTemplate restTemplate = new RestTemplate();
-    private final String BASE_URL = "http://10.134.178.166:5000/api";
+    private final String BASE_URL = "http://12.0.0.1:5000/api";
 
     public Map<String, Object> getCorrelationAnalysis() {
         String url = BASE_URL + "/correlation-analysis";
