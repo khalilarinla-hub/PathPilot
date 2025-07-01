@@ -10,8 +10,8 @@
 
 ## Overview
 **PathPilot** aims to help the blind people and their caregiver by enhancing the traditional white cane with integrating smart technologies to provide real-time GPS tracking, obstacle detection, and environmental awareness.
-The system leverages Arduino for sensor data collection and a Spring Boot application for data processing, user interaction, and system management.
-This combination ensures a robust, scalable, and user-friendly solution to aid visually impaired individuals in their daily mobility.
+The system leverages Arduino for sensor data collection and a Spring Boot application for data processing, caregiver interaction, and system management.
+This combination ensures a robust, scalable, and caregiver-friendly solution to aid visually impaired individuals in their daily mobility.
 
 ## Installation and Configuration
 ### Running the Project

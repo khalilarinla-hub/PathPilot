@@ -1,7 +1,7 @@
 package kdg.be.pathpilot.service;
 
 
-import kdg.be.pathpilot.domain.User;
+import kdg.be.pathpilot.domain.CareGiver;
 import kdg.be.pathpilot.repository.UserRepository;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.List;
 
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
@@ -24,7 +25,7 @@ public class CustomUserDetailsService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         try {
-            User user = userRepository.findByUsername(username);
+            CareGiver user = userRepository.findByUsername(username);
             if (user == null) {
                 throw new UsernameNotFoundException("User with username " + username + " not found");
             }
@@ -35,7 +36,7 @@ public class CustomUserDetailsService implements UserDetailsService {
     }
 
     public Collection<? extends GrantedAuthority> authorities() {
-        return Arrays.asList(new SimpleGrantedAuthority("USER"));
+        return List.of(new SimpleGrantedAuthority("ROLE_CAREGIVER"));
     }
 
 }

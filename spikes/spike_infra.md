@@ -3,7 +3,7 @@
 ### 1) What problem are we trying to solve?
    We need to deploy the smart stick application on a RedHat server provided on the KdG LAN, making it accessible to users and securely managing data from Arduino devices. The server should host a web application and a PostgreSQL database while ensuring proper security configurations and remote management capabilities.
 ### 2) Possible solution:
-   Set up the RedHat server to host the smart stick web application and PostgreSQL database. Implement a listener service to receive data from Arduino devices and store it in the database. Secure the server by configuring firewalls, user permissions, and systemd services for application management. 
+   Set up the RedHat server to host the smart stick web application and PostgreSQL database. Implement a listener service to receive data from Arduino devices and store it in the database. Secure the server by configuring firewalls, caregiver permissions, and systemd services for application management. 
    
 ### 2.1) Is this solution feasable?
 Yes, this solution is feasible. The RedHat server supports the necessary software, including Java OpenJDK 21 and PostgreSQL.
@@ -24,7 +24,7 @@ The team has basic knowledge of server configuration, but additional expertise m
 ### 2.3) Complete documentation of this solution
 #### Technical Steps:
 
-- Create a new user account and lock the default team account.
+- Create a new caregiver account and lock the default team account.
 
 - Install Java OpenJDK 21 using dnf.
 

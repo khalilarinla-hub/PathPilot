@@ -3,7 +3,7 @@
 ### 1) What problem are we trying to solve?
    We need to find the most effective sensors for detecting obstacles and detecting falls in a smart stick device designed to help individuals navigate safely. 
    The sensors must provide reliable detection in real-world environments, within a distance range of 1-2 meters for obstacle detection and must accurately
-   sense when a user experiences a fall.
+   sense when a caregiver experiences a fall.
 
 ### 2) Possible solution:
    The solution involves using sensors like ultrasonic, infrared, or LIDAR for obstacle detection and combining accelerometers or gyroscopes for fall detection.

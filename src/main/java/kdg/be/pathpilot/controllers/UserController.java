@@ -1,34 +1,24 @@
 package kdg.be.pathpilot.controllers;
 
 
+import jakarta.validation.Valid;
+import kdg.be.pathpilot.domain.CareGiver;
 import org.springframework.http.ResponseEntity;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
-import kdg.be.pathpilot.domain.User;
 import kdg.be.pathpilot.dto.UserDto;
 import kdg.be.pathpilot.service.UserService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
-import java.security.Principal;
-
 @Controller
 public class UserController {
-    @Autowired
-    private UserDetailsService userDetailsService;
 
-    private UserService userService;
+    private final UserService userService;
 
     public UserController(UserService userService) {
         this.userService = userService;
-    }
-
-    @GetMapping("/home")
-    public String home(Model model, Principal principal) {
-
-        return "home";
     }
 
     @GetMapping("/login")
@@ -39,18 +29,25 @@ public class UserController {
     }
 
     @GetMapping("/register")
-    public String register(Model model, UserDto userDto) {
-        model.addAttribute("user", userDto);
+    public String register(Model model) {
+        model.addAttribute("user", new UserDto());
         return "register";
     }
 
     @PostMapping("/register")
-    public String registerSave(@ModelAttribute("user") UserDto userDto, Model model) {
-        User user = userService.findByUsername(userDto.getUsername());
-        if (user != null) {
-            model.addAttribute("User exist", user);
+    public String registerSave(@Valid @ModelAttribute("user") UserDto userDto,
+                               BindingResult result,
+                               Model model) {
+        if (result.hasErrors()) {
             return "register";
         }
+
+        CareGiver user = userService.findByUsername(userDto.getUsername());
+        if (user != null) {
+            model.addAttribute("error", "Username already exists");
+            return "register";
+        }
+
         userService.save(userDto);
         return "redirect:/register?success";
     }
@@ -60,14 +57,4 @@ public class UserController {
         return "frequent-routes"; // Returns the frequent-routes.html page
     }
 
-    @GetMapping("/analytics")
-    public String analytics() {
-        return "analytics"; // Returns the analytics.html page
-    }
-
-    @PostMapping("/{username}/product")
-    public ResponseEntity<String> updateProduct(@PathVariable String username,@RequestBody Long productId){
-        userService.updateProductId(username,productId);
-        return ResponseEntity.ok("product id updated");
-    }
 }

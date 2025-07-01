@@ -12,7 +12,7 @@ public class Obstacle {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
-    int id;
+    private Long id;
 
 
     @Column(name = "distance", nullable = false)
@@ -20,6 +20,10 @@ public class Obstacle {
 
     @Column(name = "time")
     private LocalDateTime time;
+
+    @ManyToOne
+    @JoinColumn(name = "route_id")
+    private Route route;
 
     public Obstacle() {
 
@@ -43,5 +47,21 @@ public class Obstacle {
 
     public void setTime(LocalDateTime time) {
         this.time = time;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Route getRoute() {
+        return route;
+    }
+
+    public void setRoute(Route route) {
+        this.route = route;
     }
 }

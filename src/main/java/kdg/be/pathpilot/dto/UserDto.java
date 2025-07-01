@@ -4,14 +4,14 @@ public class UserDto {
     private String username;
     private String password;
     private String fullname;
-    private Long productId;
 
-    public UserDto(String username, String password, String fullname,Long productId) {
+    public UserDto() {}
+
+    public UserDto(String username, String password, String fullname) {
         super();
         this.username = username;
         this.password = password;
         this.fullname = fullname;
-        this.productId =productId;
     }
 
     public String getUsername() {
@@ -28,14 +28,6 @@ public class UserDto {
 
     public void setPassword(String password) {
         this.password = password;
-    }
-
-    public Long getProductId() {
-        return productId;
-    }
-
-    public void setProductId(Long productId) {
-        this.productId = productId;
     }
 
     public String getFullname() {

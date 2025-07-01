@@ -18,6 +18,10 @@ public class GpsData {
     @Column(name = "time", nullable = false)
     private LocalDateTime time;
 
+    @ManyToOne
+    @JoinColumn(name = "route_id")
+    private Route route;
+
 
     public GpsData(){}
 

@@ -1,42 +1,38 @@
 package kdg.be.pathpilot.service;
 
-import kdg.be.pathpilot.domain.User;
+import jakarta.transaction.Transactional;
+import kdg.be.pathpilot.domain.CareGiver;
 import kdg.be.pathpilot.dto.UserDto;
 import kdg.be.pathpilot.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
 public class UserServiceImpl implements UserService {
-    @Autowired
-    PasswordEncoder passwordEncoder;
 
-    private UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public UserServiceImpl(UserRepository userRepository) {
+    private final UserRepository userRepository;
+
+    public UserServiceImpl(PasswordEncoder passwordEncoder, UserRepository userRepository) {
         super();
+        this.passwordEncoder = passwordEncoder;
         this.userRepository = userRepository;
     }
 
     @Override
-    public User findByUsername(String username) {
+    public CareGiver findByUsername(String username) {
         return userRepository.findByUsername(username);
     }
 
     @Override
-    public User save(UserDto userDto) {
-        User user = new User(userDto.getUsername(), passwordEncoder.encode(userDto.getPassword()),
-                userDto.getFullname(),userDto.getProductId());
+    @Transactional
+    public CareGiver save(UserDto userDto) {
+        System.out.println("Saving user: " + userDto.getUsername());
+        CareGiver user = new CareGiver();
+        user.setUsername(userDto.getUsername());
+        user.setFullname(userDto.getFullname());
+        user.setPassword(passwordEncoder.encode(userDto.getPassword()));
         return userRepository.save(user);
-    }
-
-    @Override
-    public void updateProductId(String username, Long productId){
-        User user = userRepository.findByUsername(username);
-        if(user != null){
-            user.setProductId(productId);
-            userRepository.save(user);
-        }
     }
 }
