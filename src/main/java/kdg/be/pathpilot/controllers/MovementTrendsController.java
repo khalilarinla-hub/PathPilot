@@ -1,7 +1,7 @@
 package kdg.be.pathpilot.controllers;
 
 
-import kdg.be.pathpilot.domain.FrequentRoutes;
+import kdg.be.pathpilot.dto.FrequentRoutesDto;
 import kdg.be.pathpilot.domain.GpsData;
 import kdg.be.pathpilot.service.LocationService;
 import kdg.be.pathpilot.service.RouteService;
@@ -55,11 +55,11 @@ public class MovementTrendsController {
     }
 
     @GetMapping("/api/routes")
-    public ResponseEntity<List<FrequentRoutes>> getFrequentRoutes() {
+    public ResponseEntity<List<FrequentRoutesDto>> getFrequentRoutes() {
         try {
             logger.info("Fetching frequent routes");
             List<GpsData> gpsData = locationService.getAllLocations();
-            List<FrequentRoutes> routes = routeService.detectFrequentRoutes(gpsData);
+            List<FrequentRoutesDto> routes = routeService.detectFrequentRoutes(gpsData);
             return ResponseEntity.ok(routes);
         } catch (Exception e) {
             logger.error("Error fetching frequent routes: {}", e.getMessage());

@@ -3,7 +3,7 @@ package kdg.be.pathpilot.controllers;
 
 import kdg.be.pathpilot.domain.GpsData;
 
-import kdg.be.pathpilot.domain.User;
+import kdg.be.pathpilot.domain.CareGiver;
 import kdg.be.pathpilot.service.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -52,9 +52,8 @@ public class DashboardController {
         String username = authentication.getName();
         logger.info("User {} accessed the dashboard", username);
 
-        User user = userService.findByUsername(username);
+        CareGiver caregiver = userService.findByUsername(username);
         model.addAttribute("username", username);
-        model.addAttribute("productId", user.getProductId());
 
         return "dashboard";
     }

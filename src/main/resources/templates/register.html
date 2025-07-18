@@ -17,24 +17,21 @@
   </div>
 
   <h2>Registration</h2>
-  <form th:action="@{/register}" method="post" role="form" th:object="${user}">
+  <form th:action="@{/register}" method="post" th:object="${user}">
     <label for="fullname">FullName:</label>
     <input th:field="*{fullname}" type="text" id="fullname" name="fullname" placeholder="Enter your FullName" required>
+    <p th:if="${#fields.hasErrors('fullname')}" th:errors="*{fullname}">Invalid</p>
 
     <label for="username">Username:</label>
     <input th:field="*{username}" type="text" id="username" name="username" placeholder="Enter your Username" required>
+    <p th:if="${#fields.hasErrors('username')}" th:errors="*{username}">Invalid</p>
 
     <label for="password">Password:</label>
     <input th:field="*{password}" type="password" id="password" name="password" placeholder="Enter your Password" required>
-
-    <label for="productId">Product ID:</label>
-    <input th:field="*{productId}" type="text" id="productId" name="productId" placeholder="Enter your Product ID" required>
+    <p th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Invalid</p>
 
     <button type="submit">Register</button>
   </form>
-  <div>
-    <span th:if="${Userexist}" style="color: red;">Username is Taken</span>
-  </div>
   <div>
     <span class="form-footer">Already have an account? <a th:href="@{/login}">Login</a> here.</span>
   </div>

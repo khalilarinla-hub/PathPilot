@@ -11,12 +11,16 @@ public class GpsData {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private int id;
 
     private double latitude;
     private double longitude;
     @Column(name = "time", nullable = false)
     private LocalDateTime time;
+
+    @ManyToOne
+    @JoinColumn(name = "route_id")
+    private Route route;
 
 
     public GpsData(){}
@@ -50,8 +54,18 @@ public class GpsData {
     public void setTime(LocalDateTime time) {
         this.time = time;
     }
-
-
+    public int getId() {
+        return id;
+    }
+    public void setId(int id) {
+        this.id = id;
+    }
+    public Route getRoute() {
+        return route;
+    }
+    public void setRoute(Route route) {
+        this.route = route;
+    }
 
 
 }

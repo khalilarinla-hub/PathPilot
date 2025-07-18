@@ -1,13 +1,13 @@
-package kdg.be.pathpilot.domain;
+package kdg.be.pathpilot.dto;
 
-public class FrequentRoutes {
+public class FrequentRoutesDto {
     private double startLatitude;
     private double startLongitude;
     private double endLatitude;
     private double endLongitude;
     private int frequency; // Number of times this route was used
 
-    public FrequentRoutes(double startLatitude, double startLongitude, double endLatitude, double endLongitude, int frequency) {
+    public FrequentRoutesDto(double startLatitude, double startLongitude, double endLatitude, double endLongitude, int frequency) {
         this.startLatitude = startLatitude;
         this.startLongitude = startLongitude;
         this.endLatitude = endLatitude;

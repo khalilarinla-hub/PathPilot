@@ -1,6 +1,6 @@
 package kdg.be.pathpilot.service;
 
-import kdg.be.pathpilot.domain.FrequentRoutes;
+import kdg.be.pathpilot.dto.FrequentRoutesDto;
 import kdg.be.pathpilot.domain.GpsData;
 import org.springframework.stereotype.Service;
 
@@ -46,12 +46,12 @@ public class RouteServiceImp implements RouteService {
         return clusters;
     }
 
-    public List<FrequentRoutes> detectFrequentRoutes(List<GpsData> data) {
+    public List<FrequentRoutesDto> detectFrequentRoutes(List<GpsData> data) {
         double radius = 0.1; // 100 meters
         int timeInterval = 30; // 30 minutes
 
         List<List<GpsData>> clusters = groupByProximityAndTime(data, radius, timeInterval);
-        Map<String, FrequentRoutes> routeMap = new HashMap<>();
+        Map<String, FrequentRoutesDto> routeMap = new HashMap<>();
 
         for (List<GpsData> cluster : clusters) {
             if (cluster.size() < 2) continue; // Skip clusters with insufficient data
@@ -61,7 +61,7 @@ public class RouteServiceImp implements RouteService {
 
             String routeKey = start.getLatitude() + "," + start.getLongitude() + "->" + end.getLatitude() + "," + end.getLongitude();
 
-            routeMap.putIfAbsent(routeKey, new FrequentRoutes(
+            routeMap.putIfAbsent(routeKey, new FrequentRoutesDto(
                     start.getLatitude(), start.getLongitude(),
                     end.getLatitude(), end.getLongitude(),
                     0

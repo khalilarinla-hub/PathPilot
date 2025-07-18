@@ -1,38 +1,57 @@
 package kdg.be.pathpilot.domain;
 
-
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "users")
+@Table(name = "user")
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "role",
+        discriminatorType = DiscriminatorType.STRING)
 public class User {
 
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private Long id;
+    private int id;
 
+    @Column(name = "username")
     private String username;
+
+    @Column(name = "name")
+    private String name;
+
+    @Column(name = "password")
     private String password;
-    private String fullname;
-    private Long productId;
+
+    @Column(name = "email")
+    private String email;
+
+    @Column(name = "role", insertable = false, updatable = false)
+    @Enumerated(EnumType.STRING)
+    private Roles role;
 
     public User() {
-
     }
 
-    public User(String username, String password, String fullname,Long productId) {
-        super();
+    public User(int id, String username, String name, String password, String email, Roles role) {
+        this.id = id;
+        this.name = name;
         this.username = username;
         this.password = password;
-        this.fullname = fullname;
-        this.productId = productId;
+        this.email = email;
+        this.role = role;
     }
 
-    public Long getId() {
+    public User(int id, String password, String email) {
+        this.id = id;
+        this.password = password;
+        this.email = email;
+    }
+
+    public int getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(int id) {
         this.id = id;
     }
 
@@ -44,6 +63,14 @@ public class User {
         this.username = username;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
     public String getPassword() {
         return password;
     }
@@ -52,24 +79,22 @@ public class User {
         this.password = password;
     }
 
-    public String getFullname() {
-        return fullname;
+    public String getEmail() {
+        return email;
     }
 
-    public void setFullname(String fullname) {
-        this.fullname = fullname;
+    public void setEmail(String email) {
+        this.email = email;
     }
 
-    public Long getProductId() {
-        return productId;
+    public Roles getRole() {
+        return role;
     }
 
-    public void setProductId(Long productId) {
-        this.productId = productId;
+    public void setRole(Roles role) {
+        this.role = role;
     }
 
-    @Override
-    public String toString() {
-        return "User [id=" + id + ", username=" + username + ", password=" + password + ", fullname=" + fullname + "]";
-    }
+
+
 }

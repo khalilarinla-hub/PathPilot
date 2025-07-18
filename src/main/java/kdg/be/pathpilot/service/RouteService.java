@@ -1,15 +1,13 @@
 package kdg.be.pathpilot.service;
 
-import kdg.be.pathpilot.domain.FrequentRoutes;
+import kdg.be.pathpilot.dto.FrequentRoutesDto;
 import kdg.be.pathpilot.domain.GpsData;
 
 import java.util.List;
 
 public interface RouteService {
-
-
     double calculateDistance(double lat1, double lon1, double lat2, double lon2);
     List<List<GpsData>> groupByProximityAndTime(List<GpsData> data, double radius, int timeInterval);
-    List<FrequentRoutes> detectFrequentRoutes(List<GpsData> data);
+    List<FrequentRoutesDto> detectFrequentRoutes(List<GpsData> data);
 
 }
