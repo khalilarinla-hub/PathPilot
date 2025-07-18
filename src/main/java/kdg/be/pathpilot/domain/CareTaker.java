@@ -3,14 +3,13 @@ package kdg.be.pathpilot.domain;
 import jakarta.persistence.*;
 
 @Entity
-@Table( name = "caretaker")
 @DiscriminatorValue("CARETAKER")
 public class CareTaker extends User{
 
     private String fullName;
 
     @ManyToOne
-    @JoinColumn(name = "product_id")
+    @JoinColumn(name = "productId")
     private SmartStick smartStickId;
 
     @ManyToOne

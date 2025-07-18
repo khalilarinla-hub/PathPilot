@@ -3,7 +3,7 @@ package kdg.be.pathpilot.domain;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "user")
+@Table(name = "users")
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "role",
         discriminatorType = DiscriminatorType.STRING)

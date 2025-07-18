@@ -11,12 +11,16 @@ public class SmartStick {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     private String serialNumber;
-    @OneToMany(mappedBy = "eBikeModel")
+    @OneToMany(mappedBy = "smartStickId")
     private List<CareTaker> careTakers;
 
     public SmartStick(int id, String serialNumber, User user, List<CareTaker> careTakers) {
         this.id = id;
         this.serialNumber = serialNumber;
         this.careTakers = careTakers;
+    }
+
+    public SmartStick(){
+
     }
 }
