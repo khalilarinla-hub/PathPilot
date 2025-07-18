@@ -5,68 +5,48 @@ import jakarta.persistence.*;
 import java.util.List;
 
 @Entity
-@Table(name = "caregivers")
-public class CareGiver {
+//@Table(name = "caregiver")
+@DiscriminatorValue("CAREGIVER")
+public class CareGiver extends User {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private Long id;
-
-    private String username;
-    private String password;
-    private String fullname;
+    private String phone;
+    private String address;
 
     @OneToMany(mappedBy = "caregiver")
-    private List<VisuallyImpairedPerson> assistedUsers;
+    private List<CareTaker> assistedUsers;
 
     public CareGiver() {
 
     }
 
-    public CareGiver(Long id, String username, String password, String fullname) {
-        this.id = id;
-        this.username = username;
-        this.password = password;
-        this.fullname = fullname;
+    public CareGiver(int id, String username, String name, String password, String email,
+                     String phone, String address, List<CareTaker> assistedUsers) {
+        super(id, username, name, password, email, Roles.CAREGIVER);
+        this.phone=phone;
+        this.address=address;
     }
 
-    public Long getId() {
-        return id;
+    public String getPhone() {
+        return phone;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void setPhone(String phone) {
+        this.phone = phone;
     }
 
-    public String getUsername() {
-        return username;
+    public String getAddress() {
+        return address;
     }
 
-    public void setUsername(String username) {
-        this.username = username;
+    public void setAddress(String address) {
+        this.address = address;
     }
 
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public String getFullname() {
-        return fullname;
-    }
-
-    public void setFullname(String fullname) {
-        this.fullname = fullname;
-    }
-
-    public List<VisuallyImpairedPerson> getAssistedUsers() {
+    public List<CareTaker> getAssistedUsers() {
         return assistedUsers;
     }
 
-    public void setAssistedUsers(List<VisuallyImpairedPerson> assistedUsers) {
+    public void setAssistedUsers(List<CareTaker> assistedUsers) {
         this.assistedUsers = assistedUsers;
     }
 

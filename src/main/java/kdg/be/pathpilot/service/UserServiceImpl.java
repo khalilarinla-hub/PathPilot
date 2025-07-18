@@ -31,7 +31,7 @@ public class UserServiceImpl implements UserService {
         System.out.println("Saving user: " + userDto.getUsername());
         CareGiver user = new CareGiver();
         user.setUsername(userDto.getUsername());
-        user.setFullname(userDto.getFullname());
+        user.setName(userDto.getFullname());
         user.setPassword(passwordEncoder.encode(userDto.getPassword()));
         return userRepository.save(user);
     }
