@@ -24,6 +24,10 @@ public class LocationServiceImp implements LocationService {
         this.locationRepository = locationRepository;
     }
 
+    public List<GpsData> getByUserId(int userId) {
+        return locationRepository.findByCareReceiver_Id(userId);
+    }
+
 
     public GpsData addGpsData(double latitude, double longitude, LocalDateTime timeStamp) {
         GpsData newGps = new GpsData();

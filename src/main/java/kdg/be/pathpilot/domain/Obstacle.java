@@ -22,6 +22,11 @@ public class Obstacle {
     private LocalDateTime time;
 
     @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
+
+
+    @ManyToOne
     @JoinColumn(name = "route_id")
     private Route route;
 
@@ -63,5 +68,13 @@ public class Obstacle {
 
     public void setRoute(Route route) {
         this.route = route;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }

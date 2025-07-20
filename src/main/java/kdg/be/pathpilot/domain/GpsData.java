@@ -19,6 +19,10 @@ public class GpsData {
     private LocalDateTime time;
 
     @ManyToOne
+    @JoinColumn(name = "care_receiver_id")
+    private CareReceiver careReceiver;
+
+    @ManyToOne
     @JoinColumn(name = "route_id")
     private Route route;
 
@@ -67,5 +71,11 @@ public class GpsData {
         this.route = route;
     }
 
+    public CareReceiver getCareReceiver() {
+        return careReceiver;
+    }
 
+    public void setCareReceiver(CareReceiver receiver) {
+        this.careReceiver = receiver;
+    }
 }

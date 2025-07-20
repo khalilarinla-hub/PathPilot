@@ -16,6 +16,8 @@ public interface GpsLocationRepository extends JpaRepository<GpsData, Integer> {
     List<GpsData> findAll();
     List<GpsData> findByTimeBetween(LocalDateTime start, LocalDateTime end);
     GpsData findFirstByOrderByIdAsc();
+    List<GpsData> findByCareReceiver_Id(int id);
+
 
 
 }

@@ -9,7 +9,7 @@ import java.util.List;
 @Repository
 public interface RouteRepository extends JpaRepository<Route, Integer> {
 
-    List<Route> findByUserId(int userId);
+    List<Route> findByUser_Id(int userId);
 
 
 }

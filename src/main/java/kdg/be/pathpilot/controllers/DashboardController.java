@@ -42,22 +42,6 @@ public class DashboardController {
     private static final Logger logger = LoggerFactory.getLogger(DashboardController.class);
 
 
-//    @GetMapping("/dashboard")
-//    public String showDashboard(Model model) {
-//        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-//        if (authentication == null || !authentication.isAuthenticated() || "anonymousUser".equals(authentication.getName())) {
-//            logger.warn("Unauthorized access attempt to /dashboard");
-//            return "redirect:/login";
-//        }
-//
-//        String username = authentication.getName();
-//        logger.info("User {} accessed the dashboard", username);
-//
-//        User user = userService.findByUsername(username);
-//        model.addAttribute("username", username);
-//
-//        return "dashboard";
-//    }
 
     @GetMapping("/dashboard")
     public String showReceiverDashboard(@RequestParam("receiverId") int receiverId, Model model) {

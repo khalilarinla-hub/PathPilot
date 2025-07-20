@@ -8,6 +8,8 @@ import java.util.List;
 
 public interface LocationService {
 
+     List<GpsData> getByUserId(int userId);
+
     GpsData addGpsData(double latitude, double longitude, LocalDateTime timeStamp);
 
     GpsData getLatestLocation();

@@ -158,9 +158,9 @@ public class ObstacleServiceImp implements ObstacleService{
         }
     }
 
-    public List<Obstacle> getAllObstacles() {
+    public List<Obstacle> getAllObstacles(int userId) {
         try {
-            return obstacleRepository.findAll();
+            return obstacleRepository.findByUser_Id(userId);
         } catch (Exception e) {
             System.err.println("Error fetching all obstacles: " + e.getMessage());
             return Collections.emptyList();

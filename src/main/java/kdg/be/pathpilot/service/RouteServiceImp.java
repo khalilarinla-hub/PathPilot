@@ -17,7 +17,7 @@ public class RouteServiceImp implements RouteService {
 
 
     public List<Route> findByUserId(int userId) {
-        return routeRepository.findByUserId(userId);
+        return routeRepository.findByUser_Id(userId);
     }
 
     public double calculateDistance(double lat1, double lon1, double lat2, double lon2) {

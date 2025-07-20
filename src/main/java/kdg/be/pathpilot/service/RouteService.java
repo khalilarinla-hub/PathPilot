@@ -7,7 +7,7 @@ import kdg.be.pathpilot.domain.GpsData;
 import java.util.List;
 
 public interface RouteService {
-    public List<Route> findByUserId(int userId);
+     List<Route> findByUserId(int userId);
     double calculateDistance(double lat1, double lon1, double lat2, double lon2);
     List<List<GpsData>> groupByProximityAndTime(List<GpsData> data, double radius, int timeInterval);
     List<FrequentRoutesDto> detectFrequentRoutes(List<GpsData> data);
