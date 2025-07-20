@@ -40,4 +40,12 @@ public class UserServiceImpl implements UserService {
 
        return userRepository.save(caregiver);
     }
+
+    @Override
+    public User findById(int id) {
+        return userRepository.findById(id).orElse(null);
+    }
+
+
+
 }

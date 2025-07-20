@@ -1,7 +1,9 @@
 package kdg.be.pathpilot.service;
 
+import kdg.be.pathpilot.domain.Route;
 import kdg.be.pathpilot.dto.FrequentRoutesDto;
 import kdg.be.pathpilot.domain.GpsData;
+import kdg.be.pathpilot.repository.RouteRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
@@ -9,6 +11,14 @@ import java.util.*;
 
 @Service
 public class RouteServiceImp implements RouteService {
+
+    private RouteRepository routeRepository;
+
+
+
+    public List<Route> findByUserId(int userId) {
+        return routeRepository.findByUserId(userId);
+    }
 
     public double calculateDistance(double lat1, double lon1, double lat2, double lon2) {
         final int R = 6371; // Earth's radius in km
