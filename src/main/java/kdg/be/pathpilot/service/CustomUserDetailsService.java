@@ -2,6 +2,7 @@ package kdg.be.pathpilot.service;
 
 
 import kdg.be.pathpilot.domain.CareGiver;
+import kdg.be.pathpilot.domain.User;
 import kdg.be.pathpilot.repository.UserRepository;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -25,7 +26,7 @@ public class CustomUserDetailsService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         try {
-            CareGiver user = userRepository.findByUsername(username);
+            User user = userRepository.findByUsername(username);
             if (user == null) {
                 throw new UsernameNotFoundException("User with username " + username + " not found");
             }
