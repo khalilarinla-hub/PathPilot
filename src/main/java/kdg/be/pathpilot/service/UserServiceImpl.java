@@ -2,6 +2,7 @@ package kdg.be.pathpilot.service;
 
 import jakarta.transaction.Transactional;
 import kdg.be.pathpilot.domain.CareGiver;
+import kdg.be.pathpilot.domain.User;
 import kdg.be.pathpilot.dto.UserDto;
 import kdg.be.pathpilot.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -21,7 +22,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public CareGiver findByUsername(String username) {
+    public User findByUsername(String username) {
         return userRepository.findByUsername(username);
     }
 

@@ -3,6 +3,7 @@ package kdg.be.pathpilot.controllers;
 
 import jakarta.validation.Valid;
 import kdg.be.pathpilot.domain.CareGiver;
+import kdg.be.pathpilot.domain.User;
 import org.springframework.http.ResponseEntity;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -42,7 +43,7 @@ public class UserController {
             return "register";
         }
 
-        CareGiver user = userService.findByUsername(userDto.getUsername());
+        User user = userService.findByUsername(userDto.getUsername());
         if (user != null) {
             model.addAttribute("error", "Username already exists");
             return "register";
