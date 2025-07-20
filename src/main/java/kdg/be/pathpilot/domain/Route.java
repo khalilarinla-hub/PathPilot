@@ -18,7 +18,7 @@ public class Route {
 
     @ManyToOne
     @JoinColumn( name = "user_id")
-    private CareTaker user;
+    private CareReceiver user;
 
     @OneToMany(mappedBy = "route", cascade = CascadeType.ALL)
     private List<GpsData> gpsPoints;
@@ -29,7 +29,7 @@ public class Route {
     public Route(){
 
     }
-    public Route(int id, LocalDateTime startTime, LocalDateTime endTime, CareTaker user, List<GpsData> gpsPoints, List<Obstacle> obstacles) {
+    public Route(int id, LocalDateTime startTime, LocalDateTime endTime, CareReceiver user, List<GpsData> gpsPoints, List<Obstacle> obstacles) {
         this.id = id;
         this.startTime = startTime;
         this.endTime = endTime;
@@ -62,11 +62,11 @@ public class Route {
         this.endTime = endTime;
     }
 
-    public CareTaker getUser() {
+    public CareReceiver getUser() {
         return user;
     }
 
-    public void setUser(CareTaker user) {
+    public void setUser(CareReceiver user) {
         this.user = user;
     }
 
