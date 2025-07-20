@@ -28,12 +28,16 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional
-    public CareGiver save(UserDto userDto) {
-        System.out.println("Saving user: " + userDto.getUsername());
-        CareGiver user = new CareGiver();
-        user.setUsername(userDto.getUsername());
-        user.setName(userDto.getFullname());
-        user.setPassword(passwordEncoder.encode(userDto.getPassword()));
-        return userRepository.save(user);
+    public CareGiver save(UserDto dto) {
+        CareGiver caregiver = new CareGiver();
+        caregiver.setUsername(dto.getUsername());
+        caregiver.setPassword(passwordEncoder.encode(dto.getPassword()));
+        caregiver.setName(dto.getFullname());
+        caregiver.setEmail(dto.getEmail());
+
+        caregiver.setPhone(dto.getPhone());
+        caregiver.setAddress(dto.getAddress());
+
+       return userRepository.save(caregiver);
     }
 }

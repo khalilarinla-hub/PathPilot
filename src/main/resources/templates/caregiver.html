@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>DashBoard</title>
+</head>
+<body>
+
+<h2>Welcome, <span th:text="${caregiverName}">CareGiver Name</span></h2>
+
+<h3>Your Care Receivers</h3>
+<a href="/caregiver/receivers/add">
+    <button style="margin-bottom: 20px;">+ Add New Care Receiver</button>
+</a>
+<div class="card-container">
+    <div th:each="receiver : ${receivers}" class="card"
+         th:onclick="'window.location.href=\'/dashboard?receiverId=' + ${receiver.id} + '\''">
+        <h4 th:text="${receiver.name}">Receiver Name</h4>
+        <p th:text="'Username: ' + ${receiver.username}"></p>
+    </div>
+</div>
+
+</body>
+</html>

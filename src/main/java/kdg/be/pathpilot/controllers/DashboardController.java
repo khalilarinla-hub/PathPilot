@@ -59,6 +59,23 @@ public class DashboardController {
         return "dashboard";
     }
 
+    @GetMapping("/caregiver")
+    public String caregiverHome(Model model) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication == null || !authentication.isAuthenticated() || "anonymousUser".equals(authentication.getName())) {
+            logger.warn("Unauthorized access attempt to /caregiver");
+            return "redirect:/login";
+        }
+
+        String username = authentication.getName();
+        CareGiver caregiver = (CareGiver) userService.findByUsername(username);
+
+        model.addAttribute("caregiverName", caregiver.getName());
+        model.addAttribute("receivers", caregiver.getAssistedUsers());
+
+        return "caregiver";
+    }
+
     @GetMapping("/dashboard/movement-trends")
     public String showMovementTrends() {
         logger.info("Accessing movement trends page");

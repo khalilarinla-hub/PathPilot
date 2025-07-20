@@ -30,6 +30,18 @@
     <input th:field="*{password}" type="password" id="password" name="password" placeholder="Enter your Password" required>
     <p th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Invalid</p>
 
+    <label for="phone">Phone:</label>
+    <input th:field="*{phone}" type="text" id="phone" name="phone" placeholder="Enter your Phone Number" required>
+    <p th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}">Invalid</p>
+
+    <label for="address">Address:</label>
+    <input th:field="*{address}" type="text" id="address" name="address" placeholder="Enter your Address" required>
+    <p th:if="${#fields.hasErrors('address')}" th:errors="*{address}">Invalid</p>
+
+    <label for="email">Email:</label>
+    <input th:field="*{email}" type="email" id="email" name="email" placeholder="Enter your Email" required>
+    <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Invalid</p>
+
     <button type="submit">Register</button>
   </form>
   <div>

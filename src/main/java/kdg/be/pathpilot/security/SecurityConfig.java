@@ -49,7 +49,7 @@ public class SecurityConfig {
                         .loginPage("/login")
                         .usernameParameter("username")
                         .passwordParameter("password")
-                        .defaultSuccessUrl("/dashboard", true)
+                        .defaultSuccessUrl("/caregiver", true)
                         .failureUrl("/login?error=true")
                         .permitAll()
                 )
