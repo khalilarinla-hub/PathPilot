@@ -3,8 +3,8 @@ package kdg.be.pathpilot.domain;
 import jakarta.persistence.*;
 
 @Entity
-@DiscriminatorValue("CARETAKER")
-public class CareTaker extends User{
+@DiscriminatorValue("CARERECEIVER")
+public class CareReceiver extends User{
 
     private String fullName;
 
@@ -16,7 +16,7 @@ public class CareTaker extends User{
     @JoinColumn(name = "caregiver_id")
     private CareGiver caregiver;
 
-    public CareTaker() {
+    public CareReceiver() {
     }
 
     public SmartStick getSmartStickId() {

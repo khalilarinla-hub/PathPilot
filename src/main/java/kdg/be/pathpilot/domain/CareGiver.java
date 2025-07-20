@@ -13,14 +13,14 @@ public class CareGiver extends User {
     private String address;
 
     @OneToMany(mappedBy = "caregiver")
-    private List<CareTaker> assistedUsers;
+    private List<CareReceiver> assistedUsers;
 
     public CareGiver() {
 
     }
 
     public CareGiver(int id, String username, String name, String password, String email,
-                     String phone, String address, List<CareTaker> assistedUsers) {
+                     String phone, String address, List<CareReceiver> assistedUsers) {
         super(id, username, name, password, email, Roles.CAREGIVER);
         this.phone=phone;
         this.address=address;
@@ -42,11 +42,11 @@ public class CareGiver extends User {
         this.address = address;
     }
 
-    public List<CareTaker> getAssistedUsers() {
+    public List<CareReceiver> getAssistedUsers() {
         return assistedUsers;
     }
 
-    public void setAssistedUsers(List<CareTaker> assistedUsers) {
+    public void setAssistedUsers(List<CareReceiver> assistedUsers) {
         this.assistedUsers = assistedUsers;
     }
 
