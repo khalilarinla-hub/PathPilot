@@ -9,4 +9,6 @@ import java.util.List;
 public interface SmartStickRepository extends JpaRepository<SmartStick, Integer> {
 
     List<SmartStick> findAll();
+    List<SmartStick> findByCareReceiverIsNull();
+
 }

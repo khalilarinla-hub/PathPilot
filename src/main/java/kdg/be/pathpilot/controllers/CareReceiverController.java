@@ -32,7 +32,9 @@ public class CareReceiverController {
     @GetMapping("/receivers/add")
     public String showAddReceiverForm(Model model) {
         model.addAttribute("receiver", new CareReceiverDto());
-        model.addAttribute("smartSticks", smartStickRepository.findAll());
+//        model.addAttribute("smartSticks", smartStickRepository.findAll());
+        List<SmartStick> unassignedSticks = smartStickRepository.findByCareReceiverIsNull();
+        model.addAttribute("smartSticks", unassignedSticks);
         return "add-receiver";
     }
 

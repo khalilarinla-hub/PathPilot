@@ -22,13 +22,29 @@
       <h2>Menu</h2>
     </a>
     <ul>
-        <li onclick="window.location.href='/dashboard/map'">GPS</li>
-      <li onclick="window.location.href='/dashboard/stats'">Statistics</li>
-        <li onclick="window.location.href='/dashboard/movement-trends'">Movement</li>
-        <li onclick="window.location.href='/dashboard/heatmap'">Heat map</li>
-        <li onclick="window.location.href='/dashboard/frequent-routes'">Frequent Routes</li>
-        <li onclick="window.location.href='/dashboard/report'">Explorative Analysis</li>
-      <li onclick="window.location.href='/dashboard/emergency'">Emergency button</li>
+      <li>
+        <a th:href="@{'/dashboard/map'(receiverId=${receiverId})}">GPS</a>
+      </li>
+      <li>
+        <a th:href="@{'/dashboard/stats'(receiverId=${receiverId})}">Statistics</a>
+      </li>
+      <li>
+        <a th:href="@{'/dashboard/movement-trends'(receiverId=${receiverId})}">Movement</a>
+      </li>
+      <li>
+        <a th:href="@{'/dashboard/heatmap'(receiverId=${receiverId})}">Heat map</a>
+      </li>
+      <li>
+        <a th:href="@{'/dashboard/frequent-routes'(receiverId=${receiverId})}">Frequent Routes</a>
+      </li>
+      <li>
+        <a th:href="@{'/dashboard/report'(receiverId=${receiverId})}">Explorative Analysis</a>
+      </li>
+      <li>
+        <a th:href="@{'/dashboard/emergency'(receiverId=${receiverId})}">Emergency button</a>
+      </li>
+
+
     </ul>
     <ul class="logout">
       <li>
