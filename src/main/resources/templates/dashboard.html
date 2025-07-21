@@ -13,9 +13,9 @@
         </a>
         <ul>
             <li onclick="window.location.href='/dashboard/map'">GPS</li>
-            <li onclick="window.location.href='/dashboard/stats'">Statistics</li>
+            <li th:onclick="'window.location.href=\'/dashboard/stats?receiverId=' + ${receiver.id} + '\''">Statistics</li>
             <li onclick="window.location.href='/dashboard/movement-trends'">Movement</li>
-            <li onclick="window.location.href='/dashboard/heatmap'">Heat map</li>
+            <li th:onclick="'window.location.href=\'/dashboard/heatmap?receiverId=' + ${receiver.id} + '\''">Heat map</li>
             <li onclick="window.location.href='/dashboard/frequent-routes'">Frequent Routes</li>
             <li onclick="window.location.href='/dashboard/report'">Explorative Analysis</li>
             <li onclick="window.location.href='/dashboard/emergency'">Emergency button</li>
@@ -34,7 +34,7 @@
     </aside>
     <main class="content">
         <header>
-            <h1>Welcome, <span th:text="${username}"></span>!</h1>
+            <h1>Welcome, <span th:text="${receiver.name}"></span>!</h1>
         </header>
 
         <div id="gps" class="tab-content" style="display: block;">

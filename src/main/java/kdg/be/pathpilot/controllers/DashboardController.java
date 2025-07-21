@@ -88,15 +88,16 @@ public class DashboardController {
     }
 
     @GetMapping("/dashboard/heatmap")
-    public String showHeatmap(Model model) {
+    public String showHeatmap(@RequestParam("receiverId") int receiverId,Model model) {
         try {
             logger.info("Accessing heatmap page");
-            List<GpsData> matchedGpsData = heatmapService.getMatchedGpsData();
+            List<GpsData> matchedGpsData = heatmapService.getMatchedGpsDataForCareReceiver(receiverId);
             if (matchedGpsData.isEmpty()) {
                 logger.warn("No matched GPS data found");
             } else {
                 logger.info("Matched GPS data found: {}", matchedGpsData.size());
             }
+            model.addAttribute("receiverId", receiverId);
             model.addAttribute("latitudeData", matchedGpsData.stream().map(GpsData::getLatitude).toArray(Double[]::new));
             model.addAttribute("longitudeData", matchedGpsData.stream().map(GpsData::getLongitude).toArray(Double[]::new));
             return "heatmap";
@@ -113,22 +114,23 @@ public class DashboardController {
     }
 
     @GetMapping("/dashboard/stats")
-    public String statsPage(@RequestParam(required = false) String date, Model model) {
+    public String statsPage(@RequestParam("receiverId") int receiverId, String date, Model model) {
         try {
             logger.info("Accessing stats page for date: {}", date != null ? date : "Today");
             LocalDate selectedDate = (date != null && !date.isEmpty()) ? LocalDate.parse(date) : LocalDate.now();
 
             // Obstacle Stats
-            model.addAttribute("totalObstacles", obstacleService.getObstaclesForDate(selectedDate).size());
-            model.addAttribute("averageObstacleDistance", obstacleService.getAverageObstacleDistanceForDate(selectedDate));
+            model.addAttribute("totalObstacles", obstacleService.getObstaclesForUserAndDate(receiverId,selectedDate).size());
+            model.addAttribute("averageObstacleDistance", obstacleService.getAverageObstacleDistanceForUserAndDate(receiverId,selectedDate));
 
             // Travel Stats
-            model.addAttribute("travelDistance", locationService.getTotalDistanceTraveledForDate(selectedDate));
-            model.addAttribute("walkDuration", locationService.getWalkDurationForDate(selectedDate));
-            model.addAttribute("startStreet", locationService.getStartStreetForDate(selectedDate));
-            model.addAttribute("endStreet", locationService.getEndStreetForDate(selectedDate));
+            model.addAttribute("travelDistance", locationService.getTotalDistanceTraveledForUserAndDate(receiverId,selectedDate));
+            model.addAttribute("walkDuration", locationService.getWalkDurationForUserAndDate(receiverId,selectedDate));
+            model.addAttribute("startStreet", locationService.getStartStreetForUserAndDate(receiverId,selectedDate));
+            model.addAttribute("endStreet", locationService.getEndStreetForUserAndDate(receiverId,selectedDate));
 
             // Add selected date to model for display
+            model.addAttribute("receiverId", receiverId);
             model.addAttribute("selectedDate", selectedDate);
 
             Map<String, Integer> trends = obstacleService.getAllObstacleTrends();

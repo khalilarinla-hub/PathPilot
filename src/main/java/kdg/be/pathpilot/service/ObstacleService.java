@@ -13,8 +13,8 @@ public interface ObstacleService {
     List<Obstacle> getAllObstacles(int userId);
     Map<String, String> getBusiestAndLeastBusyHours();
     Map<String, Integer> getAllObstacleTrends();
-    double getAverageObstacleDistanceForDate(LocalDate date);
-    List<Obstacle> getObstaclesForDate(LocalDate date);
+    double getAverageObstacleDistanceForUserAndDate(int userId,LocalDate date);
+    List<Obstacle> getObstaclesForUserAndDate(int userId,LocalDate date);
     double getLatestDistance();
     double getTotalDistance();
 

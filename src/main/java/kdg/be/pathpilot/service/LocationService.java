@@ -18,11 +18,11 @@ public interface LocationService {
     GpsData getFirstLocation();
     GpsData getLastLocation();
     String getStreetName(double latitude, double longitude);
-    List<GpsData> getLocationsForDate(LocalDate date);
-    double getTotalDistanceTraveledForDate(LocalDate date);
-    String getWalkDurationForDate(LocalDate date);
-    String getStartStreetForDate(LocalDate date);
-    String getEndStreetForDate(LocalDate date);
+    List<GpsData> getLocationsForUserAndDate(int userId,LocalDate date);
+    double getTotalDistanceTraveledForUserAndDate(int userId,LocalDate date);
+    String getWalkDurationForUserAndDate(int userId,LocalDate date);
+    String getStartStreetForUserAndDate(int userId,LocalDate date);
+    String getEndStreetForUserAndDate(int userId,LocalDate date);
 
 
 

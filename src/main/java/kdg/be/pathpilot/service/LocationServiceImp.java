@@ -125,67 +125,57 @@ public class LocationServiceImp implements LocationService {
 
 
 
-    public List<GpsData> getLocationsForDate(LocalDate date) {
-        List<GpsData> allLocations = getAllLocations();
+    public List<GpsData> getLocationsForUserAndDate(int userId,LocalDate date) {
+        List<GpsData> allLocations = locationRepository.findByCareReceiver_Id(userId);
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-
         return allLocations.stream()
                 .filter(gps -> gps.getTime().toLocalDate().equals(date)) // Compare only the date part
                 .collect(Collectors.toList());
     }
 
-    public double getTotalDistanceTraveledForDate(LocalDate date) {
-        List<GpsData> locations = getLocationsForDate(date);
-        if (locations.size() < 2) {
-            return 0.0; // Not enough data points
-        }
+
+    public double getTotalDistanceTraveledForUserAndDate(int userId, LocalDate date) {
+        List<GpsData> locations = getLocationsForUserAndDate(userId, date);
+        if (locations.size() < 2) return 0.0;
 
         double totalDistance = 0.0;
         for (int i = 0; i < locations.size() - 1; i++) {
-            GpsData point1 = locations.get(i);
-            GpsData point2 = locations.get(i + 1);
-            totalDistance += calculateDistance(point1, point2);
+            totalDistance += calculateDistance(locations.get(i), locations.get(i + 1));
         }
+
         return roundToTwoDecimalPlaces(totalDistance);
     }
 
-    public String getWalkDurationForDate(LocalDate date) {
-        List<GpsData> locations = getLocationsForDate(date);
 
-        if (locations.isEmpty()) {
-            return "No data available";
-        }
+    public String getWalkDurationForUserAndDate(int userId, LocalDate date) {
+        List<GpsData> locations = getLocationsForUserAndDate(userId, date);
+        if (locations.isEmpty()) return "No data available";
 
         LocalDateTime startTime = locations.get(0).getTime();
         LocalDateTime endTime = locations.get(locations.size() - 1).getTime();
-
         Duration duration = Duration.between(startTime, endTime);
-        long hours = duration.toHours();
-        long minutes = duration.toMinutes() % 60;
-        long seconds = duration.getSeconds() % 60;
 
-        return String.format("%02d:%02d:%02d", hours, minutes, seconds);
+        return String.format("%02d:%02d:%02d", duration.toHours(), duration.toMinutes() % 60, duration.getSeconds() % 60);
     }
 
-    public String getStartStreetForDate(LocalDate date) {
-        List<GpsData> locations = getLocationsForDate(date);
-        if (locations.isEmpty()) {
-            return "No data available";
-        }
 
-        GpsData startLocation = locations.get(0);
-        return getStreetName(startLocation.getLatitude(), startLocation.getLongitude());
+    public String getStartStreetForUserAndDate(int userId, LocalDate date) {
+        List<GpsData> locations = getLocationsForUserAndDate(userId, date);
+        if (locations.isEmpty()) return "No data available";
+
+        return getStreetName(locations.get(0).getLatitude(), locations.get(0).getLongitude());
     }
 
-    public String getEndStreetForDate(LocalDate date) {
-        List<GpsData> locations = getLocationsForDate(date);
-        if (locations.isEmpty()) {
-            return "No data available";
-        }
 
-        GpsData endLocation = locations.get(locations.size() - 1);
-        return getStreetName(endLocation.getLatitude(), endLocation.getLongitude());
+
+    public String getEndStreetForUserAndDate(int userId, LocalDate date) {
+        List<GpsData> locations = getLocationsForUserAndDate(userId, date);
+        if (locations.isEmpty()) return "No data available";
+
+        return getStreetName(locations.get(locations.size() - 1).getLatitude(), locations.get(locations.size() - 1).getLongitude());
     }
+
+
 
 
 

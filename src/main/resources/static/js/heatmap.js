@@ -1,4 +1,8 @@
-fetch('/api/heatmap-data')
+const urlParams = new URLSearchParams(window.location.search);
+const receiverId = urlParams.get('receiverId');
+
+
+fetch(`/api/heatmap-data?receiverId=${receiverId}`)
     .then(response => response.json())
     .then(data => {
         var latitudeData = data.latitudeData;

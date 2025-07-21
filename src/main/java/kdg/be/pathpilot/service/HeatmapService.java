@@ -7,6 +7,6 @@ import java.util.List;
 public interface HeatmapService {
 
 
-    List<GpsData> getMatchedGpsData();
+    List<GpsData> getMatchedGpsDataForCareReceiver(int receiverId);
 
 }

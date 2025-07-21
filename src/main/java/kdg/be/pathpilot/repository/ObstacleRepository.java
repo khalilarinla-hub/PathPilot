@@ -10,6 +10,7 @@ public interface ObstacleRepository extends JpaRepository<Obstacle, Integer> {
     Obstacle findFirstByOrderByIdDesc();
     List<Obstacle> findAll();
     List<Obstacle> findByUser_Id(Integer userId);
+//    List<Obstacle> findByCareReceiverId(int receiverId);
 
 
 

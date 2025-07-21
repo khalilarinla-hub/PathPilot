@@ -23,7 +23,7 @@
     </a>
     <ul>
         <li onclick="window.location.href='/dashboard/map'">GPS</li>
-        <li onclick="window.location.href='/dashboard/stats'">Statistics</li>
+      <li onclick="window.location.href='/dashboard/stats'">Statistics</li>
         <li onclick="window.location.href='/dashboard/movement-trends'">Movement</li>
         <li onclick="window.location.href='/dashboard/heatmap'">Heat map</li>
         <li onclick="window.location.href='/dashboard/frequent-routes'">Frequent Routes</li>
@@ -44,6 +44,7 @@
     <header>
       <h1>Statistics</h1>
       <form method="get" th:action="@{/dashboard/stats}">
+        <input type="hidden" name="receiverId" th:value="${receiverId}" />
         <label for="date">Select Date:</label>
         <input type="date" id="date" name="date"
                th:value="${selectedDate}"
