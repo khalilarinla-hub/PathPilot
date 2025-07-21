@@ -49,12 +49,13 @@ public class DashboardController {
 
     @GetMapping("/dashboard")
     public String showReceiverDashboard(@RequestParam("receiverId") int receiverId, Model model) {
-        User receiver = userService.findById(receiverId);
+        CareReceiver receiver = (CareReceiver) userService.findById(receiverId);
         if (receiver == null) {
             return "error"; // or custom error page
         }
 
 
+        model.addAttribute("smartStickId", receiver.getSmartStick().getId());
         model.addAttribute("receiver", receiver);
 
 

@@ -52,4 +52,6 @@ public class CareReceiver extends User{
     public void setAddress(String address) {
         this.address = address;
     }
+
+
 }
