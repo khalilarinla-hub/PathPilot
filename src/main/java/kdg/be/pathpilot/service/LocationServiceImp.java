@@ -41,9 +41,10 @@ public class LocationServiceImp implements LocationService {
 
 
 
-    public GpsData getLatestLocation(){
-        GpsData latestGps = locationRepository.findFirstByOrderByIdDesc();
-        return latestGps;
+    public GpsData getLatestLocation(int receiverId){
+        return locationRepository.findFirstByCareReceiver_IdOrderByIdDesc(receiverId);
+//        GpsData latestGps = locationRepository.findFirstByOrderByIdDesc(receiverId);
+//        return latestGps;
     }
 
     public List<GpsData> getAllLocations() {

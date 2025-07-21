@@ -1,6 +1,7 @@
 package kdg.be.pathpilot.controllers;
 
 
+import kdg.be.pathpilot.domain.CareReceiver;
 import kdg.be.pathpilot.domain.GpsData;
 
 import kdg.be.pathpilot.domain.CareGiver;
@@ -26,6 +27,9 @@ public class DashboardController {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private CareReceiverService careReceiverService;
 
     @Autowired
     private LocationService locationService;
@@ -108,7 +112,9 @@ public class DashboardController {
     }
 
     @GetMapping("/dashboard/map")
-    public String showMap() {
+    public String showMap(@RequestParam("receiverId") int receiverId,Model model) {
+        CareReceiver receiver = careReceiverService.findById(receiverId);
+        model.addAttribute("receiver", receiver);
         logger.info("Accessing map page");
         return "map";
     }

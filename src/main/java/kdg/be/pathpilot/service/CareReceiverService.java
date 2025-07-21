@@ -8,4 +8,5 @@ import java.util.List;
 public interface CareReceiverService {
     List<CareReceiver> getReceiversForCaregiver(CareGiver caregiver);
     CareReceiver saveReceiver(CareReceiver receiver);
+    CareReceiver findById(int id);
 }

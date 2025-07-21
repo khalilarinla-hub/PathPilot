@@ -9,7 +9,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     async function fetchLocationAndUpdateMap() {
         try {
-            const response = await fetch('/api/location/latest');
+            const response = await fetch(`/api/location/latest?receiverId=${receiverId}`);
+
             const data = await response.json();
 
             if (data.latitude !== 0 && data.longitude !== 0) {

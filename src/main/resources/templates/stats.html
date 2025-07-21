@@ -18,7 +18,7 @@
 
 <div class="dashboard-container">
   <aside class="sidebar">
-    <a href="/dashboard" style="text-decoration: none; color: inherit;">
+    <a th:href="@{'/dashboard'(receiverId=${receiverId})}" style="text-decoration: none; color: inherit;">
       <h2>Menu</h2>
     </a>
     <ul>

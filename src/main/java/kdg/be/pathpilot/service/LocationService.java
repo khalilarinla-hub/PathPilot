@@ -12,7 +12,7 @@ public interface LocationService {
 
     GpsData addGpsData(double latitude, double longitude, LocalDateTime timeStamp);
 
-    GpsData getLatestLocation();
+    GpsData getLatestLocation(int receiverId);
     List<GpsData> getAllLocations();
     List<GpsData> getLocationsByDate(String date);
     GpsData getFirstLocation();

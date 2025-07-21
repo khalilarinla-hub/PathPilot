@@ -25,4 +25,9 @@ public class CareReceiverServiceImp implements CareReceiverService {
     public CareReceiver saveReceiver(CareReceiver receiver) {
         return receiverRepository.save(receiver);
     }
+
+    @Override
+    public CareReceiver findById(int id){
+        return receiverRepository.findById(id).orElse(null);
+    }
 }

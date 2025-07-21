@@ -14,13 +14,13 @@
             <h2>Menu</h2>
         </a>
         <ul>
-            <li onclick="window.location.href='/dashboard/map'">GPS</li>
-            <li onclick="window.location.href='/dashboard/stats'">Statistics</li>
-            <li onclick="window.location.href='/dashboard/movement-trends'">Movement</li>
-            <li onclick="window.location.href='/dashboard/heatmap'">Heat map</li>
-            <li onclick="window.location.href='/dashboard/frequent-routes'">Frequent Routes</li>
-            <li onclick="window.location.href='/dashboard/report'">Explorative Analysis</li>
-            <li onclick="window.location.href='/dashboard/emergency'">Emergency button</li>
+            <li th:onclick="'window.location.href=\'/dashboard/map?receiverId=' + ${receiver.id} + '\''">GPS</li>
+            <li th:onclick="'window.location.href=\'/dashboard/stats?receiverId=' + ${receiver.id} + '\''">Statistics</li>
+            <li th:onclick="'window.location.href=\'/dashboard/movement-trends?receiverId=' + ${receiver.id} + '\''">Movement</li>
+            <li th:onclick="'window.location.href=\'/dashboard/heatmap?receiverId=' + ${receiver.id} + '\''">Heat map</li>
+            <li th:onclick="'window.location.href=\'/dashboard/frequent-routes?receiverId=' + ${receiver.id} + '\''">Frequent Routes</li>
+            <li th:onclick="'window.location.href=\'/dashboard/report?receiverId=' + ${receiver.id} + '\''">Explorative Analysis</li>
+            <li th:onclick="'window.location.href=\'/dashboard/emergency?receiverId=' + ${receiver.id} + '\''">Emergency button</li>
         </ul>
         <ul class="logout">
             <li>
@@ -41,6 +41,9 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script th:inline="javascript">
+    let receiverId = [[${receiverId}]];
+</script>
 <script src="/js/map.js"></script>
 
 </body>
