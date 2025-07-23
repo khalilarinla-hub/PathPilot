@@ -7,16 +7,11 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public interface LocationService {
-
-     List<GpsData> getByUserId(int userId);
-
     GpsData addGpsData(double latitude, double longitude, LocalDateTime timeStamp);
 
     GpsData getLatestLocation(int receiverId);
     List<GpsData> getAllLocations();
     List<GpsData> getLocationsByDate(String date);
-    GpsData getFirstLocation();
-    GpsData getLastLocation();
     String getStreetName(double latitude, double longitude);
     List<GpsData> getLocationsForUserAndDate(int userId,LocalDate date);
     double getTotalDistanceTraveledForUserAndDate(int userId,LocalDate date);

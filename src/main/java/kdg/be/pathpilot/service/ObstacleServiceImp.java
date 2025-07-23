@@ -62,15 +62,22 @@ public class ObstacleServiceImp implements ObstacleService{
 
 
     public List<Obstacle> getObstaclesForUserAndDate(int userId, LocalDate date) {
-        return obstacleRepository.findByUser_Id(userId).stream()
-                .filter(obstacle -> obstacle.getTime().toLocalDate().equals(date))
-                .toList();
+        try {
+            return obstacleRepository.findByCareReceiverIdAndDate(userId, date);
+        } catch (Exception e) {
+            System.err.println("Error fetching obstacles for date: " + e.getMessage());
+            return Collections.emptyList();
+        }
     }
-
 
     public double getAverageObstacleDistanceForUserAndDate(int userId, LocalDate date) {
         List<Obstacle> obstacles = getObstaclesForUserAndDate(userId, date);
-        return roundToTwoDecimalPlaces(obstacles.stream().mapToDouble(Obstacle::getDistance).average().orElse(0.0));
+        return roundToTwoDecimalPlaces(
+                obstacles.stream()
+                        .mapToDouble(Obstacle::getDistance)
+                        .average()
+                        .orElse(0.0)
+        );
     }
 
     private double roundToTwoDecimalPlaces(double value) {
@@ -149,7 +156,7 @@ public class ObstacleServiceImp implements ObstacleService{
 
     public List<Obstacle> getAllObstacles(int userId) {
         try {
-            return obstacleRepository.findByUser_Id(userId);
+            return obstacleRepository.findByCareReceiverId(userId);
         } catch (Exception e) {
             System.err.println("Error fetching all obstacles: " + e.getMessage());
             return Collections.emptyList();

@@ -8,6 +8,5 @@ import java.util.List;
 import java.util.Optional;
 
 public interface SmartStickRepository extends JpaRepository<SmartStick, Integer> {
-    List<SmartStick> findAll();
     Optional<SmartStick> findBySerialNumber(String serialNumber);
 }

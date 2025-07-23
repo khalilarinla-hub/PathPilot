@@ -13,9 +13,9 @@ import java.util.List;
 
 @RestController
 public class ObstacleController {
-    @Autowired
-    private ObstacleServiceImp obstacleService;
-    private LocationServiceImp locationService;
+
+    private final ObstacleServiceImp obstacleService;
+    private final LocationServiceImp locationService;
 
     public ObstacleController(ObstacleServiceImp obstacleService, LocationServiceImp locationService) {
         this.obstacleService = obstacleService;
@@ -34,13 +34,10 @@ public class ObstacleController {
         }
     }
 
-
-
     @GetMapping("/api/obstacles/number")
     public int getNumberOfObstacles() {
         return obstacleService.getNumberOfObstacles();
     }
-
 
 
     @GetMapping("/api/obstacles")

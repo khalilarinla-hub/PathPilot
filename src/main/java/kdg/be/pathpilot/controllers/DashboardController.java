@@ -43,8 +43,6 @@ public class DashboardController {
 
     private static final Logger logger = LoggerFactory.getLogger(DashboardController.class);
 
-
-
     @GetMapping("/dashboard")
     public String showReceiverDashboard(@RequestParam("receiverId") int receiverId, Model model) {
         CareReceiver receiver = careReceiverService.findById(receiverId);
@@ -55,7 +53,6 @@ public class DashboardController {
         model.addAttribute("receiver", receiver);
         return "dashboard";
     }
-
 
     @GetMapping("/caregiver")
     public String caregiverHome(Model model) {
