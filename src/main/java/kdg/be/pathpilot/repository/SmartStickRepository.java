@@ -5,10 +5,9 @@ import kdg.be.pathpilot.domain.SmartStick;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface SmartStickRepository extends JpaRepository<SmartStick, Integer> {
-
     List<SmartStick> findAll();
-    List<SmartStick> findByCareReceiverIsNull();
-
+    Optional<SmartStick> findBySerialNumber(String serialNumber);
 }

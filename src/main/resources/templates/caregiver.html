@@ -36,7 +36,8 @@
                  style="cursor: pointer;">
                 <div class="card-body">
                     <h5 class="card-title" th:text="${receiver.name}">Receiver Name</h5>
-                    <p class="card-text mb-1" th:text="'Username: ' + ${receiver.username}">Username</p>
+                    <p class="card-text mb-1" th:text="'Username: ' + ${receiver.name}">Username</p>
+                    <p class="card-text mb-1" th:text="'Associated Stick: ' + ${receiver.getSmartStick().serialNumber}"></p>
                     <p class="text-muted small">Click to view dashboard</p>
                 </div>
             </div>

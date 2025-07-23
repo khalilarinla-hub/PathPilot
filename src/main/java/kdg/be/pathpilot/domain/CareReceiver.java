@@ -2,10 +2,16 @@ package kdg.be.pathpilot.domain;
 
 import jakarta.persistence.*;
 
-@Entity
-@DiscriminatorValue("CARERECEIVER")
-public class CareReceiver extends User{
+import java.util.List;
 
+@Entity
+@Table(name="care_receiver")
+public class CareReceiver {
+
+    @Id
+    @GeneratedValue(strategy=GenerationType.IDENTITY)
+    private int id;
+    private String name;
     private String phone;
     private String address;
 
@@ -53,5 +59,20 @@ public class CareReceiver extends User{
         this.address = address;
     }
 
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
 
 }

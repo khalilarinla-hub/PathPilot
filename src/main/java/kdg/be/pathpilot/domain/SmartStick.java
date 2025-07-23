@@ -12,10 +12,20 @@ public class SmartStick {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
+    @Column(unique = true, nullable = false)
     private String serialNumber;
 
     @OneToOne(mappedBy = "smartStick")
     private CareReceiver careReceiver;
+
+    @OneToMany(mappedBy = "smartStick", cascade = CascadeType.ALL)
+    private List<Route> routes;
+
+    @OneToMany(mappedBy = "smartStick", cascade = CascadeType.ALL)
+    private List<GpsData> gpsPoints;
+
+    @OneToMany(mappedBy = "smartStick", cascade = CascadeType.ALL)
+    private List<Obstacle> obstacles;
 
     public SmartStick(int id, String serialNumber, CareReceiver careReceiver) {
         this.id = id;
@@ -49,5 +59,29 @@ public class SmartStick {
 
     public void setCareReceiver(CareReceiver careReceiver) {
         this.careReceiver = careReceiver;
+    }
+
+    public List<Route> getRoutes() {
+        return routes;
+    }
+
+    public void setRoutes(List<Route> routes) {
+        this.routes = routes;
+    }
+
+    public List<GpsData> getGpsPoints() {
+        return gpsPoints;
+    }
+
+    public void setGpsPoints(List<GpsData> gpsPoints) {
+        this.gpsPoints = gpsPoints;
+    }
+
+    public List<Obstacle> getObstacles() {
+        return obstacles;
+    }
+
+    public void setObstacles(List<Obstacle> obstacles) {
+        this.obstacles = obstacles;
     }
 }

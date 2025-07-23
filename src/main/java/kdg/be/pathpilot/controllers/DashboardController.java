@@ -5,7 +5,6 @@ import kdg.be.pathpilot.domain.CareReceiver;
 import kdg.be.pathpilot.domain.GpsData;
 
 import kdg.be.pathpilot.domain.CareGiver;
-import kdg.be.pathpilot.domain.User;
 import kdg.be.pathpilot.service.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,7 +18,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import java.time.LocalDate;
-import java.util.List;
 import java.util.Map;
 
 @Controller
@@ -49,16 +47,12 @@ public class DashboardController {
 
     @GetMapping("/dashboard")
     public String showReceiverDashboard(@RequestParam("receiverId") int receiverId, Model model) {
-        CareReceiver receiver = (CareReceiver) userService.findById(receiverId);
+        CareReceiver receiver = careReceiverService.findById(receiverId);
         if (receiver == null) {
             return "error"; // or custom error page
         }
-
-
         model.addAttribute("smartStickId", receiver.getSmartStick().getId());
         model.addAttribute("receiver", receiver);
-
-
         return "dashboard";
     }
 
@@ -96,11 +90,11 @@ public class DashboardController {
     public String showHeatmap(@RequestParam("receiverId") int receiverId,Model model) {
         try {
             logger.info("Accessing heatmap page");
-            List<GpsData> matchedGpsData = heatmapService.getMatchedGpsDataForCareReceiver(receiverId);
+            var matchedGpsData = heatmapService.getMatchedGpsDataForCareReceiver(receiverId);
             if (matchedGpsData.isEmpty()) {
                 logger.warn("No matched GPS data found");
             } else {
-                logger.info("Matched GPS data found: {}", matchedGpsData.size());
+                logger.info("Matched GPS data found: {}", matchedGpsData.stream().toList().size());
             }
             model.addAttribute("receiverId", receiverId);
             model.addAttribute("latitudeData", matchedGpsData.stream().map(GpsData::getLatitude).toArray(Double[]::new));

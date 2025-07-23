@@ -10,7 +10,5 @@ import java.util.List;
 
 @Repository
 public interface CareReceiverRepository extends JpaRepository<CareReceiver, Integer> {
-
     List<CareReceiver> findByCaregiver(CareGiver caregiver);
-
 }
