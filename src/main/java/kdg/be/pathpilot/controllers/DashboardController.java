@@ -41,6 +41,8 @@ public class DashboardController {
     @Autowired
     private ObstacleAnalysisService obstacleAnalysisService;
 
+    private CareReceiver receiver;
+
     private static final Logger logger = LoggerFactory.getLogger(DashboardController.class);
 
     @GetMapping("/dashboard")
@@ -72,14 +74,16 @@ public class DashboardController {
     }
 
     @GetMapping("/dashboard/movement-trends")
-    public String showMovementTrends() {
+    public String showMovementTrends(Model model) {
         logger.info("Accessing movement trends page");
+        model.addAttribute("receiver", receiver);
         return "movement-trends";
     }
 
     @GetMapping("/dashboard/frequent-routes")
-    public String showFrequentRoutes() {
+    public String showFrequentRoutes(Model model) {
         logger.info("Accessing frequent routes page");
+        model.addAttribute("receiver", receiver);
         return "frequent-routes";
     }
 
@@ -87,13 +91,14 @@ public class DashboardController {
     public String showHeatmap(@RequestParam("receiverId") int receiverId,Model model) {
         try {
             logger.info("Accessing heatmap page");
+            receiver = careReceiverService.findById(receiverId);
             var matchedGpsData = heatmapService.getMatchedGpsDataForCareReceiver(receiverId);
             if (matchedGpsData.isEmpty()) {
                 logger.warn("No matched GPS data found");
             } else {
                 logger.info("Matched GPS data found: {}", matchedGpsData.stream().toList().size());
             }
-            model.addAttribute("receiverId", receiverId);
+            model.addAttribute("receiver", receiver);
             model.addAttribute("latitudeData", matchedGpsData.stream().map(GpsData::getLatitude).toArray(Double[]::new));
             model.addAttribute("longitudeData", matchedGpsData.stream().map(GpsData::getLongitude).toArray(Double[]::new));
             return "heatmap";
@@ -105,7 +110,7 @@ public class DashboardController {
 
     @GetMapping("/dashboard/map")
     public String showMap(@RequestParam("receiverId") int receiverId,Model model) {
-        CareReceiver receiver = careReceiverService.findById(receiverId);
+        receiver = careReceiverService.findById(receiverId);
         model.addAttribute("receiver", receiver);
         logger.info("Accessing map page");
         return "map";
@@ -116,6 +121,8 @@ public class DashboardController {
         try {
             logger.info("Accessing stats page for date: {}", date != null ? date : "Today");
             LocalDate selectedDate = (date != null && !date.isEmpty()) ? LocalDate.parse(date) : LocalDate.now();
+
+            receiver = careReceiverService.findById(receiverId);
 
             // Obstacle Stats
             model.addAttribute("totalObstacles", obstacleService.getObstaclesForUserAndDate(receiverId,selectedDate).size());
@@ -128,7 +135,7 @@ public class DashboardController {
             model.addAttribute("endStreet", locationService.getEndStreetForUserAndDate(receiverId,selectedDate));
 
             // Add selected date to model for display
-            model.addAttribute("receiverId", receiverId);
+            model.addAttribute("receiver", receiver);
             model.addAttribute("selectedDate", selectedDate);
 
             Map<String, Integer> trends = obstacleService.getAllObstacleTrends();
@@ -147,9 +154,10 @@ public class DashboardController {
 
     @GetMapping("/dashboard/stats/trends")
     @ResponseBody
-    public Map<String, Integer> getObstacleTrends() {
+    public Map<String, Integer> getObstacleTrends(Model model) {
         try {
             logger.info("Fetching obstacle trends");
+            model.addAttribute("receiver", receiver);
             return obstacleService.getAllObstacleTrends();
         } catch (Exception e) {
             logger.error("Error fetching obstacle trends: {}", e.getMessage());
@@ -164,6 +172,7 @@ public class DashboardController {
 
         model.addAttribute("obstacleData", obstacleData);
         model.addAttribute("correlationData", correlationData);
+        model.addAttribute("receiver", receiver);
         return "analysis-report"; // Thymeleaf view name
     }
 

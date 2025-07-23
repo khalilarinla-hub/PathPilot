@@ -11,44 +11,7 @@
 </head>
 <body>
 <div class="dashboard-container">
-  <aside class="sidebar">
-    <a th:href="@{'/dashboard'(receiverId=${receiverId})}" style="text-decoration: none; color: inherit;">
-      <h2>Menu</h2>
-    </a>
-    <ul>
-      <li>
-        <a th:href="@{'/dashboard/map'(receiverId=${receiverId})}">GPS</a>
-      </li>
-      <li>
-        <a th:href="@{'/dashboard/stats'(receiverId=${receiverId})}">Statistics</a>
-      </li>
-      <li>
-        <a th:href="@{'/dashboard/movement-trends'(receiverId=${receiverId})}">Movement</a>
-      </li>
-      <li>
-        <a th:href="@{'/dashboard/heatmap'(receiverId=${receiverId})}">Heat map</a>
-      </li>
-      <li>
-        <a th:href="@{'/dashboard/frequent-routes'(receiverId=${receiverId})}">Frequent Routes</a>
-      </li>
-      <li>
-        <a th:href="@{'/dashboard/report'(receiverId=${receiverId})}">Explorative Analysis</a>
-      </li>
-      <li>
-        <a th:href="@{'/dashboard/emergency'(receiverId=${receiverId})}">Emergency button</a>
-      </li>
-
-    </ul>
-    <ul class="logout">
-      <li>
-        <form th:action="@{/logout}" method="post" style="display: inline;">
-          <button type="submit" style="background: none; border: none; color: inherit; cursor: pointer; padding: 0; font: inherit;">
-            Logout
-          </button>
-        </form>
-      </li>
-    </ul>
-  </aside>
+  <div th:replace="~{fragments/sidebar :: sidebar(${receiver.id})}"></div>
   <main class="content">
     <header>
       <h1>Heat map</h1>
@@ -56,7 +19,6 @@
     <div id="map" style="height: 500px;"></div>
   </main>
 </div>
-
 
 <script src="/js/heatmap.js"></script>
 

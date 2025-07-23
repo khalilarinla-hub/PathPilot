@@ -9,29 +9,7 @@
 </head>
 <body>
 <div class="dashboard-container">
-    <aside class="sidebar">
-        <a href="/dashboard" style="text-decoration: none; color: inherit;">
-            <h2>Menu</h2>
-        </a>
-        <ul>
-            <li th:onclick="'window.location.href=\'/dashboard/map?receiverId=' + ${receiver.id} + '\''">GPS</li>
-            <li th:onclick="'window.location.href=\'/dashboard/stats?receiverId=' + ${receiver.id} + '\''">Statistics</li>
-            <li th:onclick="'window.location.href=\'/dashboard/movement-trends?receiverId=' + ${receiver.id} + '\''">Movement</li>
-            <li th:onclick="'window.location.href=\'/dashboard/heatmap?receiverId=' + ${receiver.id} + '\''">Heat map</li>
-            <li th:onclick="'window.location.href=\'/dashboard/frequent-routes?receiverId=' + ${receiver.id} + '\''">Frequent Routes</li>
-            <li th:onclick="'window.location.href=\'/dashboard/report?receiverId=' + ${receiver.id} + '\''">Explorative Analysis</li>
-            <li th:onclick="'window.location.href=\'/dashboard/emergency?receiverId=' + ${receiver.id} + '\''">Emergency button</li>
-        </ul>
-        <ul class="logout">
-            <li>
-                <form th:action="@{/logout}" method="post" style="display: inline;">
-                    <button type="submit" style="background: none; border: none; color: inherit; cursor: pointer; padding: 0; font: inherit;">
-                        Logout
-                    </button>
-                </form>
-            </li>
-        </ul>
-    </aside>
+    <div th:replace="~{fragments/sidebar :: sidebar(${receiver.id})}"></div>
     <main class="content">
         <header>
             <h1>Live GPS Tracker</h1>

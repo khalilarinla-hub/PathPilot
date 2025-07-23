@@ -1,66 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Stats</title>
-
+  <meta charset="UTF-8">
+  <title>Stats</title>
   <link rel="stylesheet" href="/css/dashboard.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="/js/obstacle-trends.js"></script>
-
-
-
-
-
 </head>
 <body>
-
-
 <div class="dashboard-container">
-  <aside class="sidebar">
-    <a th:href="@{'/dashboard'(receiverId=${receiverId})}" style="text-decoration: none; color: inherit;">
-      <h2>Menu</h2>
-    </a>
-    <ul>
-      <li>
-        <a th:href="@{'/dashboard/map'(receiverId=${receiverId})}">GPS</a>
-      </li>
-      <li>
-        <a th:href="@{'/dashboard/stats'(receiverId=${receiverId})}">Statistics</a>
-      </li>
-      <li>
-        <a th:href="@{'/dashboard/movement-trends'(receiverId=${receiverId})}">Movement</a>
-      </li>
-      <li>
-        <a th:href="@{'/dashboard/heatmap'(receiverId=${receiverId})}">Heat map</a>
-      </li>
-      <li>
-        <a th:href="@{'/dashboard/frequent-routes'(receiverId=${receiverId})}">Frequent Routes</a>
-      </li>
-      <li>
-        <a th:href="@{'/dashboard/report'(receiverId=${receiverId})}">Explorative Analysis</a>
-      </li>
-      <li>
-        <a th:href="@{'/dashboard/emergency'(receiverId=${receiverId})}">Emergency button</a>
-      </li>
-
-
-    </ul>
-    <ul class="logout">
-      <li>
-        <form th:action="@{/logout}" method="post" style="display: inline;">
-          <button type="submit" style="background: none; border: none; color: inherit; cursor: pointer; padding: 0; font: inherit;">
-            Logout
-          </button>
-        </form>
-      </li>
-    </ul>
-  </aside>
+  <div th:replace="~{fragments/sidebar :: sidebar(${receiver.id})}"></div>
   <main class="content">
     <header>
       <h1>Statistics</h1>
       <form method="get" th:action="@{/dashboard/stats}">
-        <input type="hidden" name="receiverId" th:value="${receiverId}" />
+        <input type="hidden" name="receiverId" th:value="${receiver.id}" />
         <label for="date">Select Date:</label>
         <input type="date" id="date" name="date"
                th:value="${selectedDate}"
@@ -71,8 +25,6 @@
 
     <!-- Stats Cards -->
     <section class="stats-cards">
-
-
       <div class="card">
         <h2>Total Obstacles</h2>
         <p th:text="${totalObstacles}">--</p>
@@ -104,29 +56,17 @@
       </div>
     </section>
 
-
     <br><br><br><br><br><br><br><br>
     <section class="obstacle-trends">
       <h2>Obstacle Trends</h2>
-
-
 
       <!-- Chart -->
       <canvas id="obstacle-trends-chart" width="400" height="200"></canvas>
       <strong> <p>Busiest Hours: <span th:text="${busiestHour}">--</span></p> </strong>
       <strong> <p>Least Busy Hours: <span th:text="${leastBusyHour}">--</span></p> </strong>
-
-
     </section>
-
-
-
-
   </main>
 </div>
-
-
-
 
 </body>
 </html>
