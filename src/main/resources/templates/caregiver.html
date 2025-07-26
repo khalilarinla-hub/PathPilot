@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Caregiver Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .card:hover {
+            transform: scale(1.02);
+            transition: 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-success">Welcome, <span th:text="${caregiverName}">Caregiver Name</span></h2>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4>Your Care Receivers</h4>
+        <a href="/caregiver/receivers/add" class="btn btn-success">+ Add New Care Receiver</a>
+    </div>
+
+    <div class="row" th:if="${#lists.isEmpty(receivers)}">
+        <div class="col-12">
+            <div class="alert alert-warning text-center">
+                No care receivers assigned yet.
+            </div>
+        </div>
+    </div>
+
+    <div class="row" th:if="${!#lists.isEmpty(receivers)}">
+        <div class="col-md-4 mb-4" th:each="receiver : ${receivers}">
+            <div class="card shadow-sm h-100"
+                 th:onclick="'window.location.href=\'/dashboard?receiverId=' + ${receiver.id} + '\''"
+                 style="cursor: pointer;">
+                <div class="card-body">
+                    <h5 class="card-title" th:text="${receiver.name}">Receiver Name</h5>
+                    <p class="card-text mb-1" th:text="'Username: ' + ${receiver.name}">Username</p>
+                    <p class="card-text mb-1" th:text="'Associated Stick: ' + ${receiver.getSmartStick().serialNumber}"></p>
+                    <p class="text-muted small">Click to view dashboard</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

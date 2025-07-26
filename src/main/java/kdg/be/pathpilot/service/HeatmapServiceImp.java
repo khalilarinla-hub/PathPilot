@@ -20,9 +20,9 @@ public class HeatmapServiceImp implements HeatmapService {
     private ObstacleRepository obstacleRepository;
 
     @Override
-    public List<GpsData> getMatchedGpsData() {
-        List<GpsData> gpsDataList = gpsDataRepository.findAll();
-        List<Obstacle> obstacleList = obstacleRepository.findAll();
+    public List<GpsData> getMatchedGpsDataForCareReceiver(int receiverId) {
+        List<GpsData> gpsDataList = gpsDataRepository.findByCareReceiverId(receiverId);
+        List<Obstacle> obstacleList = obstacleRepository.findByCareReceiverId(receiverId);
 
         System.out.println("GPS Data List: " + gpsDataList);
         System.out.println("Obstacle List: " + obstacleList);

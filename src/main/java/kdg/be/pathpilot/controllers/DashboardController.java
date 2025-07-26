@@ -1,10 +1,10 @@
 package kdg.be.pathpilot.controllers;
 
 
+import kdg.be.pathpilot.domain.CareReceiver;
 import kdg.be.pathpilot.domain.GpsData;
 
 import kdg.be.pathpilot.domain.CareGiver;
-import kdg.be.pathpilot.domain.User;
 import kdg.be.pathpilot.service.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,7 +18,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import java.time.LocalDate;
-import java.util.List;
 import java.util.Map;
 
 @Controller
@@ -26,6 +25,9 @@ public class DashboardController {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private CareReceiverService careReceiverService;
 
     @Autowired
     private LocationService locationService;
@@ -39,48 +41,64 @@ public class DashboardController {
     @Autowired
     private ObstacleAnalysisService obstacleAnalysisService;
 
+    private CareReceiver receiver;
+
     private static final Logger logger = LoggerFactory.getLogger(DashboardController.class);
 
-
     @GetMapping("/dashboard")
-    public String showDashboard(Model model) {
+    public String showReceiverDashboard(@RequestParam("receiverId") int receiverId, Model model) {
+        CareReceiver receiver = careReceiverService.findById(receiverId);
+        if (receiver == null) {
+            return "error"; // or custom error page
+        }
+        model.addAttribute("smartStickId", receiver.getSmartStick().getId());
+        model.addAttribute("receiver", receiver);
+        return "dashboard";
+    }
+
+    @GetMapping("/caregiver")
+    public String caregiverHome(Model model) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication == null || !authentication.isAuthenticated() || "anonymousUser".equals(authentication.getName())) {
-            logger.warn("Unauthorized access attempt to /dashboard");
+            logger.warn("Unauthorized access attempt to /caregiver");
             return "redirect:/login";
         }
 
         String username = authentication.getName();
-        logger.info("User {} accessed the dashboard", username);
+        CareGiver caregiver = (CareGiver) userService.findByUsername(username);
 
-        User user = userService.findByUsername(username);
-        model.addAttribute("username", username);
+        model.addAttribute("caregiverName", caregiver.getName());
+        model.addAttribute("receivers", caregiver.getAssistedUsers());
 
-        return "dashboard";
+        return "caregiver";
     }
 
     @GetMapping("/dashboard/movement-trends")
-    public String showMovementTrends() {
+    public String showMovementTrends(Model model) {
         logger.info("Accessing movement trends page");
+        model.addAttribute("receiver", receiver);
         return "movement-trends";
     }
 
     @GetMapping("/dashboard/frequent-routes")
-    public String showFrequentRoutes() {
+    public String showFrequentRoutes(Model model) {
         logger.info("Accessing frequent routes page");
+        model.addAttribute("receiver", receiver);
         return "frequent-routes";
     }
 
     @GetMapping("/dashboard/heatmap")
-    public String showHeatmap(Model model) {
+    public String showHeatmap(@RequestParam("receiverId") int receiverId,Model model) {
         try {
             logger.info("Accessing heatmap page");
-            List<GpsData> matchedGpsData = heatmapService.getMatchedGpsData();
+            receiver = careReceiverService.findById(receiverId);
+            var matchedGpsData = heatmapService.getMatchedGpsDataForCareReceiver(receiverId);
             if (matchedGpsData.isEmpty()) {
                 logger.warn("No matched GPS data found");
             } else {
-                logger.info("Matched GPS data found: {}", matchedGpsData.size());
+                logger.info("Matched GPS data found: {}", matchedGpsData.stream().toList().size());
             }
+            model.addAttribute("receiver", receiver);
             model.addAttribute("latitudeData", matchedGpsData.stream().map(GpsData::getLatitude).toArray(Double[]::new));
             model.addAttribute("longitudeData", matchedGpsData.stream().map(GpsData::getLongitude).toArray(Double[]::new));
             return "heatmap";
@@ -91,28 +109,33 @@ public class DashboardController {
     }
 
     @GetMapping("/dashboard/map")
-    public String showMap() {
+    public String showMap(@RequestParam("receiverId") int receiverId,Model model) {
+        receiver = careReceiverService.findById(receiverId);
+        model.addAttribute("receiver", receiver);
         logger.info("Accessing map page");
         return "map";
     }
 
     @GetMapping("/dashboard/stats")
-    public String statsPage(@RequestParam(required = false) String date, Model model) {
+    public String statsPage(@RequestParam("receiverId") int receiverId, String date, Model model) {
         try {
             logger.info("Accessing stats page for date: {}", date != null ? date : "Today");
             LocalDate selectedDate = (date != null && !date.isEmpty()) ? LocalDate.parse(date) : LocalDate.now();
 
+            receiver = careReceiverService.findById(receiverId);
+
             // Obstacle Stats
-            model.addAttribute("totalObstacles", obstacleService.getObstaclesForDate(selectedDate).size());
-            model.addAttribute("averageObstacleDistance", obstacleService.getAverageObstacleDistanceForDate(selectedDate));
+            model.addAttribute("totalObstacles", obstacleService.getObstaclesForUserAndDate(receiverId,selectedDate).size());
+            model.addAttribute("averageObstacleDistance", obstacleService.getAverageObstacleDistanceForUserAndDate(receiverId,selectedDate));
 
             // Travel Stats
-            model.addAttribute("travelDistance", locationService.getTotalDistanceTraveledForDate(selectedDate));
-            model.addAttribute("walkDuration", locationService.getWalkDurationForDate(selectedDate));
-            model.addAttribute("startStreet", locationService.getStartStreetForDate(selectedDate));
-            model.addAttribute("endStreet", locationService.getEndStreetForDate(selectedDate));
+            model.addAttribute("travelDistance", locationService.getTotalDistanceTraveledForUserAndDate(receiverId,selectedDate));
+            model.addAttribute("walkDuration", locationService.getWalkDurationForUserAndDate(receiverId,selectedDate));
+            model.addAttribute("startStreet", locationService.getStartStreetForUserAndDate(receiverId,selectedDate));
+            model.addAttribute("endStreet", locationService.getEndStreetForUserAndDate(receiverId,selectedDate));
 
             // Add selected date to model for display
+            model.addAttribute("receiver", receiver);
             model.addAttribute("selectedDate", selectedDate);
 
             Map<String, Integer> trends = obstacleService.getAllObstacleTrends();
@@ -131,9 +154,10 @@ public class DashboardController {
 
     @GetMapping("/dashboard/stats/trends")
     @ResponseBody
-    public Map<String, Integer> getObstacleTrends() {
+    public Map<String, Integer> getObstacleTrends(Model model) {
         try {
             logger.info("Fetching obstacle trends");
+            model.addAttribute("receiver", receiver);
             return obstacleService.getAllObstacleTrends();
         } catch (Exception e) {
             logger.error("Error fetching obstacle trends: {}", e.getMessage());
@@ -148,6 +172,7 @@ public class DashboardController {
 
         model.addAttribute("obstacleData", obstacleData);
         model.addAttribute("correlationData", correlationData);
+        model.addAttribute("receiver", receiver);
         return "analysis-report"; // Thymeleaf view name
     }
 

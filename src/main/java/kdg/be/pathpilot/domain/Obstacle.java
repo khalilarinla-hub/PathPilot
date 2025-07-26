@@ -2,7 +2,6 @@ package kdg.be.pathpilot.domain;
 
 import jakarta.persistence.*;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -20,6 +19,10 @@ public class Obstacle {
 
     @Column(name = "time")
     private LocalDateTime time;
+
+    @ManyToOne
+    @JoinColumn(name = "smart_stick_id")
+    private SmartStick smartStick;
 
     @ManyToOne
     @JoinColumn(name = "route_id")
@@ -63,5 +66,13 @@ public class Obstacle {
 
     public void setRoute(Route route) {
         this.route = route;
+    }
+
+    public SmartStick getSmartStick() {
+        return smartStick;
+    }
+
+    public void setSmartStick(SmartStick smartStick) {
+        this.smartStick = smartStick;
     }
 }

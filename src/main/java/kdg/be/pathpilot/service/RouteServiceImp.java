@@ -1,7 +1,9 @@
 package kdg.be.pathpilot.service;
 
+import kdg.be.pathpilot.domain.Route;
 import kdg.be.pathpilot.dto.FrequentRoutesDto;
 import kdg.be.pathpilot.domain.GpsData;
+import kdg.be.pathpilot.repository.RouteRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
@@ -9,6 +11,16 @@ import java.util.*;
 
 @Service
 public class RouteServiceImp implements RouteService {
+
+    private final RouteRepository routeRepository;
+
+    public RouteServiceImp(RouteRepository routeRepository) {
+        this.routeRepository = routeRepository;
+    }
+
+    public List<Route> findByUserId(int userId) {
+        return routeRepository.findByCareReceiverId(userId);
+    }
 
     public double calculateDistance(double lat1, double lon1, double lat2, double lon2) {
         final int R = 6371; // Earth's radius in km
@@ -23,12 +35,12 @@ public class RouteServiceImp implements RouteService {
 
     public List<List<GpsData>> groupByProximityAndTime(List<GpsData> data, double radius, int timeInterval) {
         List<List<GpsData>> clusters = new ArrayList<>();
-        Collections.sort(data, Comparator.comparing(GpsData::getTime));
+        data.sort(Comparator.comparing(GpsData::getTime));
 
         for (GpsData gps : data) {
             boolean addedToCluster = false;
             for (List<GpsData> cluster : clusters) {
-                GpsData last = cluster.get(cluster.size() - 1);
+                GpsData last = cluster.getLast();
 
                 if (calculateDistance(last.getLatitude(), last.getLongitude(), gps.getLatitude(), gps.getLongitude()) <= radius &&
                         Duration.between(last.getTime(), gps.getTime()).toMinutes() <= timeInterval) {
@@ -56,8 +68,8 @@ public class RouteServiceImp implements RouteService {
         for (List<GpsData> cluster : clusters) {
             if (cluster.size() < 2) continue; // Skip clusters with insufficient data
 
-            GpsData start = cluster.get(0);
-            GpsData end = cluster.get(cluster.size() - 1);
+            GpsData start = cluster.getFirst();
+            GpsData end = cluster.getLast();
 
             String routeKey = start.getLatitude() + "," + start.getLongitude() + "->" + end.getLatitude() + "," + end.getLongitude();
 

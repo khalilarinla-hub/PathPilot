@@ -2,6 +2,10 @@ GET http://10.134.178.166:8087/api/obstacles
 
 ###
 
+GET http://localhost:8087/api/gps/2
+Accept: application/json
+###
+
 POST http://10.134.178.166:8087/api/obstacles
 Accept: application/json
 Content-Type: application/json

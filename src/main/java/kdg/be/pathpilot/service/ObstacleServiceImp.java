@@ -60,28 +60,24 @@ public class ObstacleServiceImp implements ObstacleService{
         }
     }
 
-    public List<Obstacle> getObstaclesForDate(LocalDate date) {
+
+    public List<Obstacle> getObstaclesForUserAndDate(int userId, LocalDate date) {
         try {
-            return obstacleRepository.findAll().stream()
-                    .filter(obstacle -> obstacle.getTime().toLocalDate().equals(date))
-                    .toList();
+            return obstacleRepository.findByCareReceiverIdAndDate(userId, date);
         } catch (Exception e) {
             System.err.println("Error fetching obstacles for date: " + e.getMessage());
             return Collections.emptyList();
         }
     }
 
-    public double getAverageObstacleDistanceForDate(LocalDate date) {
-        try {
-            List<Obstacle> obstacles = getObstaclesForDate(date);
-            double average = obstacles.stream().mapToDouble(Obstacle::getDistance).average().orElse(0.0);
-
-            // Round to 2 decimal places
-            return roundToTwoDecimalPlaces(average);
-        } catch (Exception e) {
-            System.err.println("Error calculating average distance: " + e.getMessage());
-            return 0.0;
-        }
+    public double getAverageObstacleDistanceForUserAndDate(int userId, LocalDate date) {
+        List<Obstacle> obstacles = getObstaclesForUserAndDate(userId, date);
+        return roundToTwoDecimalPlaces(
+                obstacles.stream()
+                        .mapToDouble(Obstacle::getDistance)
+                        .average()
+                        .orElse(0.0)
+        );
     }
 
     private double roundToTwoDecimalPlaces(double value) {
@@ -158,9 +154,9 @@ public class ObstacleServiceImp implements ObstacleService{
         }
     }
 
-    public List<Obstacle> getAllObstacles() {
+    public List<Obstacle> getAllObstacles(int userId) {
         try {
-            return obstacleRepository.findAll();
+            return obstacleRepository.findByCareReceiverId(userId);
         } catch (Exception e) {
             System.err.println("Error fetching all obstacles: " + e.getMessage());
             return Collections.emptyList();

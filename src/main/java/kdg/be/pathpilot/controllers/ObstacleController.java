@@ -7,18 +7,15 @@ import kdg.be.pathpilot.service.LocationServiceImp;
 import kdg.be.pathpilot.service.ObstacleServiceImp;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 public class ObstacleController {
-    @Autowired
-    private ObstacleServiceImp obstacleService;
-    private LocationServiceImp locationService;
+
+    private final ObstacleServiceImp obstacleService;
+    private final LocationServiceImp locationService;
 
     public ObstacleController(ObstacleServiceImp obstacleService, LocationServiceImp locationService) {
         this.obstacleService = obstacleService;
@@ -37,18 +34,15 @@ public class ObstacleController {
         }
     }
 
-
-
     @GetMapping("/api/obstacles/number")
     public int getNumberOfObstacles() {
         return obstacleService.getNumberOfObstacles();
     }
 
 
-
     @GetMapping("/api/obstacles")
-    public List<Obstacle> getAllObstacles() {
-        return obstacleService.getAllObstacles();
+    public List<Obstacle> getAllObstacles(@RequestParam("userId") int userId) {
+        return obstacleService.getAllObstacles(userId);
     }
 
     @GetMapping("/api/obstacles/total-distance")

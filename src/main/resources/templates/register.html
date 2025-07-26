@@ -18,17 +18,47 @@
 
   <h2>Registration</h2>
   <form th:action="@{/register}" method="post" th:object="${user}">
-    <label for="fullname">FullName:</label>
-    <input th:field="*{fullname}" type="text" id="fullname" name="fullname" placeholder="Enter your FullName" required>
-    <p th:if="${#fields.hasErrors('fullname')}" th:errors="*{fullname}">Invalid</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="fullname">FullName:</label>
+        <input th:field="*{fullname}" type="text" id="fullname" name="fullname" placeholder="Enter your FullName" required>
+        <p th:if="${#fields.hasErrors('fullname')}" th:errors="*{fullname}">Invalid</p>
+      </div>
 
-    <label for="username">Username:</label>
-    <input th:field="*{username}" type="text" id="username" name="username" placeholder="Enter your Username" required>
-    <p th:if="${#fields.hasErrors('username')}" th:errors="*{username}">Invalid</p>
+      <div class="form-group">
+        <label for="username">Username:</label>
+        <input th:field="*{username}" type="text" id="username" name="username" placeholder="Enter your Username" required>
+        <p th:if="${#fields.hasErrors('username')}" th:errors="*{username}">Invalid</p>
+      </div>
+    </div>
 
-    <label for="password">Password:</label>
-    <input th:field="*{password}" type="password" id="password" name="password" placeholder="Enter your Password" required>
-    <p th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Invalid</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input th:field="*{password}" type="password" id="password" name="password" placeholder="Enter your Password" required>
+        <p th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Invalid</p>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone:</label>
+        <input th:field="*{phone}" type="text" id="phone" name="phone" placeholder="Enter your Phone" required>
+        <p th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}">Invalid</p>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="address">Address:</label>
+        <input th:field="*{address}" type="text" id="address" name="address" placeholder="Enter your Address" required>
+        <p th:if="${#fields.hasErrors('address')}" th:errors="*{address}">Invalid</p>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input th:field="*{email}" type="email" id="email" name="email" placeholder="Enter your Email" required>
+        <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Invalid</p>
+      </div>
+    </div>
 
     <button type="submit">Register</button>
   </form>

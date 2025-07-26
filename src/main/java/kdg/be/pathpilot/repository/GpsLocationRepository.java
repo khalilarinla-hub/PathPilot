@@ -12,10 +12,24 @@ import java.util.List;
 
 public interface GpsLocationRepository extends JpaRepository<GpsData, Integer> {
 
-    GpsData findFirstByOrderByIdDesc();
-    List<GpsData> findAll();
     List<GpsData> findByTimeBetween(LocalDateTime start, LocalDateTime end);
-    GpsData findFirstByOrderByIdAsc();
 
+    @Query("""
+     SELECT g FROM GpsData g
+    WHERE g.smartStick.id = (
+        SELECT c.smartStick.id FROM CareReceiver c WHERE c.id = :receiverId
+    )
+""")
+    List<GpsData> findByCareReceiverId(@Param("receiverId") int id);
+
+    @Query("""
+    SELECT g FROM GpsData g
+    WHERE g.smartStick.id = (
+        SELECT c.smartStick.id FROM CareReceiver c WHERE c.id = :receiverId
+    )
+    ORDER BY g.time DESC
+    LIMIT 1
+""")
+    GpsData findLatestGpsByCareReceiverId(@Param("receiverId") int receiverId);
 
 }

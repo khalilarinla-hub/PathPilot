@@ -19,12 +19,14 @@ public class GpsData {
     private LocalDateTime time;
 
     @ManyToOne
+    @JoinColumn(name = "smart_stick_id")
+    private SmartStick smartStick;
+
+    @ManyToOne
     @JoinColumn(name = "route_id")
     private Route route;
 
-
     public GpsData(){}
-
 
 
     public GpsData(double latitude, double longitude, LocalDateTime time) {
@@ -66,6 +68,5 @@ public class GpsData {
     public void setRoute(Route route) {
         this.route = route;
     }
-
 
 }

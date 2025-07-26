@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
-@Table(name = "routes")
+@Table(name = "route")
 public class Route {
 
     @Id
@@ -19,6 +19,10 @@ public class Route {
     @ManyToOne
     @JoinColumn( name = "user_id")
     private CareReceiver user;
+
+    @ManyToOne
+    @JoinColumn(name = "smart_stick_id")
+    private SmartStick smartStick;
 
     @OneToMany(mappedBy = "route", cascade = CascadeType.ALL)
     private List<GpsData> gpsPoints;
@@ -84,5 +88,13 @@ public class Route {
 
     public void setObstacles(List<Obstacle> obstacles) {
         this.obstacles = obstacles;
+    }
+
+    public SmartStick getSmartStick() {
+        return smartStick;
+    }
+
+    public void setSmartStick(SmartStick smartStick) {
+        this.smartStick = smartStick;
     }
 }

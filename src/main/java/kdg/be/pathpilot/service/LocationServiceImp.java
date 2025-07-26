@@ -1,6 +1,8 @@
 package kdg.be.pathpilot.service;
 
+import kdg.be.pathpilot.domain.CareReceiver;
 import kdg.be.pathpilot.domain.GpsData;
+import kdg.be.pathpilot.repository.CareReceiverRepository;
 import kdg.be.pathpilot.repository.GpsLocationRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
@@ -11,6 +13,7 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -18,12 +21,13 @@ import java.util.stream.Collectors;
 @Service
 public class LocationServiceImp implements LocationService {
     private final GpsLocationRepository locationRepository;
+    private final CareReceiverRepository careReceiverRepository;
     private final RestTemplate restTemplate = new RestTemplate();
 
-    public LocationServiceImp(GpsLocationRepository locationRepository) {
+    public LocationServiceImp(GpsLocationRepository locationRepository, CareReceiverRepository careReceiverRepository) {
         this.locationRepository = locationRepository;
+        this.careReceiverRepository = careReceiverRepository;
     }
-
 
     public GpsData addGpsData(double latitude, double longitude, LocalDateTime timeStamp) {
         GpsData newGps = new GpsData();
@@ -34,12 +38,8 @@ public class LocationServiceImp implements LocationService {
         return newGps;
     }
 
-
-
-
-    public GpsData getLatestLocation(){
-        GpsData latestGps = locationRepository.findFirstByOrderByIdDesc();
-        return latestGps;
+    public GpsData getLatestLocation(int receiverId){
+        return locationRepository.findLatestGpsByCareReceiverId(receiverId);
     }
 
     public List<GpsData> getAllLocations() {
@@ -51,19 +51,8 @@ public class LocationServiceImp implements LocationService {
         LocalDateTime start = startOfDay.atStartOfDay();
         LocalDateTime end = startOfDay.atTime(23, 59, 59);
 
-    return locationRepository.findByTimeBetween(start, end);}
-
-    public GpsData getFirstLocation() {
-        return locationRepository.findFirstByOrderByIdAsc(); // Fetch the record with the smallest ID
+    return locationRepository.findByTimeBetween(start, end);
     }
-
-
-    public GpsData getLastLocation() {
-        return locationRepository.findFirstByOrderByIdDesc();
-    }
-
-
-
 
     public String getStreetName(double latitude, double longitude) {
         String url = "https://nominatim.openstreetmap.org/reverse?format=json&lat=" + latitude + "&lon=" + longitude + "&addressdetails=1";
@@ -89,8 +78,6 @@ public class LocationServiceImp implements LocationService {
         }
     }
 
-
-
     private double calculateDistance(GpsData point1, GpsData point2) {
         final int EARTH_RADIUS = 6371; // Radius of Earth in kilometers
 
@@ -110,87 +97,58 @@ public class LocationServiceImp implements LocationService {
         return EARTH_RADIUS * c; // Distance in kilometers
     }
 
-
-
     private double roundToTwoDecimalPlaces(double value) {
         BigDecimal bd = BigDecimal.valueOf(value);
         bd = bd.setScale(2, RoundingMode.HALF_UP);
         return bd.doubleValue();
     }
 
-
-
-
-    public List<GpsData> getLocationsForDate(LocalDate date) {
-        List<GpsData> allLocations = getAllLocations();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-
-        return allLocations.stream()
-                .filter(gps -> gps.getTime().toLocalDate().equals(date)) // Compare only the date part
-                .collect(Collectors.toList());
+    public List<GpsData> getLocationsForUserAndDate(int userId,LocalDate date) {
+        return careReceiverRepository.findById(userId)
+                .map(CareReceiver::getSmartStick)   // get SmartStick linked to CareReceiver
+                .map(stick -> stick.getGpsPoints()  // get all gpsPoints from the SmartStick
+                        .stream()
+                        .filter(gps -> gps.getTime() != null
+                                && gps.getTime().toLocalDate().equals(date)) // filter by date
+                        .collect(Collectors.toList()))
+                .orElse(Collections.emptyList());  // return empty list if no CareReceiver or SmartStick found
     }
 
-    public double getTotalDistanceTraveledForDate(LocalDate date) {
-        List<GpsData> locations = getLocationsForDate(date);
-        if (locations.size() < 2) {
-            return 0.0; // Not enough data points
-        }
+    public double getTotalDistanceTraveledForUserAndDate(int userId, LocalDate date) {
+        List<GpsData> locations = getLocationsForUserAndDate(userId, date);
+        if (locations.size() < 2) return 0.0;
 
         double totalDistance = 0.0;
         for (int i = 0; i < locations.size() - 1; i++) {
-            GpsData point1 = locations.get(i);
-            GpsData point2 = locations.get(i + 1);
-            totalDistance += calculateDistance(point1, point2);
+            totalDistance += calculateDistance(locations.get(i), locations.get(i + 1));
         }
+
         return roundToTwoDecimalPlaces(totalDistance);
     }
 
-    public String getWalkDurationForDate(LocalDate date) {
-        List<GpsData> locations = getLocationsForDate(date);
-
-        if (locations.isEmpty()) {
-            return "No data available";
-        }
+    public String getWalkDurationForUserAndDate(int userId, LocalDate date) {
+        List<GpsData> locations = getLocationsForUserAndDate(userId, date);
+        if (locations.isEmpty()) return "No data available";
 
         LocalDateTime startTime = locations.get(0).getTime();
         LocalDateTime endTime = locations.get(locations.size() - 1).getTime();
-
         Duration duration = Duration.between(startTime, endTime);
-        long hours = duration.toHours();
-        long minutes = duration.toMinutes() % 60;
-        long seconds = duration.getSeconds() % 60;
 
-        return String.format("%02d:%02d:%02d", hours, minutes, seconds);
+        return String.format("%02d:%02d:%02d", duration.toHours(), duration.toMinutes() % 60, duration.getSeconds() % 60);
     }
 
-    public String getStartStreetForDate(LocalDate date) {
-        List<GpsData> locations = getLocationsForDate(date);
-        if (locations.isEmpty()) {
-            return "No data available";
-        }
+    public String getStartStreetForUserAndDate(int userId, LocalDate date) {
+        List<GpsData> locations = getLocationsForUserAndDate(userId, date);
+        if (locations.isEmpty()) return "No data available";
 
-        GpsData startLocation = locations.get(0);
-        return getStreetName(startLocation.getLatitude(), startLocation.getLongitude());
+        return getStreetName(locations.get(0).getLatitude(), locations.get(0).getLongitude());
     }
 
-    public String getEndStreetForDate(LocalDate date) {
-        List<GpsData> locations = getLocationsForDate(date);
-        if (locations.isEmpty()) {
-            return "No data available";
-        }
+    public String getEndStreetForUserAndDate(int userId, LocalDate date) {
+        List<GpsData> locations = getLocationsForUserAndDate(userId, date);
+        if (locations.isEmpty()) return "No data available";
 
-        GpsData endLocation = locations.get(locations.size() - 1);
-        return getStreetName(endLocation.getLatitude(), endLocation.getLongitude());
+        return getStreetName(locations.get(locations.size() - 1).getLatitude(), locations.get(locations.size() - 1).getLongitude());
     }
-
-
-
-
-
-
-
-
-
-
 
 }

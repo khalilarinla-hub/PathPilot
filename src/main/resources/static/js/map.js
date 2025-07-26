@@ -1,4 +1,13 @@
 document.addEventListener("DOMContentLoaded", function () {
+    // Get receiverId from URL query parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const receiverId = urlParams.get('receiverId');
+
+    if (!receiverId) {
+        console.error("No receiverId provided in URL");
+        return;
+    }
+
     const map = L.map('map').setView([0, 0], 2);
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -9,7 +18,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     async function fetchLocationAndUpdateMap() {
         try {
-            const response = await fetch('/api/location/latest');
+            const response = await fetch(`/api/location/latest?receiverId=${receiverId}`);
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
             const data = await response.json();
 
             if (data.latitude !== 0 && data.longitude !== 0) {
@@ -30,5 +44,9 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
+    // Initial fetch
+    fetchLocationAndUpdateMap();
+
+    // Set up periodic updates
     setInterval(fetchLocationAndUpdateMap, 5000);
 });

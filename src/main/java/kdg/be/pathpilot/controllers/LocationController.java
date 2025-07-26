@@ -33,8 +33,8 @@ public class LocationController {
     }
 
     @GetMapping("/latest")
-    public ResponseEntity<GpsData> getLatestLocation() {
-        GpsData latestLocation = locationService.getLatestLocation();
+    public ResponseEntity<GpsData> getLatestLocation(@RequestParam int receiverId) {
+        GpsData latestLocation = locationService.getLatestLocation(receiverId);
         if (latestLocation != null) {
             logger.info("Returning latest GPS data: {}", latestLocation);
             return ResponseEntity.ok(latestLocation);

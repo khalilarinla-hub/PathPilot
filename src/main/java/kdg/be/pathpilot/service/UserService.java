@@ -11,4 +11,6 @@ public interface UserService {
 
     CareGiver save(UserDto userDto);
 
+    User findById(int id);
+
 }
