@@ -1,4 +1,4 @@
-// Initialize the map
+// // Initialize the map
 const map = L.map('map').setView([0,0], 2); // Default center and zoom level
 
 // Add a tile layer (you can replace this URL with other map providers like OpenStreetMap, Mapbox, etc.)
@@ -14,7 +14,8 @@ function loadLocations() {
         return;
     }
 
-    fetch(`/movement-trends/${date}`)
+
+    fetch(`/dashboard/movement-trends/data?receiverId=${receiverId}&date=${date}`)
         .then(response => response.json())
         .then(data => {
             // Clear existing map layers
@@ -52,4 +53,19 @@ function loadLocations() {
             console.error("Error fetching GPS data:", error);
             alert("Failed to load GPS data for the selected date.");
         });
+
+
 }
+
+
+
+
+
+
+
+
+
+
+
+
+

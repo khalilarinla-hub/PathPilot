@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Map;
 
 @Controller
@@ -74,11 +75,34 @@ public class DashboardController {
     }
 
     @GetMapping("/dashboard/movement-trends")
-    public String showMovementTrends(Model model) {
-        logger.info("Accessing movement trends page");
+    public String showMovementTrends(@RequestParam("receiverId") int receiverId,
+                                     @RequestParam(value = "date", required = false) String date,
+                                     Model model) {
+        LocalDate selectedDate = (date != null && !date.isEmpty()) ? LocalDate.parse(date) : LocalDate.now();
+
+        CareReceiver receiver = careReceiverService.findById(receiverId);
+        if (receiver == null) {
+            return "error";
+        }
+
+        var gpsPoints = locationService.getLocationsForUserAndDate(receiverId, selectedDate);
+
         model.addAttribute("receiver", receiver);
+        model.addAttribute("selectedDate", selectedDate);
+        model.addAttribute("latitudeData", gpsPoints.stream().map(gps -> gps.getLatitude()).toArray());
+        model.addAttribute("longitudeData", gpsPoints.stream().map(gps -> gps.getLongitude()).toArray());
         return "movement-trends";
     }
+
+
+
+
+//    @GetMapping("/dashboard/movement-trends")
+//    public String showMovementTrends(Model model) {
+//        logger.info("Accessing movement trends page");
+//        model.addAttribute("receiver", receiver);
+//        return "movement-trends";
+//    }
 
     @GetMapping("/dashboard/frequent-routes")
     public String showFrequentRoutes(Model model) {
