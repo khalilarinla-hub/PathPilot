@@ -2,7 +2,11 @@ package kdg.be.pathpilot.service;
 
 
 import kdg.be.pathpilot.domain.Obstacle;
+import kdg.be.pathpilot.domain.Route;
+import kdg.be.pathpilot.domain.SmartStick;
 import kdg.be.pathpilot.repository.ObstacleRepository;
+import kdg.be.pathpilot.repository.RouteRepository;
+import kdg.be.pathpilot.repository.SmartStickRepository;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -14,19 +18,32 @@ import java.util.*;
 @Service
 public class ObstacleServiceImp implements ObstacleService{
     private final ObstacleRepository obstacleRepository;
+    private final SmartStickRepository smartStickRepository;
+    private final RouteRepository routeRepository;
+
     private final List<Obstacle> obstacles = new ArrayList<>();
 
-    public ObstacleServiceImp(ObstacleRepository obstacleRepository) {
+    public ObstacleServiceImp(ObstacleRepository obstacleRepository, SmartStickRepository smartStickRepository, RouteRepository routeRepository) {
         this.obstacleRepository = obstacleRepository;
+        this.smartStickRepository = smartStickRepository;
+        this.routeRepository = routeRepository;
     }
 
-    public Obstacle addObstacle(double distance, LocalDateTime time) {
+    public Obstacle addObstacle(double distance, LocalDateTime time, int smartStickId) {
         try {
+            SmartStick smartStick = smartStickRepository.findById(smartStickId);
+
+            Route activeRoute = routeRepository.findActiveRouteByStick(smartStickId);
+
             Obstacle newObstacle = new Obstacle();
             newObstacle.setDistance(distance);
             newObstacle.setTime(time);
+            newObstacle.setSmartStick(smartStick);
+            newObstacle.setRoute(activeRoute);
+
             obstacleRepository.save(newObstacle);
             return newObstacle;
+
         } catch (Exception e) {
             System.err.println("Error adding obstacle: " + e.getMessage());
             return null;
@@ -59,7 +76,6 @@ public class ObstacleServiceImp implements ObstacleService{
             return 0.0;
         }
     }
-
 
     public List<Obstacle> getObstaclesForUserAndDate(int userId, LocalDate date) {
         try {

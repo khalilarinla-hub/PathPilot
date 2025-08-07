@@ -12,8 +12,8 @@ INSERT INTO care_receiver (name, phone, address, caregiver_id, smart_stick_id )
 VALUES ('Adam Heels', 0478345100,'hilda ramstraat', 2, 1),
        ('Shya Mercy', 0470452110,'Lange leemstraat', 2, 2);
 
-INSERT INTO route (smart_stick_id, user_id, start_time, end_time)
-VALUES (1,1,'2025-01-10 10:00:00+01', '2025-01-10 10:04:10+01');
+INSERT INTO route (smart_stick_id, user_id, start_time, end_time, is_active)
+VALUES (1,1,'2025-01-10 10:00:00+01', '2025-01-10 10:04:10+01', true);
 
 -- Insert simulated data
 INSERT INTO gps_data (latitude, longitude, time, route_id, smart_stick_id)

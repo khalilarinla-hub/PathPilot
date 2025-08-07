@@ -17,4 +17,9 @@ public interface RouteRepository extends JpaRepository<Route, Integer> {
     )
 """)
     List<Route> findByCareReceiverId(@Param("receiverId") int userId);
+
+    //List<GpsData> findByCareReceiverIdOrdered(@Param("receiverId") int receiverId);
+
+    @Query("SELECT r FROM Route r WHERE r.smartStick.id = :stickId AND r.endTime IS NULL")
+    Route findActiveRouteByStick(@Param("stickId") int stickId);
 }

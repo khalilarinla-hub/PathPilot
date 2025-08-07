@@ -48,11 +48,9 @@ public class GpsData {
     public void setLongitude(double longitude) {
         this.longitude = longitude;
     }
-
     public LocalDateTime getTime() {
         return time;
     }
-
     public void setTime(LocalDateTime time) {
         this.time = time;
     }
@@ -69,4 +67,11 @@ public class GpsData {
         this.route = route;
     }
 
+    public SmartStick getSmartStick() {
+        return smartStick;
+    }
+
+    public void setSmartStick(SmartStick smartStick) {
+        this.smartStick = smartStick;
+    }
 }

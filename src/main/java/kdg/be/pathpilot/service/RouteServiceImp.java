@@ -33,7 +33,7 @@ public class RouteServiceImp implements RouteService {
         return R * c; // Distance in km
     }
 
-    public List<List<GpsData>> groupByProximityAndTime(List<GpsData> data, double radius, int timeInterval) {
+/*    public List<List<GpsData>> groupByProximityAndTime(List<GpsData> data, double radius, int timeInterval) {
         List<List<GpsData>> clusters = new ArrayList<>();
         data.sort(Comparator.comparing(GpsData::getTime));
 
@@ -56,9 +56,46 @@ public class RouteServiceImp implements RouteService {
             }
         }
         return clusters;
+    }*/
+
+    @Override
+    public List<FrequentRoutesDto> detectFrequentRoutes(List<Route> routes) {
+        double radius = 0.1; // ~100 meters
+        Map<String, FrequentRoutesDto> routeMap = new HashMap<>();
+
+        for (Route route : routes) {
+            List<GpsData> points = route.getGpsPoints();
+            if (points == null || points.size() < 2) continue;
+
+            points.sort(Comparator.comparing(GpsData::getTime));
+            GpsData start = points.getFirst();
+            GpsData end = points.getLast();
+
+            boolean matched = false;
+
+            for (FrequentRoutesDto existing : routeMap.values()) {
+                if (calculateDistance(existing.getStartLatitude(), existing.getStartLongitude(), start.getLatitude(), start.getLongitude()) <= radius &&
+                        calculateDistance(existing.getEndLatitude(), existing.getEndLongitude(), end.getLatitude(), end.getLongitude()) <= radius) {
+                    existing.setFrequency(existing.getFrequency() + 1);
+                    matched = true;
+                    break;
+                }
+            }
+
+            if (!matched) {
+                String key = start.getLatitude() + "," + start.getLongitude() + "->" + end.getLatitude() + "," + end.getLongitude();
+                routeMap.put(key, new FrequentRoutesDto(
+                        start.getLatitude(), start.getLongitude(),
+                        end.getLatitude(), end.getLongitude(),
+                        1
+                ));
+            }
+        }
+
+        return new ArrayList<>(routeMap.values());
     }
 
-    public List<FrequentRoutesDto> detectFrequentRoutes(List<GpsData> data) {
+/*    public List<FrequentRoutesDto> detectFrequentRoutes(List<GpsData> data) {
         double radius = 0.1; // 100 meters
         int timeInterval = 30; // 30 minutes
 
@@ -83,6 +120,12 @@ public class RouteServiceImp implements RouteService {
         }
 
         return new ArrayList<>(routeMap.values());
+    }*/
+
+    @Override
+    public List<FrequentRoutesDto> getFrequentRoutesForUser(int receiverId) {
+        List<Route> routes = routeRepository.findByCareReceiverId(receiverId);
+        return detectFrequentRoutes(routes);
     }
 
 }

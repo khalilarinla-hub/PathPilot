@@ -81,8 +81,9 @@ public class DashboardController {
     }
 
     @GetMapping("/dashboard/frequent-routes")
-    public String showFrequentRoutes(Model model) {
-        logger.info("Accessing frequent routes page");
+    public String showFrequentRoutes(@RequestParam("receiverId") int receiverId, Model model) {
+        logger.info("Accessing frequent routes page for receiverId: {}", receiverId);
+        receiver = careReceiverService.findById(receiverId);
         model.addAttribute("receiver", receiver);
         return "frequent-routes";
     }

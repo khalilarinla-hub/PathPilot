@@ -30,6 +30,8 @@ public class Route {
     @OneToMany(mappedBy = "route", cascade = CascadeType.ALL)
     private List<Obstacle> obstacles;
 
+    private boolean isActive = true;
+
     public Route(){
 
     }
@@ -96,5 +98,13 @@ public class Route {
 
     public void setSmartStick(SmartStick smartStick) {
         this.smartStick = smartStick;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setActive(boolean active) {
+        isActive = active;
     }
 }

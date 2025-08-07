@@ -7,8 +7,8 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public interface LocationService {
-    GpsData addGpsData(double latitude, double longitude, LocalDateTime timeStamp);
-
+    //GpsData addGpsDistanceData(double latitude, double longitude, LocalDateTime timeStamp);
+    GpsData addGpsData(double latitude, double longitude, LocalDateTime timeStamp, int smartStickId, boolean startFlag);
     GpsData getLatestLocation(int receiverId);
     List<GpsData> getAllLocations();
     List<GpsData> getLocationsByDate(String date);

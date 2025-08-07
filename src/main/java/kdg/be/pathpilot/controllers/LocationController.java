@@ -2,6 +2,7 @@ package kdg.be.pathpilot.controllers;
 
 
 import kdg.be.pathpilot.domain.GpsData;
+import kdg.be.pathpilot.dto.GpsRequestData;
 import kdg.be.pathpilot.service.LocationService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,10 +22,10 @@ public class LocationController {
     }
 
     @PostMapping
-    public ResponseEntity<String> addGpsData(@RequestBody GpsData gpsData) {
+    public ResponseEntity<String> addGpsData(@RequestBody GpsRequestData gpsData) {
         if (gpsData != null) {
             logger.info("Received GPS data: {}", gpsData);
-            locationService.addGpsData(gpsData.getLatitude(), gpsData.getLongitude(), gpsData.getTime());
+            locationService.addGpsData(gpsData.getLatitude(), gpsData.getLongitude(), gpsData.getTime(), gpsData.getSmartStickId(), gpsData.isStart());
             return ResponseEntity.ok("Location received");
         } else {
             logger.warn("No location data provided in request");

@@ -1,37 +1,51 @@
-document.addEventListener("DOMContentLoaded", function () {
-    // Initialize the map
-    const map = L.map("map").setView([0,0], 2); // Set default location
+const urlParams = new URLSearchParams(window.location.search);
+const receiverId = urlParams.get('receiverId');
 
-    // Add a tile layer (map appearance)
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-    }).addTo(map);
-    fetch("/api/routes")
-        .then(response => response.json())
-        .then(routes => {
-            routes.forEach(route => {
-                // Create a polyline for each route
-                const polyline = L.polyline([
-                    [route.startLatitude, route.startLongitude],
-                    [route.endLatitude, route.endLongitude]
-                ], { color: 'blue' ,weight: 5,smoothFactor: 1}).addTo(map);
+fetch(`/api/routes/frequent/${receiverId}`)
+    .then(res => res.json())
+    .then(data => {
+        const map = L.map('map').setView([0, 0], 2);
 
-                // Fit map to the polyline
-                map.fitBounds(polyline.getBounds());
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
 
-                // Add a popup for route frequency
-                polyline.bindPopup(`Frequency: ${route.frequency}`);
+        if (!data || data.length === 0) {
+            alert("No frequent routes found.");
+            return;
+        }
 
-                // Add a marker at the start of the route
-                const startMarker = L.marker([route.startLatitude, route.startLongitude])
-                    .addTo(map)
-                    .bindPopup("Start Point");
+        const bounds = [];
 
-                // Add a marker at the end of the route
-                const endMarker = L.marker([route.endLatitude, route.endLongitude])
-                    .addTo(map)
-                    .bindPopup("End Point");
-            });
-        })
-        .catch(err => console.error("Failed to fetch routes:", err));
-});
+        data.forEach(route => {
+            const start = [route.startLatitude, route.startLongitude];
+            const end = [route.endLatitude, route.endLongitude];
+            const frequency = route.frequency;
+
+            const polyline = L.polyline([start, end], {
+                color: getColor(frequency),
+                weight: 3 + frequency,
+                opacity: 0.8
+            }).addTo(map);
+
+            polyline.bindPopup(`Frequency: ${frequency}`);
+
+            L.circleMarker(start, { radius: 4, color: 'green' }).addTo(map)
+                .bindPopup("Start");
+            L.circleMarker(end, { radius: 4, color: 'red' }).addTo(map)
+                .bindPopup("End");
+
+            bounds.push(start, end);
+        });
+
+        map.fitBounds(bounds);
+    })
+    .catch(error => {
+        console.error("Error loading frequent routes:", error);
+    });
+
+function getColor(freq) {
+    if (freq >= 5) return 'darkred';
+    if (freq >= 3) return 'orange';
+    return 'blue';
+}
