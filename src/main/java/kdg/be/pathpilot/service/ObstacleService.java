@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Map;
 
 public interface ObstacleService {
-    Obstacle addObstacle(double distance, LocalDateTime time);
+    Obstacle addObstacle(double distance, LocalDateTime time, int smartStickId);
     int getNumberOfObstacles();
     List<Obstacle> getAllObstacles(int userId);
     Map<String, String> getBusiestAndLeastBusyHours();

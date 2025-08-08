@@ -3,6 +3,7 @@ package kdg.be.pathpilot.controllers;
 
 import kdg.be.pathpilot.dto.FrequentRoutesDto;
 import kdg.be.pathpilot.domain.GpsData;
+import kdg.be.pathpilot.dto.GpsRequestData;
 import kdg.be.pathpilot.service.LocationService;
 import kdg.be.pathpilot.service.RouteService;
 import org.slf4j.Logger;
@@ -16,21 +17,19 @@ import java.util.List;
 public class MovementTrendsController {
 
     private final LocationService locationService;
-    private final RouteService routeService;
     private static final Logger logger = LoggerFactory.getLogger(MovementTrendsController.class);
 
 
-    public MovementTrendsController(LocationService locationService, RouteService routeService) {
+    public MovementTrendsController(LocationService locationService) {
         this.locationService = locationService;
-        this.routeService = routeService;
     }
 
     @PostMapping("/gps")
-    public ResponseEntity<String> getGps(@RequestBody GpsData gpsData) {
+    public ResponseEntity<String> getGps(@RequestBody GpsRequestData gpsData) {
         if (gpsData != null) {
             try {
                 logger.info("Received GPS data: {}", gpsData);
-                locationService.addGpsData(gpsData.getLatitude(), gpsData.getLongitude(), gpsData.getTime());
+                locationService.addGpsData(gpsData.getLatitude(), gpsData.getLongitude(), gpsData.getTime(), gpsData.getSmartStickId(), gpsData.isStart());
                 return ResponseEntity.ok("Location received");
             } catch (Exception e) {
                 logger.error("Error processing GPS data: {}", e.getMessage());
@@ -54,7 +53,7 @@ public class MovementTrendsController {
         }
     }
 
-    @GetMapping("/api/routes")
+/*    @GetMapping("/api/routes")
     public ResponseEntity<List<FrequentRoutesDto>> getFrequentRoutes() {
         try {
             logger.info("Fetching frequent routes");
@@ -65,5 +64,5 @@ public class MovementTrendsController {
             logger.error("Error fetching frequent routes: {}", e.getMessage());
             return ResponseEntity.status(500).body(null);
         }
-    }
+    }*/
 }

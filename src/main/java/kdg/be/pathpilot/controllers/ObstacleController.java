@@ -5,7 +5,6 @@ import kdg.be.pathpilot.domain.Obstacle;
 import kdg.be.pathpilot.dto.GpsDistanceDto;
 import kdg.be.pathpilot.service.LocationServiceImp;
 import kdg.be.pathpilot.service.ObstacleServiceImp;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,13 +22,13 @@ public class ObstacleController {
     }
 
     @PostMapping("/api/arduino")
-    public ResponseEntity<String> addGpsDistanceData(@RequestBody GpsDistanceDto gpsDistanceDto) {
-        if (gpsDistanceDto != null) {
-            locationService.addGpsData(gpsDistanceDto.getLatitude(), gpsDistanceDto.getLongitude(), gpsDistanceDto.getTime());
-            obstacleService.addObstacle(gpsDistanceDto.getDistance(), gpsDistanceDto.getTime());
-            return ResponseEntity.ok("location recived");
+    public ResponseEntity<String> addGpsDistanceData(@RequestBody GpsDistanceDto data) {
+        if (data != null) {
+            locationService.addGpsData(data.getLatitude(), data.getLongitude(), data.getTime(), data.getSmartStickId(), data.isStartFlag());
+            obstacleService.addObstacle(data.getDistance(), data.getTime(), data.getSmartStickId());
+            return ResponseEntity.ok("location received");
         } else {
-            System.out.println("no locaiton data");
+            System.out.println("no location data");
             return ResponseEntity.badRequest().body("wrong location data");
         }
     }

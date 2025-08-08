@@ -2,8 +2,11 @@ package kdg.be.pathpilot.service;
 
 import kdg.be.pathpilot.domain.CareReceiver;
 import kdg.be.pathpilot.domain.GpsData;
+import kdg.be.pathpilot.domain.Route;
 import kdg.be.pathpilot.repository.CareReceiverRepository;
 import kdg.be.pathpilot.repository.GpsLocationRepository;
+import kdg.be.pathpilot.repository.RouteRepository;
+import kdg.be.pathpilot.repository.SmartStickRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
@@ -12,7 +15,6 @@ import java.math.RoundingMode;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -20,30 +22,64 @@ import java.util.stream.Collectors;
 
 @Service
 public class LocationServiceImp implements LocationService {
-    private final GpsLocationRepository locationRepository;
+    private final GpsLocationRepository gpsLocationRepository;
     private final CareReceiverRepository careReceiverRepository;
+    private final SmartStickRepository smartStickRepository;
+    private final RouteRepository routeRepository;
     private final RestTemplate restTemplate = new RestTemplate();
 
-    public LocationServiceImp(GpsLocationRepository locationRepository, CareReceiverRepository careReceiverRepository) {
-        this.locationRepository = locationRepository;
+    public LocationServiceImp(GpsLocationRepository locationRepository, CareReceiverRepository careReceiverRepository, SmartStickRepository smartStickRepository, RouteRepository routeRepository) {
+        this.gpsLocationRepository = locationRepository;
         this.careReceiverRepository = careReceiverRepository;
+        this.smartStickRepository = smartStickRepository;
+        this.routeRepository = routeRepository;
     }
 
-    public GpsData addGpsData(double latitude, double longitude, LocalDateTime timeStamp) {
+/*    public GpsData addGpsDistanceData(double latitude, double longitude, LocalDateTime timeStamp) {
         GpsData newGps = new GpsData();
         newGps.setLatitude(latitude);
         newGps.setLongitude(longitude);
         newGps.setTime(timeStamp);
         locationRepository.save(newGps);
         return newGps;
+    }*/
+
+    @Override
+    public GpsData addGpsData(double latitude, double longitude, LocalDateTime timeStamp, int smartStickId, boolean startFlag) {
+        var smartStick = smartStickRepository.findById(smartStickId);
+        var activeRoute = routeRepository.findActiveRouteByStick(smartStickId);
+
+        if (startFlag && activeRoute == null) {
+            activeRoute = new Route();
+            activeRoute.setSmartStick(smartStick);
+            activeRoute.setUser(smartStick.getCareReceiver());
+            activeRoute.setStartTime(timeStamp);
+            activeRoute.setEndTime(null);
+            routeRepository.save(activeRoute);
+
+            // Optionally auto-close route if last point was too long ago (e.g. >10 min)
+            if (activeRoute.getEndTime() != null) {
+                activeRoute = null; // session closed, can't add to it
+            }
+
+        }
+        GpsData gpsData = new GpsData();
+        gpsData.setLatitude(latitude);
+        gpsData.setLongitude(longitude);
+        gpsData.setTime(timeStamp);
+        gpsData.setSmartStick(smartStick);
+        gpsData.setRoute(activeRoute); // can be null if no active route
+
+        gpsLocationRepository.save(gpsData);
+        return gpsData;
     }
 
     public GpsData getLatestLocation(int receiverId){
-        return locationRepository.findLatestGpsByCareReceiverId(receiverId);
+        return gpsLocationRepository.findLatestGpsByCareReceiverId(receiverId);
     }
 
     public List<GpsData> getAllLocations() {
-        return locationRepository.findAll();
+        return gpsLocationRepository.findAll();
     }
 
     public List<GpsData> getLocationsByDate(String date) {
@@ -51,7 +87,7 @@ public class LocationServiceImp implements LocationService {
         LocalDateTime start = startOfDay.atStartOfDay();
         LocalDateTime end = startOfDay.atTime(23, 59, 59);
 
-    return locationRepository.findByTimeBetween(start, end);
+    return gpsLocationRepository.findByTimeBetween(start, end);
     }
 
     public String getStreetName(double latitude, double longitude) {
