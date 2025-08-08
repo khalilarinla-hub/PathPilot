@@ -3,11 +3,13 @@ package kdg.be.pathpilot.service;
 import kdg.be.pathpilot.domain.Route;
 import kdg.be.pathpilot.dto.FrequentRoutesDto;
 import kdg.be.pathpilot.domain.GpsData;
+import kdg.be.pathpilot.dto.RouteWithPathDto;
 import kdg.be.pathpilot.repository.RouteRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 public class RouteServiceImp implements RouteService {
@@ -16,10 +18,6 @@ public class RouteServiceImp implements RouteService {
 
     public RouteServiceImp(RouteRepository routeRepository) {
         this.routeRepository = routeRepository;
-    }
-
-    public List<Route> findByUserId(int userId) {
-        return routeRepository.findByCareReceiverId(userId);
     }
 
     public double calculateDistance(double lat1, double lon1, double lat2, double lon2) {
@@ -33,30 +31,26 @@ public class RouteServiceImp implements RouteService {
         return R * c; // Distance in km
     }
 
-/*    public List<List<GpsData>> groupByProximityAndTime(List<GpsData> data, double radius, int timeInterval) {
-        List<List<GpsData>> clusters = new ArrayList<>();
-        data.sort(Comparator.comparing(GpsData::getTime));
+    @Override
+    public List<RouteWithPathDto> getFrequentRoutesForUser(int receiverId) {
+        List<Route> routes = routeRepository.findByCareReceiverId(receiverId);
+        List<RouteWithPathDto> routePaths = new ArrayList<>();
 
-        for (GpsData gps : data) {
-            boolean addedToCluster = false;
-            for (List<GpsData> cluster : clusters) {
-                GpsData last = cluster.getLast();
+        for (Route route : routes) {
+            List<GpsData> gpsPoints = route.getGpsPoints();
+            if (gpsPoints == null || gpsPoints.size() < 2) continue;
 
-                if (calculateDistance(last.getLatitude(), last.getLongitude(), gps.getLatitude(), gps.getLongitude()) <= radius &&
-                        Duration.between(last.getTime(), gps.getTime()).toMinutes() <= timeInterval) {
-                    cluster.add(gps);
-                    addedToCluster = true;
-                    break;
-                }
-            }
-            if (!addedToCluster) {
-                List<GpsData> newCluster = new ArrayList<>();
-                newCluster.add(gps);
-                clusters.add(newCluster);
-            }
+            gpsPoints.sort(Comparator.comparing(GpsData::getTime));
+
+            List<double[]> path = gpsPoints.stream()
+                    .map(gps -> new double[]{gps.getLatitude(), gps.getLongitude()})
+                    .collect(Collectors.toList());
+
+            routePaths.add(new RouteWithPathDto(path, 1)); // Use actual frequency if available
         }
-        return clusters;
-    }*/
+
+        return routePaths;
+    }
 
     @Override
     public List<FrequentRoutesDto> detectFrequentRoutes(List<Route> routes) {
@@ -93,39 +87,6 @@ public class RouteServiceImp implements RouteService {
         }
 
         return new ArrayList<>(routeMap.values());
-    }
-
-/*    public List<FrequentRoutesDto> detectFrequentRoutes(List<GpsData> data) {
-        double radius = 0.1; // 100 meters
-        int timeInterval = 30; // 30 minutes
-
-        List<List<GpsData>> clusters = groupByProximityAndTime(data, radius, timeInterval);
-        Map<String, FrequentRoutesDto> routeMap = new HashMap<>();
-
-        for (List<GpsData> cluster : clusters) {
-            if (cluster.size() < 2) continue; // Skip clusters with insufficient data
-
-            GpsData start = cluster.getFirst();
-            GpsData end = cluster.getLast();
-
-            String routeKey = start.getLatitude() + "," + start.getLongitude() + "->" + end.getLatitude() + "," + end.getLongitude();
-
-            routeMap.putIfAbsent(routeKey, new FrequentRoutesDto(
-                    start.getLatitude(), start.getLongitude(),
-                    end.getLatitude(), end.getLongitude(),
-                    0
-            ));
-
-            routeMap.get(routeKey).setFrequency(routeMap.get(routeKey).getFrequency() + 1);
-        }
-
-        return new ArrayList<>(routeMap.values());
-    }*/
-
-    @Override
-    public List<FrequentRoutesDto> getFrequentRoutesForUser(int receiverId) {
-        List<Route> routes = routeRepository.findByCareReceiverId(receiverId);
-        return detectFrequentRoutes(routes);
     }
 
 }

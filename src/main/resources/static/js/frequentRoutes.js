@@ -18,11 +18,10 @@ fetch(`/api/routes/frequent/${receiverId}`)
         const bounds = [];
 
         data.forEach(route => {
-            const start = [route.startLatitude, route.startLongitude];
-            const end = [route.endLatitude, route.endLongitude];
+            const path = route.path; // Array of [lat, lng]
             const frequency = route.frequency;
 
-            const polyline = L.polyline([start, end], {
+            const polyline = L.polyline(path, {
                 color: getColor(frequency),
                 weight: 3 + frequency,
                 opacity: 0.8
@@ -30,12 +29,14 @@ fetch(`/api/routes/frequent/${receiverId}`)
 
             polyline.bindPopup(`Frequency: ${frequency}`);
 
-            L.circleMarker(start, { radius: 4, color: 'green' }).addTo(map)
-                .bindPopup("Start");
-            L.circleMarker(end, { radius: 4, color: 'red' }).addTo(map)
-                .bindPopup("End");
+            // Optional: Mark start and end
+            const start = path[0];
+            const end = path[path.length - 1];
 
-            bounds.push(start, end);
+            L.circleMarker(start, { radius: 4, color: 'green' }).addTo(map).bindPopup("Start");
+            L.circleMarker(end, { radius: 4, color: 'red' }).addTo(map).bindPopup("End");
+
+            bounds.push(...path);
         });
 
         map.fitBounds(bounds);

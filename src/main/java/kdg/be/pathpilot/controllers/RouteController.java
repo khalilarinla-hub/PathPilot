@@ -1,6 +1,7 @@
 package kdg.be.pathpilot.controllers;
 
 import kdg.be.pathpilot.dto.FrequentRoutesDto;
+import kdg.be.pathpilot.dto.RouteWithPathDto;
 import kdg.be.pathpilot.service.RouteService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,8 +22,8 @@ public class RouteController {
     }
 
     @GetMapping("/frequent/{receiverId}")
-    public ResponseEntity<List<FrequentRoutesDto>> getFrequentRoutes(@PathVariable int receiverId) {
-        List<FrequentRoutesDto> frequentRoutes = routeService.getFrequentRoutesForUser(receiverId);
+    public ResponseEntity<List<RouteWithPathDto>> getFrequentRoutes(@PathVariable int receiverId) {
+        List<RouteWithPathDto> frequentRoutes = routeService.getFrequentRoutesForUser(receiverId);
         return ResponseEntity.ok(frequentRoutes);
     }
 }
