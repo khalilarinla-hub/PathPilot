@@ -9,7 +9,6 @@ import kdg.be.pathpilot.service.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
@@ -20,7 +19,6 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
-import java.util.List;
 import java.util.Map;
 
 @Controller
@@ -190,13 +188,26 @@ public class DashboardController {
 
     @GetMapping("/dashboard/report")
     public String getCombinedAnalysis(Model model) {
-        Map<String, Object> obstacleData = obstacleAnalysisService.getObstacleAnalysisReport();
-        Map<String, Object> correlationData = obstacleAnalysisService.getCorrelationAnalysis();
 
+        // Get logged-in caregiver
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication == null || !authentication.isAuthenticated() || "anonymousUser".equals(authentication.getName())) {
+            return "redirect:/login";
+        }
+
+        CareGiver caregiver = (CareGiver) userService.findByUsername(authentication.getName());
+        int careGiverId = caregiver.getId();
+
+        // Fetch data
+        Map<String, Object> obstacleData = obstacleAnalysisService.getObstacleReport(careGiverId);
+        Map<String, Object> correlationData = obstacleAnalysisService.getCorrelationAnalysis(careGiverId);
+
+        // Pass data to view
         model.addAttribute("obstacleData", obstacleData);
         model.addAttribute("correlationData", correlationData);
-        model.addAttribute("receiver", receiver);
-        return "analysis-report"; // Thymeleaf view name
+        model.addAttribute("caregiverId", careGiverId);
+
+        return "analysis-report";
     }
 
     @GetMapping("/dashboard/emergency")
