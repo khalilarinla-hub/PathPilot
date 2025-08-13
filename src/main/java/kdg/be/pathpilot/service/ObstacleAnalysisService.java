@@ -1,28 +1,32 @@
 package kdg.be.pathpilot.service;
 
-import org.springframework.http.ResponseEntity;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.web.util.UriComponentsBuilder;
 
-import java.util.List;
+import java.time.LocalDate;
 import java.util.Map;
 
 @Service
 public class ObstacleAnalysisService {
 
     private final RestTemplate restTemplate = new RestTemplate();
-    private final String BASE_URL = "http://12.0.0.1:5000/api";
 
-    public Map<String, Object> getCorrelationAnalysis() {
-        String url = BASE_URL + "/correlation-analysis";
-        ResponseEntity<Map> response = restTemplate.getForEntity(url, Map.class);
-        return response.getBody();
+    public Map<String, Object> getCorrelationAnalysis(int caregiverId) {
+        String url = UriComponentsBuilder.fromHttpUrl("http://localhost:5000/api/correlation-analysis")
+                .queryParam("caregiverId", caregiverId)
+                .toUriString();
+
+        return restTemplate.getForObject(url, Map.class);
     }
 
-    public Map<String, Object> getObstacleAnalysisReport() {
-        String url = BASE_URL + "/obstacle-report";
-        ResponseEntity<Map> response = restTemplate.getForEntity(url, Map.class);
-        return response.getBody(); // Return the fetched data
-    }
+    public Map<String, Object> getObstacleReport(int caregiverId) {
+        String url = UriComponentsBuilder.fromHttpUrl("http://localhost:5000/api/obstacle-report")
+                .queryParam("caregiverId", caregiverId)
+                .toUriString();
 
+        return restTemplate.getForObject(url, Map.class);
+    }
 }
