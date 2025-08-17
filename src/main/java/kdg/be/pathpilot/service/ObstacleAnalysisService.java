@@ -15,7 +15,7 @@ public class ObstacleAnalysisService {
     private final RestTemplate restTemplate = new RestTemplate();
 
     public Map<String, Object> getCorrelationAnalysis(int caregiverId) {
-        String url = UriComponentsBuilder.fromHttpUrl("http://localhost:5000/api/correlation-analysis")
+        String url = UriComponentsBuilder.fromHttpUrl("http://10.134.178.166:5001/api/correlation-analysis") // "http://localhost:5000/api/correlation-analysis"
                 .queryParam("caregiverId", caregiverId)
                 .toUriString();
 
@@ -23,7 +23,7 @@ public class ObstacleAnalysisService {
     }
 
     public Map<String, Object> getObstacleReport(int caregiverId) {
-        String url = UriComponentsBuilder.fromHttpUrl("http://localhost:5000/api/obstacle-report")
+        String url = UriComponentsBuilder.fromHttpUrl("http://10.134.178.166:5001/api/obstacle-report") // "http://localhost:5000/api/obstacle-report" while working locally
                 .queryParam("caregiverId", caregiverId)
                 .toUriString();
 

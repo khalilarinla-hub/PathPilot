@@ -1,11 +1,8 @@
 package kdg.be.pathpilot.controllers;
 
-
-import kdg.be.pathpilot.dto.FrequentRoutesDto;
 import kdg.be.pathpilot.domain.GpsData;
 import kdg.be.pathpilot.dto.GpsRequestData;
 import kdg.be.pathpilot.service.LocationService;
-import kdg.be.pathpilot.service.RouteService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
@@ -19,7 +16,6 @@ public class MovementTrendsController {
     private final LocationService locationService;
     private static final Logger logger = LoggerFactory.getLogger(MovementTrendsController.class);
 
-
     public MovementTrendsController(LocationService locationService) {
         this.locationService = locationService;
     }
@@ -29,7 +25,7 @@ public class MovementTrendsController {
         if (gpsData != null) {
             try {
                 logger.info("Received GPS data: {}", gpsData);
-                locationService.addGpsData(gpsData.getLatitude(), gpsData.getLongitude(), gpsData.getTime(), gpsData.getSmartStickId(), gpsData.isStart());
+                locationService.addGpsData(gpsData.getLatitude(), gpsData.getLongitude(), gpsData.getTime(), gpsData.getSerialNumber(), gpsData.isStart());
                 return ResponseEntity.ok("Location received");
             } catch (Exception e) {
                 logger.error("Error processing GPS data: {}", e.getMessage());
@@ -53,16 +49,4 @@ public class MovementTrendsController {
         }
     }
 
-/*    @GetMapping("/api/routes")
-    public ResponseEntity<List<FrequentRoutesDto>> getFrequentRoutes() {
-        try {
-            logger.info("Fetching frequent routes");
-            List<GpsData> gpsData = locationService.getAllLocations();
-            List<FrequentRoutesDto> routes = routeService.detectFrequentRoutes(gpsData);
-            return ResponseEntity.ok(routes);
-        } catch (Exception e) {
-            logger.error("Error fetching frequent routes: {}", e.getMessage());
-            return ResponseEntity.status(500).body(null);
-        }
-    }*/
 }

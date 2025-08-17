@@ -29,11 +29,12 @@ public class ObstacleServiceImp implements ObstacleService{
         this.routeRepository = routeRepository;
     }
 
-    public Obstacle addObstacle(double distance, LocalDateTime time, int smartStickId) {
+    public Obstacle addObstacle(double distance, LocalDateTime time, String serialNumber) {
         try {
-            SmartStick smartStick = smartStickRepository.findById(smartStickId);
+            SmartStick smartStick = smartStickRepository.findBySerialNumber(serialNumber)
+                    .orElseThrow(() -> new RuntimeException("SmartSick not found: " + serialNumber));
 
-            Route activeRoute = routeRepository.findActiveRouteByStick(smartStickId);
+            Route activeRoute = routeRepository.findActiveRouteByStick(smartStick.getId());
 
             Obstacle newObstacle = new Obstacle();
             newObstacle.setDistance(distance);

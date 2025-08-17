@@ -3,6 +3,7 @@ package kdg.be.pathpilot.service;
 import kdg.be.pathpilot.domain.CareReceiver;
 import kdg.be.pathpilot.domain.GpsData;
 import kdg.be.pathpilot.domain.Route;
+import kdg.be.pathpilot.domain.SmartStick;
 import kdg.be.pathpilot.repository.CareReceiverRepository;
 import kdg.be.pathpilot.repository.GpsLocationRepository;
 import kdg.be.pathpilot.repository.RouteRepository;
@@ -45,9 +46,10 @@ public class LocationServiceImp implements LocationService {
     }*/
 
     @Override
-    public GpsData addGpsData(double latitude, double longitude, LocalDateTime timeStamp, int smartStickId, boolean startFlag) {
-        var smartStick = smartStickRepository.findById(smartStickId);
-        var activeRoute = routeRepository.findActiveRouteByStick(smartStickId);
+    public GpsData addGpsData(double latitude, double longitude, LocalDateTime timeStamp, String serialNumber, boolean startFlag) {
+        SmartStick smartStick = smartStickRepository.findBySerialNumber(serialNumber)
+                .orElseThrow(() -> new RuntimeException("SmartStick not found"));
+        Route activeRoute = routeRepository.findActiveRouteByStick(smartStick.getId());
 
         if (startFlag && activeRoute == null) {
             activeRoute = new Route();

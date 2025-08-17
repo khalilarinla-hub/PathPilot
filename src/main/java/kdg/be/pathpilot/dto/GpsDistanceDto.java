@@ -8,7 +8,7 @@ public class GpsDistanceDto {
     private double latitude;
     private double longitude;
     private LocalDateTime time;
-    private int smartStickId;
+    private String serialNumber;
     private boolean startFlag;
     private double distance;
 
@@ -46,12 +46,12 @@ public class GpsDistanceDto {
         this.distance = distance;
     }
 
-    public int getSmartStickId() {
-        return smartStickId;
+    public String getSerialNumber() {
+        return serialNumber;
     }
 
-    public void setSmartStickId(int smartStickId) {
-        this.smartStickId = smartStickId;
+    public void setSerialNumber(String serialNumber) {
+        this.serialNumber = serialNumber;
     }
 
     public boolean isStartFlag() {
