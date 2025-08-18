@@ -24,8 +24,8 @@ public class ObstacleController {
     @PostMapping("/api/arduino")
     public ResponseEntity<String> addGpsDistanceData(@RequestBody GpsDistanceDto data) {
         if (data != null) {
-            locationService.addGpsData(data.getLatitude(), data.getLongitude(), data.getTime(), data.getSmartStickId(), data.isStartFlag());
-            obstacleService.addObstacle(data.getDistance(), data.getTime(), data.getSmartStickId());
+            locationService.addGpsData(data.getLatitude(), data.getLongitude(), data.getTime(), data.getSerialNumber(), data.isStartFlag());
+            obstacleService.addObstacle(data.getDistance(), data.getTime(), data.getSerialNumber());
             return ResponseEntity.ok("location received");
         } else {
             System.out.println("no location data");

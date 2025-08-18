@@ -25,7 +25,7 @@ public class LocationController {
     public ResponseEntity<String> addGpsData(@RequestBody GpsRequestData gpsData) {
         if (gpsData != null) {
             logger.info("Received GPS data: {}", gpsData);
-            locationService.addGpsData(gpsData.getLatitude(), gpsData.getLongitude(), gpsData.getTime(), gpsData.getSmartStickId(), gpsData.isStart());
+            locationService.addGpsData(gpsData.getLatitude(), gpsData.getLongitude(), gpsData.getTime(), gpsData.getSerialNumber(), gpsData.isStart());
             return ResponseEntity.ok("Location received");
         } else {
             logger.warn("No location data provided in request");

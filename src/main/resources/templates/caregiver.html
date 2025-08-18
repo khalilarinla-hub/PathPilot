@@ -5,16 +5,7 @@
     <title>Caregiver Dashboard</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
-    <style>
-        .card:hover {
-            transform: scale(1.02);
-            transition: 0.3s ease-in-out;
-        }
-        .btn-group-actions {
-            display: flex;
-            gap: 10px;
-        }
-    </style>
+    <link rel="stylesheet" href="/css/caregiver.css">
 </head>
 <body class="bg-light">
 
@@ -30,6 +21,12 @@
             <a href="/caregiver/receivers/add" class="btn btn-success">
                 <i class="bi bi-plus-circle"></i> Add New Care Receiver
             </a>
+            <form th:action="@{/logout}" method="post" class="logout-form">
+                <button type="submit" class="logout-btn">
+                    <i class="bi bi-box-arrow-right"></i> Logout
+                </button>
+            </form>
+
         </div>
     </div>
 
