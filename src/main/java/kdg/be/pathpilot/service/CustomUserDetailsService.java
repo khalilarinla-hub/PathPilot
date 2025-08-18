@@ -30,14 +30,18 @@ public class CustomUserDetailsService implements UserDetailsService {
             if (user == null) {
                 throw new UsernameNotFoundException("User with username " + username + " not found");
             }
-            return new CustomUserDetails(user.getUsername(), user.getPassword(), authorities(), user.getName());
+            return new CustomUserDetails(
+                    user.getUsername(),
+                    user.getPassword(),
+                    authorities(user),
+                    user.getName());
         } catch (Exception e) {
             throw new UsernameNotFoundException("Error occurred while loading user by username: " + username, e);
         }
     }
 
-    public Collection<? extends GrantedAuthority> authorities() {
-        return List.of(new SimpleGrantedAuthority("ROLE_CAREGIVER"));
+    public Collection<? extends GrantedAuthority> authorities(User user) {
+        return List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()));
     }
 
 }

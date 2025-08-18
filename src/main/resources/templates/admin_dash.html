@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css" />
+</head>
+<body>
+<div>
+    <h2>Admin Dashboard</h2>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">Customers</div>
+                <div class="card-body text-center">
+                    <ul><li th:each="users : ${totalUsers}" th:text="${users}">
+                        </li></ul>
+                    <a href="/admin/dashboard/customers" class="btn btn-outline-primary">View Customers</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">Technicians</div>
+                <div class="card-body text-center">
+                    <ul><li th:each="givers : ${totalGivers}" th:text="${givers}">
+                    </li></ul>                    <a href="/admin/dashboard/technicians" class="btn btn-outline-primary">View Technicians</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">Test Results</div>
+                <div class="card-body text-center">
+                    <ul><li th:each="receivers : ${totalReceivers}" th:text="${receivers}">
+                    </li></ul>
+                    <a href="/admin/dashboard/results" class="btn btn-outline-primary">View Results</a>
+                </div>
+            </div>
+        </div>
+    </div> <!-- end row -->
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">Bikes</div>
+                <div class="card-body text-center">
+                    <p>Manage bike inventory and assignments.</p>
+                    <a href="/admin/dashboard/bikes" class="btn btn-outline-primary">View Bikes</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">Test Counts</div>
+                <div class="card-body text-center">
+                    <p>Total tests run for your company:</p>
+                    <p><strong>0</strong></p>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">Error Codes</div>
+                <div class="card-body text-center">
+                    <p>See recorded error codes.</p>
+                    <a href="/admin/dashboard/errorcodes" class="btn btn-outline-primary">View Errors</a>
+                </div>
+            </div>
+        </div>
+    </div> <!-- end row -->
+</div>
+<script defer src="/webjars/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

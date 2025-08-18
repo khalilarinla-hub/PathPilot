@@ -31,8 +31,10 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "latitude": 51.225777,
-  "longitude": 4.436567,
-  "time": "2024-12-20T12:12:12",
-  "distance": 8
+  "latitude": 55.225777,
+  "longitude": 5.536567,
+  "time": "2025-08-18T12:13:00",
+  "smartStickId": 1,
+  "startFlag": false,
+  "distance": 20
 }
