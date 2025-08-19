@@ -20,6 +20,9 @@ long distance;
 long duration;
 int buzzThreshold = 10;  // Buzzer activates if distance <= 10 cm
 bool emergencyButtonPressed = false; // Track emergency button state
+String lastEmergencyPressTime = "N/A";
+
+
 
 void setup() {
   pinMode(triggerPin, OUTPUT);
@@ -34,16 +37,6 @@ void setup() {
 }
 
 void loop() {
-  // --- Check Button Press ---
-  emergencyButtonPressed = (digitalRead(buttonPin) == LOW); // KY-004 button is pressed (LOW due to pull-up)
-  if (emergencyButtonPressed) {
-    Serial.println("Emergency button pressed! Activating buzzer...");
-    // Buzzer sound pattern: 3 long beeps
-    for (int i = 0; i < 3; i++) {
-      tone(buzzerPin, 1000, 500); // Play a 1kHz tone for 500ms
-      delay(1000); // Wait 1 second between beeps
-    }
-  }
 
   // --- Ultrasonic Sensor Logic ---
   digitalWrite(triggerPin, LOW);
@@ -107,6 +100,22 @@ void loop() {
     }
   }
 
+  // --- Check Button Press ---
+  emergencyButtonPressed = (digitalRead(buttonPin) == LOW); // KY-004 button is pressed (LOW due to pull-up)
+  if (emergencyButtonPressed) {
+    Serial.println("Emergency button pressed! Activating buzzer...");
+    // Buzzer sound pattern: 3 long beeps
+    for (int i = 0; i < 3; i++) {
+      tone(buzzerPin, 1000, 500); // Play a 1kHz tone for 500ms
+      delay(1000); // Wait 1 second between beeps
+    }
+    
+    lastEmergencyPressTime = timestamp;
+
+  }
+
+
+
   // --- Prepare JSON ---
   StaticJsonBuffer<300> jsonBuffer;
   JsonObject& data = jsonBuffer.createObject();
@@ -116,6 +125,7 @@ void loop() {
   data["time"] = timestamp;
   data["date"] = date;
   data["emButton"] = emergencyButtonPressed; // Add emergency button state to JSON
+  data["lastEmergencyPressTime"] = lastEmergencyPressTime;
 
   // Send JSON over Serial
   data.printTo(nodemcu);
