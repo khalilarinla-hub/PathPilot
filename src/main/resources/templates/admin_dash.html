@@ -2,65 +2,72 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-<div class="container mt-5">
-    <p class="text-end">Logged in as: <span th:text="${loggedUser}"></span></p>
-    <h2 class="text-center mb-4">Admin Dashboard</h2>
-    <div class="container mt-5">
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <h2><i class="fas fa-user-shield"></i> Admin Panel</h2>
+        <ul>
+            <li>
+                <a href="/admin/dashboard/technicians">
+                    <i class="fas fa-user-nurse"></i> Caregivers
+                </a>
+            </li>
+            <li>
+                <a href="/admin/dashboard/results">
+                    <i class="fas fa-users"></i> CareReceivers
+                </a>
+            </li>
+            <li>
+                <a href="/admin/dashboard/smartsticks">
+                    <i class="fas fa-walking"></i> SmartSticks
+                </a>
+            </li>
+        </ul>
+        <ul class="logout">
+            <li>
+                <form th:action="@{/logout}" method="post" style="display: inline;">
+                    <p>Logged in as: <span th:text="${loggedUser}"></span></p>
+                    <button type="submit" style="background: none; border: none; color: inherit; cursor: pointer; padding: 0; font: inherit;">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </form>
+            </li>
+        </ul>
+    </aside>
 
-        <div class="row g-4">
+    <main class="content">
+        <header>
+            <h1>Welcome, Admin!</h1>
+        </header>
 
-        </div>
-    </div>
+        <div class="stats-cards">
+            <!-- Caregivers Card -->
+            <div class="card">
+                <h4><i class="fas fa-user-nurse"></i> Caregivers</h4>
+                <p class="fs-4 fw-bold" th:text="${totalGivers}"></p>
+                <a href="/admin/dashboard/technicians" class="btn">View Caregivers</a>
+            </div>
 
-    <div class="row g-4">
-        <!-- Caregivers Card -->
-        <div class="col-md-4">
-            <div class="card shadow-sm">
-                <div class="card-header bg-primary text-white text-center">
-                    <i class="fas fa-user-nurse fa-2x"></i>
-                    <h5 class="mt-2">Caregivers</h5>
-                </div>
-                <div class="card-body text-center">
-                    <p class="fs-4 fw-bold" th:text="${totalGivers}"></p>
-                    <a href="/admin/dashboard/technicians" class="btn btn-outline-primary">View Caregivers</a>
-                </div>
+            <!-- CareReceivers Card -->
+            <div class="card">
+                <h4><i class="fas fa-users"></i> CareReceivers</h4>
+                <p class="fs-4 fw-bold" th:text="${totalReceivers}"></p>
+                <a href="/admin/dashboard/results" class="btn">View CareReceivers</a>
+            </div>
+
+            <!-- SmartSticks Card -->
+            <div class="card">
+                <h4><i class="fas fa-walking"></i> SmartSticks</h4>
+                <p class="fs-4 fw-bold" th:text="${totalSmartSticks}"></p>
+                <a href="/admin/dashboard/smartsticks" class="btn">View SmartSticks</a>
             </div>
         </div>
-
-        <!-- CareReceivers Card -->
-        <div class="col-md-4">
-            <div class="card shadow-sm">
-                <div class="card-header bg-success text-white text-center">
-                    <i class="fas fa-users fa-2x"></i>
-                    <h5 class="mt-2">CareReceivers</h5>
-                </div>
-                <div class="card-body text-center">
-                    <p class="fs-4 fw-bold" th:text="${totalReceivers}"></p>
-                    <a href="/admin/dashboard/results" class="btn btn-outline-success">View CareReceivers</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- SmartSticks Card -->
-        <div class="col-md-4">
-            <div class="card shadow-sm">
-                <div class="card-header bg-warning text-white text-center">
-                    <i class="fas fa-walking fa-2x"></i>
-                    <h5 class="mt-2">SmartSticks</h5>
-                </div>
-                <div class="card-body text-center">
-                    <p class="fs-4 fw-bold" th:text="${totalSmartSticks}"></p>
-                    <a href="/admin/dashboard/smartsticks" class="btn btn-outline-warning">View SmartSticks</a>
-                </div>
-            </div>
-        </div>
-    </div>
+    </main>
 </div>
-<script defer src="/webjars/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
 </body>
 </html>

@@ -21,6 +21,12 @@ body {
     justify-content: space-between;
 }
 
+
+.sidebar ul li a i {
+    font-size: 2em; /
+    margin: 1rem;
+}
+
 .sidebar h2 {
     text-align: center;
     font-size: 22px;
