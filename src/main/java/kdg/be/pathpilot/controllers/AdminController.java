@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import java.security.Principal;
+import java.util.Map;
 
 @Controller
 public class AdminController {
@@ -61,4 +62,6 @@ public class AdminController {
         adminService.deleteSmartStick(id);
         return "redirect:/admin/dashboard/smartsticks";
     }
+
+
 }
