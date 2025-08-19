@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Combined Analysis Report</title>
+    <th:block th:replace="~{fragments/heading :: heading (title = 'Analysis Report')}"/>
+<!--    <title>Combined Analysis Report</title>-->
     <link th:href="@{/webjars/bootstrap/5.3.2/css/bootstrap.min.css}" rel="stylesheet" />
     <link th:href="@{/css/analysis-report.css}" rel="stylesheet" />
     <script th:src="@{/webjars/bootstrap/5.3.2/js/bootstrap.bundle.min.js}" defer></script>

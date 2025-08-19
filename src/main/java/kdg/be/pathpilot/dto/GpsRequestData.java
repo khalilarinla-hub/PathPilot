@@ -37,6 +37,10 @@ public class GpsRequestData {
         return serialNumber;
     }
 
+    public void setSmartStickId(int smartStickId) {
+        this.serialNumber = serialNumber;
+    }
+
     public void setSerialNumber(String serialNumber) {
         this.serialNumber = serialNumber;
     }

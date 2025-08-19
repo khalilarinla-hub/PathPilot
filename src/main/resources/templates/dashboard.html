@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
-    <title>PathPilot Dashboard</title>
+    <th:block th:replace="~{fragments/heading :: heading (title = 'PathPilot Dashboard')}"/>
     <link rel="stylesheet" href="/css/dashboard.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="/js/dashboard.js"></script>
 </head>
 <body>
+<div id="emergency-notifications" class="notifications-container"></div>
 <div class="dashboard-container">
     <div th:replace="~{fragments/sidebar :: sidebar(${receiver.id})}"></div>
 
@@ -56,5 +57,13 @@
         </div>
     </main>
 </div>
+
+<!-- WebSocket Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.5.2/sockjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+
+<!-- Emergency Notifications JS -->
+<script type="module" th:src="@{/js/emergency-notifications.js}"></script>
+
 </body>
 </html>

@@ -27,6 +27,9 @@ public class SmartStick {
     @OneToMany(mappedBy = "smartStick", cascade = CascadeType.ALL)
     private List<Obstacle> obstacles;
 
+    @OneToMany(mappedBy = "smartStick", cascade = CascadeType.ALL)
+    private List<EmergencyEvent> emergencyEvents;
+
     public SmartStick(int id, String serialNumber, CareReceiver careReceiver) {
         this.id = id;
         this.serialNumber = serialNumber;
@@ -84,4 +87,13 @@ public class SmartStick {
     public void setObstacles(List<Obstacle> obstacles) {
         this.obstacles = obstacles;
     }
+
+    public List<EmergencyEvent> getEmergencyEvents() {
+        return emergencyEvents;
+    }
+
+    public void setEmergencyEvents(List<EmergencyEvent> emergencyEvents) {
+        this.emergencyEvents = emergencyEvents;
+    }
+
 }
