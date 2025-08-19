@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css" />
+  <title>Caregivers</title>
+</head>
+<body>
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Caregivers</h2>
+  <table class="table table-striped">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Phone</th>
+      <th>Address</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="caregiver : ${caregivers}">
+      <td th:text="${caregiver.id}"></td>
+      <td th:text="${caregiver.name}"></td>
+      <td th:text="${caregiver.phone}"></td>
+      <td th:text="${caregiver.address}"></td>
+      <td>
+        <form th:action="@{/admin/dashboard/technicians/delete/{id}(id=${caregiver.id})}" method="post">
+          <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+        </form>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

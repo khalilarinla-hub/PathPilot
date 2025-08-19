@@ -2,6 +2,7 @@ package kdg.be.pathpilot.service;
 
 import kdg.be.pathpilot.domain.CareGiver;
 import kdg.be.pathpilot.domain.CareReceiver;
+import kdg.be.pathpilot.domain.SmartStick;
 import kdg.be.pathpilot.domain.User;
 
 import java.util.List;
@@ -17,4 +18,10 @@ public interface AdminService{
     long countCaregivers();
     long countCareReceivers();
     long countUsers();
+    long countSmartSticks();
+    List<SmartStick> getAllSmartSticks();
+
+    void deleteCareReceiver(int id);
+    void deleteCaregiver(int id);
+    void deleteSmartStick(int id);
 }

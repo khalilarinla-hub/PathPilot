@@ -3,77 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Admin Dashboard</title>
 </head>
 <body>
-<div>
-    <h2>Admin Dashboard</h2>
+<div class="container mt-5">
+    <p class="text-end">Logged in as: <span th:text="${loggedUser}"></span></p>
+    <h2 class="text-center mb-4">Admin Dashboard</h2>
+    <div class="container mt-5">
 
-    <div class="row">
+        <div class="row g-4">
+
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Caregivers Card -->
         <div class="col-md-4">
-            <div class="card">
-                <div class="card-header">Customers</div>
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white text-center">
+                    <i class="fas fa-user-nurse fa-2x"></i>
+                    <h5 class="mt-2">Caregivers</h5>
+                </div>
                 <div class="card-body text-center">
-                    <ul><li th:each="users : ${totalUsers}" th:text="${users}">
-                        </li></ul>
-                    <a href="/admin/dashboard/customers" class="btn btn-outline-primary">View Customers</a>
+                    <p class="fs-4 fw-bold" th:text="${totalGivers}"></p>
+                    <a href="/admin/dashboard/technicians" class="btn btn-outline-primary">View Caregivers</a>
                 </div>
             </div>
         </div>
 
+        <!-- CareReceivers Card -->
         <div class="col-md-4">
-            <div class="card">
-                <div class="card-header">Technicians</div>
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white text-center">
+                    <i class="fas fa-users fa-2x"></i>
+                    <h5 class="mt-2">CareReceivers</h5>
+                </div>
                 <div class="card-body text-center">
-                    <ul><li th:each="givers : ${totalGivers}" th:text="${givers}">
-                    </li></ul>                    <a href="/admin/dashboard/technicians" class="btn btn-outline-primary">View Technicians</a>
+                    <p class="fs-4 fw-bold" th:text="${totalReceivers}"></p>
+                    <a href="/admin/dashboard/results" class="btn btn-outline-success">View CareReceivers</a>
                 </div>
             </div>
         </div>
 
+        <!-- SmartSticks Card -->
         <div class="col-md-4">
-            <div class="card">
-                <div class="card-header">Test Results</div>
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning text-white text-center">
+                    <i class="fas fa-walking fa-2x"></i>
+                    <h5 class="mt-2">SmartSticks</h5>
+                </div>
                 <div class="card-body text-center">
-                    <ul><li th:each="receivers : ${totalReceivers}" th:text="${receivers}">
-                    </li></ul>
-                    <a href="/admin/dashboard/results" class="btn btn-outline-primary">View Results</a>
+                    <p class="fs-4 fw-bold" th:text="${totalSmartSticks}"></p>
+                    <a href="/admin/dashboard/smartsticks" class="btn btn-outline-warning">View SmartSticks</a>
                 </div>
             </div>
         </div>
-    </div> <!-- end row -->
-
-    <div class="row">
-        <div class="col-md-4">
-            <div class="card">
-                <div class="card-header">Bikes</div>
-                <div class="card-body text-center">
-                    <p>Manage bike inventory and assignments.</p>
-                    <a href="/admin/dashboard/bikes" class="btn btn-outline-primary">View Bikes</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card">
-                <div class="card-header">Test Counts</div>
-                <div class="card-body text-center">
-                    <p>Total tests run for your company:</p>
-                    <p><strong>0</strong></p>
-                </div>
-            </div>
-        </div>
-
-
-        <div class="col-md-4">
-            <div class="card">
-                <div class="card-header">Error Codes</div>
-                <div class="card-body text-center">
-                    <p>See recorded error codes.</p>
-                    <a href="/admin/dashboard/errorcodes" class="btn btn-outline-primary">View Errors</a>
-                </div>
-            </div>
-        </div>
-    </div> <!-- end row -->
+    </div>
 </div>
 <script defer src="/webjars/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
 </body>

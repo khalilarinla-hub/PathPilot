@@ -1,13 +1,11 @@
 package kdg.be.pathpilot.service;
 
 import jakarta.transaction.Transactional;
-import kdg.be.pathpilot.domain.Admin;
-import kdg.be.pathpilot.domain.CareGiver;
-import kdg.be.pathpilot.domain.CareReceiver;
-import kdg.be.pathpilot.domain.User;
+import kdg.be.pathpilot.domain.*;
 import kdg.be.pathpilot.exception.UserNotFoundException;
 import kdg.be.pathpilot.repository.CareGiverRepository;
 import kdg.be.pathpilot.repository.CareReceiverRepository;
+import kdg.be.pathpilot.repository.SmartStickRepository;
 import kdg.be.pathpilot.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
@@ -20,11 +18,16 @@ public class AdminServiceImp implements AdminService{
     private final CareGiverRepository careGiverRepository;
     private final CareReceiverRepository careReceiverRepository;
 
-    public AdminServiceImp(UserRepository userRepository, CareGiverRepository careGiverRepository, CareReceiverRepository careReceiverRepository) {
+    private final SmartStickRepository smartStickRepository;
+
+    public AdminServiceImp(UserRepository userRepository, CareGiverRepository careGiverRepository, CareReceiverRepository careReceiverRepository, SmartStickRepository smartStickRepository) {
         this.userRepository = userRepository;
         this.careGiverRepository = careGiverRepository;
         this.careReceiverRepository = careReceiverRepository;
+        this.smartStickRepository = smartStickRepository;
     }
+
+
 
     @Override
     public User findUserByUsername(String username) {
@@ -59,6 +62,31 @@ public class AdminServiceImp implements AdminService{
     @Override
     public long countUsers(){
         return userRepository.count();
+    }
+
+    @Override
+    public long countSmartSticks() {
+        return smartStickRepository.count();
+    }
+
+    @Override
+    public List<SmartStick> getAllSmartSticks() {
+        return smartStickRepository.findAll();
+    }
+
+    @Override
+    public void deleteCareReceiver(int id) {
+        careReceiverRepository.deleteById(id);
+    }
+
+    @Override
+    public void deleteCaregiver(int id) {
+        careGiverRepository.deleteById(id);
+    }
+
+    @Override
+    public void deleteSmartStick(int id) {
+        smartStickRepository.deleteById(id);
     }
 
 }
