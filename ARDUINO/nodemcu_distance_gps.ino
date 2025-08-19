@@ -3,79 +3,131 @@
 #include <ESP8266WiFi.h>
 #include <ESP8266HTTPClient.h>
 
-// Replace with your Wi-Fi credentials
-const char* ssid = "nomad";
-const char* password = "poze1234";
+// Wi-Fi credentials (device-specific from KdG)
+const char* ssid = "KdG-iDev";
+const char* password = "AdpPaDi6AyTgdVgw";
 
 // Backend URL
-const String serverUrl = "http://192.168.69.218:8087/api/arduino"; // Replace with your backend's IP and port
+const String serverUrl = "http://10.134.178.166/api/arduino";
+
+// Track last position & route info
+unsigned long lastTimestamp = 0;
+float lastLat = 0.0;
+float lastLon = 0.0;
+bool hasPrevious = false;
+bool newRoute = false;
+
+// Thresholds
+const unsigned long TIME_THRESHOLD_MS = 10 * 60 * 1000UL; // 10 minutes
+const float DISTANCE_THRESHOLD_M = 50.0; // 50 meters
+
+// Device serialNumber
+String serialNumber = "SS-001"; // default stick
 
 void setup() {
   Serial.begin(9600);
-  WiFi.begin(ssid, password); // Connect to Wi-Fi
+  WiFi.begin(ssid, password);
 
   Serial.println("Connecting to WiFi...");
   while (WiFi.status() != WL_CONNECTED) {
     delay(1000);
-    Serial.print(".-");
+    Serial.print(".");
   }
   Serial.println("\nWiFi Connected!");
+  Serial.print("ESP MAC: ");
+  Serial.println(WiFi.macAddress());
+  Serial.print("IP Address: ");
+  Serial.println(WiFi.localIP());
+
+  // Ask for CareReceiver selection
+  Serial.println("Enter CareReceiver Serial Number (or press Enter to use default: " + serialNumber + "): ");
+  unsigned long start = millis();
+  while (millis() - start < 5000) { // wait max 5s
+    if (Serial.available()) {
+      String input = Serial.readStringUntil('\n');
+      input.trim();
+      if (input.length() > 0) {
+        serialNumber = input;
+      }
+      break;
+    }
+  }
+  Serial.println("Using SmartStick: " + serialNumber);
 }
 
 void loop() {
   if (Serial.available()) {
-    // Read incoming JSON data
-    String input = Serial.readStringUntil('\n'); // Read until newline
+    String input = Serial.readStringUntil('\n');
 
-    StaticJsonBuffer<300> jsonBuffer; // Updated size to accommodate additional fields
+    StaticJsonBuffer<300> jsonBuffer;
     JsonObject& data = jsonBuffer.parseObject(input);
 
     if (data.success()) {
-      // JSON parsed successfully
-      Serial.println("JSON Object Received");
-      long distance = data["distance"];
-      float latitude = data["latitude"];
-      float longitude = data["longitude"];
-      String timestamp = data["time"];
-      String date = data["date"]; // Add this to read the date
+      double distance = data["distance"];
+      double latitude = data["latitude"];
+      double longitude = data["longitude"];
+      String timestamp = data["time"];   // Expecting HH:mm:ss
+      String date = data["date"];        // Expecting DD/MM/YYYY
 
-      bool emButton = data["emButton"]; // Read emergency button state
+      unsigned long currentMillis = millis();
 
-      // Send to backend
-      sendDataToBackend(distance, latitude, longitude, timestamp, date, emButton);
+      // Detect new route
+      if (!hasPrevious) {
+        newRoute = true;
+      } else {
+        double dist = calculateDistance(latitude, longitude, lastLat, lastLon);
+        unsigned long timeDiff = currentMillis - lastTimestamp;
+
+        if (timeDiff > TIME_THRESHOLD_MS || dist > DISTANCE_THRESHOLD_M) {
+          newRoute = true;
+        } else {
+          newRoute = false;
+        }
+      }
+
+      // Combine into ISO 8601 format
+      String isoTime = formatDate(date) + "T" + timestamp;
+
+      sendDataToBackend(distance, latitude, longitude, isoTime, newRoute);
+
+      // Update tracking
+      lastTimestamp = currentMillis;
+      lastLat = latitude;
+      lastLon = longitude;
+      hasPrevious = true;
     } else {
-      // JSON parsing failed
-      Serial.println("Invalid Json Object");
+      Serial.println("Invalid JSON Object");
     }
   }
 }
 
-void sendDataToBackend(long distance, float latitude, float longitude, String timestamp, String date, bool emButton) {
+void sendDataToBackend(double distance, double latitude, double longitude, String isoTime, bool newRoute) {
   if (WiFi.status() == WL_CONNECTED) {
-    WiFiClient client; // Create a WiFiClient instance
+    WiFiClient client;
     HTTPClient http;
 
-    http.begin(client, serverUrl); // Pass WiFiClient and URL to begin()
-    http.addHeader("Content-Type", "application/json"); // Set the content type
+    http.begin(client, serverUrl);
+    http.addHeader("Content-Type", "application/json");
 
-    // Create JSON payload
-    String payload = "{";
-    payload += "\"distance\": " + String(distance) + ", ";
-    payload += "\"latitude\": " + String(latitude, 6) + ", ";
-    payload += "\"longitude\": " + String(longitude, 6) + ", ";
-    payload += "\"timestamp\": \"" + timestamp + "\", ";
-    payload += "\"date\": \"" + date + "\", ";
-    payload += "\"emButton\": " + String(emButton ? "true" : "false");
-    payload += "}";
+    // Use ArduinoJson to build payload safely
+    StaticJsonBuffer<300> jsonBuffer;
+    JsonObject& root = jsonBuffer.createObject();
 
-    // Debugging the JSON payload
+    root["latitude"] = latitude;
+    root["longitude"] = longitude;
+    root["time"] = isoTime;
+    root["serialNumber"] = serialNumber;
+    root["startFlag"] = newRoute;
+    root["distance"] = distance;
+
+    String payload;
+    root.printTo(payload);
+
     Serial.print("JSON Payload: ");
     Serial.println(payload);
 
-    // Send HTTP POST request
     int httpResponseCode = http.POST(payload);
 
-    // Print response
     if (httpResponseCode > 0) {
       String response = http.getString();
       Serial.println("POST Success! Response: " + response);
@@ -84,8 +136,37 @@ void sendDataToBackend(long distance, float latitude, float longitude, String ti
       Serial.println(httpResponseCode);
     }
 
-    http.end(); // Free resources
+    http.end();
   } else {
     Serial.println("WiFi not connected!");
   }
 }
+
+// Haversine formula to calculate distance in meters
+double calculateDistance(double lat1, double lon1, double lat2, double lon2) {
+  const double R = 6371000.0; // Radius of Earth in meters
+  double dLat = radians(lat2 - lat1);
+  double dLon = radians(lon2 - lon1);
+  double a = sin(dLat / 2) * sin(dLat / 2) +
+             cos(radians(lat1)) * cos(radians(lat2)) *
+             sin(dLon / 2) * sin(dLon / 2);
+  double c = 2 * atan2(sqrt(a), sqrt(1 - a));
+  return R * c;
+}
+
+      // Convert DD/MM/YYYY to YYYY-MM-DD
+      String formatDate(String rawDate) {
+        int firstSlash = rawDate.indexOf('/');
+        int secondSlash = rawDate.indexOf('/', firstSlash + 1);
+
+        String day = rawDate.substring(0, firstSlash);
+        String month = rawDate.substring(firstSlash + 1, secondSlash);
+        String year = rawDate.substring(secondSlash + 1);
+
+        if (day.length() == 1) day = "0" + day;
+        if (month.length() == 1) month = "0" + month;
+
+        return year + "-" + month + "-" + day;
+      }
+
+

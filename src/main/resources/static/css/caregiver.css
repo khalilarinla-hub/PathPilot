@@ -1,0 +1,27 @@
+.card:hover {
+    transform: scale(1.02);
+    transition: 0.3s ease-in-out;
+}
+.btn-group-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.logout-form {
+    margin: 0;
+}
+.logout-btn {
+    background: none;
+    border: none;
+    color: #dc3545;
+    cursor: pointer;
+    padding: 6px 12px;
+    font: inherit;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.logout-btn:hover {
+    color: #bb2d3b;
+    text-decoration: underline;
+}

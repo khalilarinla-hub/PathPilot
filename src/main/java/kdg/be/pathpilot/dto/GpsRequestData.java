@@ -41,6 +41,10 @@ public class GpsRequestData {
         this.serialNumber = serialNumber;
     }
 
+    public void setSerialNumber(String serialNumber) {
+        this.serialNumber = serialNumber;
+    }
+
     public boolean isStart() {
         return start;
     }

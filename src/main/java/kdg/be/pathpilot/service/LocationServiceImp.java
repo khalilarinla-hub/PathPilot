@@ -3,6 +3,7 @@ package kdg.be.pathpilot.service;
 import kdg.be.pathpilot.domain.CareReceiver;
 import kdg.be.pathpilot.domain.GpsData;
 import kdg.be.pathpilot.domain.Route;
+import kdg.be.pathpilot.domain.SmartStick;
 import kdg.be.pathpilot.repository.CareReceiverRepository;
 import kdg.be.pathpilot.repository.GpsLocationRepository;
 import kdg.be.pathpilot.repository.RouteRepository;

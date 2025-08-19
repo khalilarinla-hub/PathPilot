@@ -107,39 +107,64 @@ public class ObstacleServiceImp implements ObstacleService{
         }
     }
 
+
+
+
+    // ObstacleServiceImp.java
+
+    private Map<String, Integer> initHourRanges() {
+        Map<String, Integer> hourRanges = new LinkedHashMap<>();
+        hourRanges.put("00:00-06:00", 0);
+        hourRanges.put("06:00-12:00", 0);
+        hourRanges.put("12:00-18:00", 0);
+        hourRanges.put("18:00-24:00", 0);
+        return hourRanges;
+    }
+
+    private Map<String, Integer> buildTrends(List<Obstacle> obstacles) {
+        Map<String, Integer> hourRanges = initHourRanges();
+        for (Obstacle obstacle : obstacles) {
+            if (obstacle.getTime() == null) continue; // guard
+            int hour = obstacle.getTime().getHour();
+            if (hour < 6) {
+                hourRanges.put("00:00-06:00", hourRanges.get("00:00-06:00") + 1);
+            } else if (hour < 12) {
+                hourRanges.put("06:00-12:00", hourRanges.get("06:00-12:00") + 1);
+            } else if (hour < 18) {
+                hourRanges.put("12:00-18:00", hourRanges.get("12:00-18:00") + 1);
+            } else {
+                hourRanges.put("18:00-24:00", hourRanges.get("18:00-24:00") + 1);
+            }
+        }
+        return hourRanges;
+    }
+
+    @Override
     public Map<String, Integer> getAllObstacleTrends() {
         try {
             List<Obstacle> allObstacles = obstacleRepository.findAll();
-
-            // Initialize hour ranges
-            Map<String, Integer> hourRanges = new LinkedHashMap<>();
-            hourRanges.put("00:00-06:00", 0);
-            hourRanges.put("06:00-12:00", 0);
-            hourRanges.put("12:00-18:00", 0);
-            hourRanges.put("18:00-24:00", 0);
-
-            // Group obstacles into hourly ranges
-            for (Obstacle obstacle : allObstacles) {
-                LocalDateTime time = obstacle.getTime();
-                int hour = time.getHour();
-
-                if (hour >= 0 && hour < 6) {
-                    hourRanges.put("00:00-06:00", hourRanges.get("00:00-06:00") + 1);
-                } else if (hour >= 6 && hour < 12) {
-                    hourRanges.put("06:00-12:00", hourRanges.get("06:00-12:00") + 1);
-                } else if (hour >= 12 && hour < 18) {
-                    hourRanges.put("12:00-18:00", hourRanges.get("12:00-18:00") + 1);
-                } else if (hour >= 18 && hour < 24) {
-                    hourRanges.put("18:00-24:00", hourRanges.get("18:00-24:00") + 1);
-                }
-            }
-
-            return hourRanges;
+            return buildTrends(allObstacles);
         } catch (Exception e) {
             System.err.println("Error fetching obstacle trends: " + e.getMessage());
             return Collections.emptyMap();
         }
     }
+
+    @Override
+    public Map<String, Integer> getObstacleTrendsForUser(int userId) {
+        try {
+            List<Obstacle> userObstacles = obstacleRepository.findByCareReceiverId(userId);
+            return buildTrends(userObstacles);
+        } catch (Exception e) {
+            System.err.println("Error fetching obstacle trends for user: " + e.getMessage());
+            return Collections.emptyMap();
+        }
+    }
+
+
+
+
+
 
     public Map<String, String> getBusiestAndLeastBusyHours() {
         try {
@@ -178,4 +203,6 @@ public class ObstacleServiceImp implements ObstacleService{
             return Collections.emptyList();
         }
     }
+
+
 }

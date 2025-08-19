@@ -1,5 +1,13 @@
 document.addEventListener("DOMContentLoaded", function () {
-    fetch("/dashboard/stats/trends") // Fetch trends data
+    const receiverIdElement = document.querySelector("input[name='receiverId']");
+    const receiverId = receiverIdElement ? receiverIdElement.value : null;
+
+    let url = "/dashboard/stats/trends";
+    if (receiverId) {
+        url += `?receiverId=${receiverId}`;
+    }
+
+    fetch(url) // Fetch trends data for this receiver
         .then(response => response.json())
         .then(data => {
             updateChart(data);
@@ -26,7 +34,7 @@ function updateChart(data) {
                 datasets: [{
                     label: "Number of Obstacles",
                     data: sortedValues,
-                    backgroundColor: "rgba(255,0,0,0.6)",
+                    backgroundColor:"rgba(0, 0, 139, 0.6)",
                     borderColor: "rgba(75, 192, 192, 1)",
                     borderWidth: 1
                 }]

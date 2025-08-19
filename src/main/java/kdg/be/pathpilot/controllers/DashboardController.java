@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
+import java.util.Collections;
 import java.util.Map;
 
 @Controller
@@ -173,18 +174,18 @@ public class DashboardController {
         }
     }
 
+
     @GetMapping("/dashboard/stats/trends")
     @ResponseBody
-    public Map<String, Integer> getObstacleTrends(Model model) {
-        try {
-            logger.info("Fetching obstacle trends");
-            model.addAttribute("receiver", receiver);
+    public Map<String, Integer> obstacleTrends(@RequestParam(required = false) Integer receiverId, Model model) {
+        model.addAttribute("receiver", receiver);
+        if (receiverId == null) {
             return obstacleService.getAllObstacleTrends();
-        } catch (Exception e) {
-            logger.error("Error fetching obstacle trends: {}", e.getMessage());
-            throw new RuntimeException("Failed to fetch obstacle trends");
         }
+        return obstacleService.getObstacleTrendsForUser(receiverId);
     }
+
+
 
     @GetMapping("/dashboard/report")
     public String getCombinedAnalysis(Model model) {
@@ -192,15 +193,36 @@ public class DashboardController {
         // Get logged-in caregiver
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication == null || !authentication.isAuthenticated() || "anonymousUser".equals(authentication.getName())) {
+            logger.warn("Unauthorized access attempt to /dashboard/report");
             return "redirect:/login";
         }
 
-        CareGiver caregiver = (CareGiver) userService.findByUsername(authentication.getName());
-        int careGiverId = caregiver.getId();
+        String username = authentication.getName();
+        CareGiver caregiver = (CareGiver) userService.findByUsername(username);
 
-        // Fetch data
-        Map<String, Object> obstacleData = obstacleAnalysisService.getObstacleReport(careGiverId);
-        Map<String, Object> correlationData = obstacleAnalysisService.getCorrelationAnalysis(careGiverId);
+        if (caregiver == null) {
+            logger.error("No caregiver found for username: {}", username);
+            return "redirect:/login"; // Or show a custom error page
+        }
+
+        int careGiverId = caregiver.getId();
+        logger.info("Fetching analysis data for CareGiver ID: {}", careGiverId);
+
+        // Safe default maps in case service calls fail
+        Map<String, Object> obstacleData = Collections.emptyMap();
+        Map<String, Object> correlationData = Collections.emptyMap();
+
+        try {
+            obstacleData = obstacleAnalysisService.getObstacleReport(careGiverId);
+        } catch (Exception e) {
+            logger.error("Failed to fetch obstacle report for CareGiver ID: {}", careGiverId, e);
+        }
+
+        try {
+            correlationData = obstacleAnalysisService.getCorrelationAnalysis(careGiverId);
+        } catch (Exception e) {
+            logger.error("Failed to fetch correlation analysis for CareGiver ID: {}", careGiverId, e);
+        }
 
         // Pass data to view
         model.addAttribute("obstacleData", obstacleData);
@@ -209,6 +231,7 @@ public class DashboardController {
 
         return "analysis-report";
     }
+
 
     @GetMapping("/dashboard/emergency")
     public String showEmergency(Model model) {

@@ -3,12 +3,14 @@
 <head>
     <th:block th:replace="~{fragments/heading :: heading (title = 'PathPilot Dashboard')}"/>
     <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="/js/dashboard.js"></script>
 </head>
 <body>
 <div id="emergency-notifications" class="notifications-container"></div>
 <div class="dashboard-container">
     <div th:replace="~{fragments/sidebar :: sidebar(${receiver.id})}"></div>
+
     <main class="content">
         <header>
             <h1>Welcome, <span th:text="${receiver.name}"></span>!</h1>
