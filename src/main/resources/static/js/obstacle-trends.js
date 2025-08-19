@@ -1,5 +1,13 @@
 document.addEventListener("DOMContentLoaded", function () {
-    fetch("/dashboard/stats/trends") // Fetch trends data
+    const receiverIdElement = document.querySelector("input[name='receiverId']");
+    const receiverId = receiverIdElement ? receiverIdElement.value : null;
+
+    let url = "/dashboard/stats/trends";
+    if (receiverId) {
+        url += `?receiverId=${receiverId}`;
+    }
+
+    fetch(url) // Fetch trends data for this receiver
         .then(response => response.json())
         .then(data => {
             updateChart(data);

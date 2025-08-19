@@ -174,17 +174,28 @@ public class DashboardController {
         }
     }
 
+//    @GetMapping("/dashboard/stats/trends")
+//    @ResponseBody
+//    public Map<String, Integer> getObstacleTrends(Model model) {
+//        try {
+//            logger.info("Fetching obstacle trends");
+//            model.addAttribute("receiver", receiver);
+//            return obstacleService.getAllObstacleTrends();
+//        } catch (Exception e) {
+//            logger.error("Error fetching obstacle trends: {}", e.getMessage());
+//            throw new RuntimeException("Failed to fetch obstacle trends");
+//        }
+//    }
+
+
     @GetMapping("/dashboard/stats/trends")
     @ResponseBody
-    public Map<String, Integer> getObstacleTrends(Model model) {
-        try {
-            logger.info("Fetching obstacle trends");
-            model.addAttribute("receiver", receiver);
+    public Map<String, Integer> obstacleTrends(@RequestParam(required = false) Integer receiverId, Model model) {
+        model.addAttribute("receiver", receiver);
+        if (receiverId == null) {
             return obstacleService.getAllObstacleTrends();
-        } catch (Exception e) {
-            logger.error("Error fetching obstacle trends: {}", e.getMessage());
-            throw new RuntimeException("Failed to fetch obstacle trends");
         }
+        return obstacleService.getObstacleTrendsForUser(receiverId);
     }
 
     @GetMapping("/dashboard/report")
