@@ -11,7 +11,15 @@ public class GpsDistanceDto {
     private String serialNumber;
     private boolean startFlag;
     private double distance;
+    private boolean emergencyTrigger;
 
+    public boolean isEmergencyTrigger() {
+        return emergencyTrigger;
+    }
+
+    public void setEmergencyTrigger(boolean emergencyTrigger) {
+        this.emergencyTrigger = emergencyTrigger;
+    }
 
     // Getters and setters
     public double getLatitude() {
@@ -50,7 +58,7 @@ public class GpsDistanceDto {
         return serialNumber;
     }
 
-    public void setSerialNumber(String serialNumber) {
+    public void setSmartStickId(String serialNumber) {
         this.serialNumber = serialNumber;
     }
 

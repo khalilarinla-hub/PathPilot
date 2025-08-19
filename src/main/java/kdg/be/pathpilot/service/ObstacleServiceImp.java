@@ -31,8 +31,7 @@ public class ObstacleServiceImp implements ObstacleService{
 
     public Obstacle addObstacle(double distance, LocalDateTime time, String serialNumber) {
         try {
-            SmartStick smartStick = smartStickRepository.findBySerialNumber(serialNumber)
-                    .orElseThrow(() -> new RuntimeException("SmartSick not found: " + serialNumber));
+            SmartStick smartStick = smartStickRepository.findBySerialNumber(serialNumber).orElseThrow();
 
             Route activeRoute = routeRepository.findActiveRouteByStick(smartStick.getId());
 

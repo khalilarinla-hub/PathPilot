@@ -9,6 +9,7 @@ import org.springframework.data.repository.query.Param;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 public interface GpsLocationRepository extends JpaRepository<GpsData, Integer> {
 
@@ -31,5 +32,8 @@ public interface GpsLocationRepository extends JpaRepository<GpsData, Integer> {
     LIMIT 1
 """)
     GpsData findLatestGpsByCareReceiverId(@Param("receiverId") int receiverId);
+
+
+    Optional<GpsData> findFirstBySmartStickIdOrderByTimeDesc(int smartStickId);
 
 }

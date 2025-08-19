@@ -1,0 +1,112 @@
+/* Emergency Notifications Styles */
+.emergency-notifications-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    width: 400px;
+    max-width: 90vw;
+}
+
+.emergency-alert {
+    margin-bottom: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    border-left: 5px solid #dc3545;
+    border-radius: 8px;
+    overflow: hidden;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.emergency-alert .alert {
+    margin-bottom: 0;
+    border-radius: 0;
+    border: none;
+    padding: 15px;
+}
+
+.emergency-content h5 {
+    margin: 0 0 10px 0;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.emergency-content p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.emergency-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.emergency-actions .btn {
+    font-size: 0.8rem;
+    padding: 4px 8px;
+}
+
+.emergency-actions .acknowledge-btn {
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+
+.emergency-actions .acknowledge-btn:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #000;
+    text-shadow: 0 1px 0 #fff;
+    opacity: .5;
+}
+
+.close:hover {
+    opacity: .75;
+    cursor: pointer;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .emergency-notifications-container {
+        width: 90vw;
+        right: 5vw;
+        left: 5vw;
+    }
+
+    .emergency-content {
+        font-size: 0.8rem;
+    }
+
+    .emergency-actions .btn {
+        font-size: 0.7rem;
+        padding: 3px 6px;
+    }
+}
+
+/* Ensure notifications don't overlap with navbar */
+.navbar-fixed-top + .emergency-notifications-container {
+    top: 70px;
+}

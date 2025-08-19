@@ -6,19 +6,24 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Collection;
 
 public class CustomUserDetails implements UserDetails {
+    private final int id;
     private final String username;
     private final String password;
     private final Collection<? extends GrantedAuthority> authorities;
     private final String fullname;
 
-    public CustomUserDetails(String username, String password, Collection<? extends GrantedAuthority> authorities,
+    public CustomUserDetails(int id, String username, String password, Collection<? extends GrantedAuthority> authorities,
                              String fullname) {
+        this.id = id;
         this.username = username;
         this.password = password;
         this.authorities = authorities;
         this.fullname = fullname;
     }
 
+    public int getId() {
+        return id;
+    }
     public String getFullname() {
         return fullname;
     }
