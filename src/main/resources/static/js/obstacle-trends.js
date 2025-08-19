@@ -34,7 +34,7 @@ function updateChart(data) {
                 datasets: [{
                     label: "Number of Obstacles",
                     data: sortedValues,
-                    backgroundColor: "rgba(255,0,0,0.6)",
+                    backgroundColor:"rgba(0, 0, 139, 0.6)",
                     borderColor: "rgba(75, 192, 192, 1)",
                     borderWidth: 1
                 }]
