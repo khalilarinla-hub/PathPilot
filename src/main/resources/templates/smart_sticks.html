@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css" />
+  <title>SmartSticks</title>
+</head>
+<body>
+<div class="container mt-5">
+  <h2 class="text-center mb-4">SmartSticks</h2>
+  <table class="table table-striped">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Serial Number</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="smartStick : ${smartSticks}">
+      <td th:text="${smartStick.id}"></td>
+      <td th:text="${smartStick.serialNumber}"></td>
+      <td>
+        <form th:action="@{/admin/dashboard/smartsticks/delete/{id}(id=${smartStick.id})}" method="post">
+          <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+        </form>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

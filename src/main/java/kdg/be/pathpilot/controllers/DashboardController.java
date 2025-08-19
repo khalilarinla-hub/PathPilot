@@ -53,6 +53,12 @@ public class DashboardController {
         if (receiver == null) {
             return "error"; // or custom error page
         }
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication != null && authentication.isAuthenticated() && !"anonymousUser".equals(authentication.getName())) {
+            model.addAttribute("loggedUser", authentication.getName());
+        }
+
         model.addAttribute("smartStickId", receiver.getSmartStick().getId());
         model.addAttribute("receiver", receiver);
         return "dashboard";
