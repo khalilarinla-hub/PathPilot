@@ -32,9 +32,10 @@ Accept: application/json
 
 {
   "latitude": 55.225777,
-  "longitude": 5.536567,
-  "time": "2025-08-18T12:13:00",
+  "longitude": 5.533567,
+  "time": "2025-08-19T07:01:00",
   "smartStickId": 1,
-  "startFlag": false,
-  "distance": 20
+  "startFlag": true,
+  "distance": 20,
+  "emergencyTrigger": true
 }

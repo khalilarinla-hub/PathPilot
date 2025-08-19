@@ -6,5 +6,5 @@ import java.util.Optional;
 
 public interface SmartStickRepository extends JpaRepository<SmartStick, Integer> {
     Optional<SmartStick> findBySerialNumber(String serialNumber);
-    SmartStick findById(int id);
+//    SmartStick findById(int id);
 }

@@ -1,5 +1,6 @@
 package kdg.be.pathpilot.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -18,13 +19,25 @@ public class CareReceiver {
 
     @OneToOne
     @JoinColumn(name = "smart_stick_Id")
+    @JsonIgnore
     private SmartStick smartStick;
 
     @ManyToOne
     @JoinColumn(name = "caregiver_id")
     private CareGiver caregiver;
 
+    @OneToMany(mappedBy = "careReceiver", cascade = CascadeType.ALL)
+    private List<EmergencyEvent> emergencyEvents;
+
     public CareReceiver() {
+    }
+
+    public List<EmergencyEvent> getEmergencyEvents() {
+        return emergencyEvents;
+    }
+
+    public void setEmergencyEvents(List<EmergencyEvent> emergencyEvents) {
+        this.emergencyEvents = emergencyEvents;
     }
 
     public SmartStick getSmartStick() {

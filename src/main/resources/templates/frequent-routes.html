@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PathPilot - Map Visualization</title>
+    <th:block th:replace="~{fragments/heading :: heading (title = 'Frequent Routes')}"/>
     <!-- Include Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="/css/dashboard.css">
@@ -11,6 +11,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
+<div id="emergency-notifications" class="notifications-container"></div>
 <div class="dashboard-container">
     <div th:replace="~{fragments/sidebar :: sidebar(${receiver.id})}"></div>
     <main class="content">
@@ -25,5 +26,12 @@
 </div>
 
 <script th:src="@{/js/frequentRoutes.js}"></script>
+<!-- WebSocket Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.5.2/sockjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+
+<!-- Emergency Notifications JS -->
+<script type="module" th:src="@{/js/emergency-notifications.js}"></script>
+
 </body>
 </html>

@@ -31,7 +31,7 @@ public class ObstacleServiceImp implements ObstacleService{
 
     public Obstacle addObstacle(double distance, LocalDateTime time, int smartStickId) {
         try {
-            SmartStick smartStick = smartStickRepository.findById(smartStickId);
+            SmartStick smartStick = smartStickRepository.findById(smartStickId).orElseThrow();
 
             Route activeRoute = routeRepository.findActiveRouteByStick(smartStickId);
 

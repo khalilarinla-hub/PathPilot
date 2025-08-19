@@ -31,6 +31,7 @@ public class CustomUserDetailsService implements UserDetailsService {
                 throw new UsernameNotFoundException("User with username " + username + " not found");
             }
             return new CustomUserDetails(
+                    user.getId(),
                     user.getUsername(),
                     user.getPassword(),
                     authorities(user),
