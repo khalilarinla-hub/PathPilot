@@ -3,6 +3,7 @@ package kdg.be.pathpilot.controllers;
 
 import kdg.be.pathpilot.domain.EmergencyEvent;
 import kdg.be.pathpilot.domain.Obstacle;
+import kdg.be.pathpilot.domain.SmartStick;
 import kdg.be.pathpilot.dto.GpsDistanceDto;
 import kdg.be.pathpilot.service.EmergencyService;
 import kdg.be.pathpilot.service.LocationServiceImp;
@@ -29,13 +30,14 @@ public class ObstacleController {
     public ResponseEntity<String> addGpsDistanceData(@RequestBody GpsDistanceDto data) {
         if (data != null) {
             // Save location and obstacle data
-            locationService.addGpsData(data.getLatitude(), data.getLongitude(), data.getTime(), data.getSmartStickId(), data.isStartFlag());
-            obstacleService.addObstacle(data.getDistance(), data.getTime(), data.getSmartStickId());
+            locationService.addGpsData(data.getLatitude(), data.getLongitude(), data.getTime(), data.getSerialNumber(), data.isStartFlag());
+            obstacleService.addObstacle(data.getDistance(), data.getTime(), data.getSerialNumber());
 
             // Check if this is an emergency trigger
             if (data.isEmergencyTrigger()) {
                 try {
-                    EmergencyEvent emergency = emergencyService.createEmergencyFromLatestGps(data.getSmartStickId());
+                    int stickId = emergencyService.getStickBySerialNum(data.getSerialNumber()).getId();
+                    EmergencyEvent emergency = emergencyService.createEmergencyFromLatestGps(stickId);
                     System.out.println("Emergency created: " + emergency.getId());
                 } catch (Exception e) {
                     System.err.println("Failed to create emergency event: " + e.getMessage());

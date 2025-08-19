@@ -29,7 +29,7 @@ public class MovementTrendsController {
         if (gpsData != null) {
             try {
                 logger.info("Received GPS data: {}", gpsData);
-                locationService.addGpsData(gpsData.getLatitude(), gpsData.getLongitude(), gpsData.getTime(), gpsData.getSmartStickId(), gpsData.isStart());
+                locationService.addGpsData(gpsData.getLatitude(), gpsData.getLongitude(), gpsData.getTime(), gpsData.getSerialNumber(), gpsData.isStart());
                 return ResponseEntity.ok("Location received");
             } catch (Exception e) {
                 logger.error("Error processing GPS data: {}", e.getMessage());

@@ -6,7 +6,7 @@ public class GpsRequestData {
     private double latitude;
     private double longitude;
     private LocalDateTime time;
-    private int smartStickId;
+    private String serialNumber;
     private boolean start;
 
     public double getLatitude() {
@@ -33,12 +33,12 @@ public class GpsRequestData {
         this.time = time;
     }
 
-    public int getSmartStickId() {
-        return smartStickId;
+    public String getSerialNumber() {
+        return serialNumber;
     }
 
     public void setSmartStickId(int smartStickId) {
-        this.smartStickId = smartStickId;
+        this.serialNumber = serialNumber;
     }
 
     public boolean isStart() {

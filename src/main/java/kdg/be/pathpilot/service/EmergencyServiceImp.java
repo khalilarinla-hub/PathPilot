@@ -35,6 +35,12 @@ public class EmergencyServiceImp implements EmergencyService{
         this.messagingTemplate = messagingTemplate;
     }
 
+    @Override
+    public SmartStick getStickBySerialNum(String serialNumber){
+        SmartStick stick = smartStickRepository.findBySerialNumber(serialNumber)
+        .orElseThrow(() -> new IllegalArgumentException("SmartStick not found: " + serialNumber));
+        return stick;
+    }
 
     @Transactional
     @Override

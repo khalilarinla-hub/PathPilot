@@ -45,9 +45,10 @@ public class LocationServiceImp implements LocationService {
     }*/
 
     @Override
-    public GpsData addGpsData(double latitude, double longitude, LocalDateTime timeStamp, int smartStickId, boolean startFlag) {
-        var smartStick = smartStickRepository.findById(smartStickId).orElseThrow();
-        var activeRoute = routeRepository.findActiveRouteByStick(smartStickId);
+    public GpsData addGpsData(double latitude, double longitude, LocalDateTime timeStamp, String serialNumber, boolean startFlag) {
+        var smartStick = smartStickRepository.findBySerialNumber(serialNumber).orElseThrow();
+        int stickId = smartStick.getId();
+        var activeRoute = routeRepository.findActiveRouteByStick(stickId);
 
         if (startFlag && activeRoute == null) {
             activeRoute = new Route();
