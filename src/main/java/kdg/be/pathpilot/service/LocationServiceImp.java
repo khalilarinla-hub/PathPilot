@@ -47,10 +47,14 @@ public class LocationServiceImp implements LocationService {
 
     @Override
     public GpsData addGpsData(double latitude, double longitude, LocalDateTime timeStamp, String serialNumber, boolean startFlag) {
-        var smartStick = smartStickRepository.findBySerialNumber(serialNumber).orElseThrow();
-        int stickId = smartStick.getId();
-        var activeRoute = routeRepository.findActiveRouteByStick(stickId);
+        // Find the SmartStick by serial number
+        SmartStick smartStick = smartStickRepository.findBySerialNumber(serialNumber)
+                .orElseThrow(() -> new RuntimeException("SmartStick not found"));
 
+        // Check for an active route
+        Route activeRoute = routeRepository.findActiveRouteByStick(smartStick.getId());
+
+        // Create a new route if the startFlag is true and no active route exists
         if (startFlag && activeRoute == null) {
             activeRoute = new Route();
             activeRoute.setSmartStick(smartStick);
@@ -58,21 +62,19 @@ public class LocationServiceImp implements LocationService {
             activeRoute.setStartTime(timeStamp);
             activeRoute.setEndTime(null);
             routeRepository.save(activeRoute);
-
-            // Optionally auto-close route if last point was too long ago (e.g. >10 min)
-            if (activeRoute.getEndTime() != null) {
-                activeRoute = null; // session closed, can't add to it
-            }
-
         }
+
+        // Create and populate the GpsData entity
         GpsData gpsData = new GpsData();
         gpsData.setLatitude(latitude);
         gpsData.setLongitude(longitude);
         gpsData.setTime(timeStamp);
         gpsData.setSmartStick(smartStick);
-        gpsData.setRoute(activeRoute); // can be null if no active route
+        gpsData.setRoute(activeRoute); // Can be null if no active route exists
 
+        // Save the GpsData entity to the database
         gpsLocationRepository.save(gpsData);
+
         return gpsData;
     }
 

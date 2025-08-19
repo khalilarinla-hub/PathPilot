@@ -31,11 +31,10 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "latitude": 55.225777,
-  "longitude": 5.533567,
-  "time": "2025-08-19T17:09:00",
+  "latitude": 54.5200,
+  "longitude": 4.4070,
+  "time": "2025-08-20T11:11:12",
+  "distance": 8,
   "serialNumber": "SS-001",
-  "startFlag": true,
-  "distance": 20,
-  "emergencyTrigger": true
+  "startFlag": true
 }

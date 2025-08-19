@@ -29,6 +29,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (data.latitude !== 0 && data.longitude !== 0) {
                 const lat = data.latitude;
                 const lon = data.longitude;
+                const careReceiverName = data.careReceiverName;
 
                 if (!marker) {
                     marker = L.marker([lat, lon]).addTo(map);
@@ -37,7 +38,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
 
                 map.setView([lat, lon], 15);
-                marker.bindPopup(`Lat: ${lat}, Lon: ${lon}, Time: ${data.time}`).openPopup();
+                marker.bindPopup(`Name: ${careReceiverName}<br>Time: ${data.time}`).openPopup();
             }
         } catch (error) {
             console.error("Error fetching location data:", error);
