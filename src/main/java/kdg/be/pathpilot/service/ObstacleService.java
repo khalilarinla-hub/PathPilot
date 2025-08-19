@@ -17,6 +17,9 @@ public interface ObstacleService {
     List<Obstacle> getObstaclesForUserAndDate(int userId,LocalDate date);
     double getLatestDistance();
     double getTotalDistance();
+    Map<String, Integer> getObstacleTrendsForUser(int userId);
+
+
 
 
 }
