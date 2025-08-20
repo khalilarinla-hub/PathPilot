@@ -159,6 +159,12 @@ public class EmergencyServiceImp implements EmergencyService{
                 .toList();
     }
 
+    @Override
+    public List<EmergencyEvent> getAllEmergenciesForCareReceiver(int careReceiverId){
+        return emergencyEventRepository.findAll().stream()
+                .filter(e -> e.getCareReceiver().getId() == careReceiverId &&
+                        e.getCareReceiver().getCaregiver() != null).toList();
+    };
 
 
 }
