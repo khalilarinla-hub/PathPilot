@@ -15,8 +15,8 @@ VALUES ('Adam Heels', 0478345100,'hilda ramstraat', 2, 1),
 INSERT INTO route (smart_stick_id, user_id, start_time, end_time, is_active)
 VALUES (1,1,'2025-01-10 10:00:00+01', '2025-01-10 10:04:10+01', false),
        (1,1,'2025-08-06 10:00:00+01', '2025-08-06 10:16:00+01', false),
-       (1,1,'2025-08-06 12:00:00+01', '2025-08-10 12:16:00+01', true),
-       (2,2,'2025-08-10 10:00:00+01', '2025-08-10 10:10:20+01', true);
+       (1,1,'2025-08-06 12:00:00+01', '2025-08-10 12:16:00+01', false),
+       (2,2,'2025-08-10 10:00:00+01', '2025-08-10 10:10:20+01', false);
 
 -- Insert simulated data
 INSERT INTO gps_data (latitude, longitude, time, route_id, smart_stick_id)
