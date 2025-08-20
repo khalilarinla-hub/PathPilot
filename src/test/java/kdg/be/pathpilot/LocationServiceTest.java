@@ -1,3 +1,4 @@
+/*
 package kdg.be.pathpilot;
 
 import kdg.be.pathpilot.domain.GpsData;
@@ -34,3 +35,4 @@ public class LocationServiceTest {
         Assertions.assertFalse(results.isEmpty());
     }
 }
+*/

@@ -33,7 +33,7 @@ void setup() {
 if(!inKdg){
 ssid = "telenet-C2ABD21";
 password = "Y4uBjdcjp7bz";
-serverUrl = "http://192.168.0.108:8087/api/arduino";
+serverUrl = "http://192.168.0.108:8080/api/arduino";
 
 }else{
 ssid = "KdG-iDev";
