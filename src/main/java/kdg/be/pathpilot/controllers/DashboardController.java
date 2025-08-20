@@ -121,11 +121,6 @@ public class DashboardController {
             logger.info("Accessing heatmap page");
             receiver = careReceiverService.findById(receiverId);
             var matchedGpsData = heatmapService.getMatchedGpsDataForCareReceiver(receiverId);
-            if (matchedGpsData.isEmpty()) {
-                logger.warn("No matched GPS data found");
-            } else {
-                logger.info("Matched GPS data found: {}", matchedGpsData.stream().toList().size());
-            }
             model.addAttribute("receiver", receiver);
             model.addAttribute("latitudeData", matchedGpsData.stream().map(GpsData::getLatitude).toArray(Double[]::new));
             model.addAttribute("longitudeData", matchedGpsData.stream().map(GpsData::getLongitude).toArray(Double[]::new));

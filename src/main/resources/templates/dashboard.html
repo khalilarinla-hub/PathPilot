@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <th:block th:replace="~{fragments/heading :: heading (title = 'PathPilot Dashboard')}"/>
-    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="/js/dashboard.js"></script>
 </head>
@@ -13,31 +13,127 @@
 
     <main class="content">
         <header>
-            <h1>Welcome, <span th:text="${receiver.name}"></span>!</h1>
+            <h1><em> Welcome back, <span th:text="${receiver.caregiver?.name ?: 'Caregiver'}"></span>!</em></h1>
         </header>
 
-        <div id="gps" class="tab-content" style="display: block;">
-            <h2>PathPilot Dashboard</h2>
+        <!-- Warm Welcome Section -->
+        <section class="welcome-section">
+            <div class="welcome-content">
+                <div class="welcome-icon">
+                    <i class="fas fa-hands-helping"></i>
+                </div>
+                <div class="welcome-text">
+                    <h2>Thank you for being an amazing caregiver</h2>
+                    <p>Your dedication and support make a world of difference in <strong th:text="${receiver.name}"></strong>'s daily life. Every step you take to ensure their safety and independence is truly valued.</p>
+                    <p>PathPilot is here to support you in providing the best care possible, giving you peace of mind while empowering your loved one to explore the world with confidence.</p>
+                </div>
+            </div>
+        </section>
 
-        </div>
+        <!-- Dashboard Guide -->
+        <section class="dashboard-guide">
+            <h2>Your Dashboard Overview</h2>
+            <p>Here's what you can explore to stay connected with <span th:text="${receiver.name}"></span>:</p>
 
+            <div class="guide-cards">
+                <div class="guide-card">
+                    <div class="guide-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="guide-content">
+                        <h3>Live GPS Tracking</h3>
+                        <p>See real-time location and follow their current walk. Know exactly where they are at any moment.</p>
+                        <a th:href="@{/dashboard/map(receiverId=${receiver.id})}" class="guide-link">Go to GPS Tracking</a>
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <div class="guide-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="guide-content">
+                        <h3>Detailed Statistics</h3>
+                        <p>Comprehensive data on obstacles encountered, walking distance, and overall activity metrics for better insights.</p>
+                        <a th:href="@{/dashboard/stats(receiverId=${receiver.id})}" class="guide-link">View Statistics</a>
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <div class="guide-icon">
+                        <i class="fas fa-walking"></i>
+                    </div>
+                    <div class="guide-content">
+                        <h3>Movement Trends</h3>
+                        <p>Track walking patterns, duration, and activity levels over time. Spot changes in routine that might need attention.</p>
+                        <a th:href="@{/dashboard/movement-trends(receiverId=${receiver.id})}" class="guide-link">Explore Trends</a>
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <div class="guide-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="guide-content">
+                        <h3>Heat Map</h3>
+                        <p>Visualize frequently visited areas and popular walking routes. Identify their comfort zones and preferred paths.</p>
+                        <a th:href="@{/dashboard/heatmap(receiverId=${receiver.id})}" class="guide-link">View Heat Map</a>
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <div class="guide-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="guide-content">
+                        <h3>Frequent Routes</h3>
+                        <p>Discover their most traveled paths and favorite destinations. Perfect for understanding their daily routines.</p>
+                        <a th:href="@{/dashboard/frequent-routes(receiverId=${receiver.id})}" class="guide-link">See Routes</a>
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <div class="guide-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="guide-content">
+                        <h3>Emergency Alerts</h3>
+                        <p>Stay informed about any safety concerns or emergency situations. Receive instant notifications when help is needed.</p>
+                        <a href="#" class="guide-link">Check Alerts</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Encouragement Section -->
+        <section class="encouragement-section">
+            <div class="encouragement-content">
+                <div class="encouragement-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="encouragement-text">
+                    <h3>You're making a difference every day</h3>
+                    <p>Your care and attention help create a safer, more confident world for <span th:text="${receiver.name}"></span>. Keep up the wonderful work - you're not just a caregiver, you're a hero in their journey toward independence.</p>
+                </div>
+            </div>
+        </section>
 
         <!-- Suggestions Section -->
         <div class="suggestions">
-            <h3>Suggestions for You</h3>
+            <h3><i class="fas fa-lightbulb"></i> Helpful Tips</h3>
             <ul>
-                <li>Explore the downtown area to add new points to your heat map!</li>
-                <li>Check your movement trends for this month.</li>
+                <li>Use the heat map to identify safe areas for future walks</li>
+                <li>Review new routes they've taken to better understand their expanding confidence</li>
+                <li>Check out the Analytics page to get more insight...</li>
             </ul>
         </div>
 
+        <!-- WebSocket Libraries -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.5.2/sockjs.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
 
-<!-- WebSocket Libraries -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.5.2/sockjs.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
-
-<!-- Emergency Notifications JS -->
-<script type="module" th:src="@{/js/emergency-notifications.js}"></script>
-
+        <!-- Emergency Notifications JS -->
+        <script type="module" th:src="@{/js/emergency-notifications.js}"></script>
+    </main>
+</div>
 </body>
 </html>

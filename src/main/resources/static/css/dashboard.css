@@ -1,5 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
+
+
 body {
-    font-family: Arial, sans-serif;
+    font-family: "Lato", sans-serif;
+    font-weight: 400;
     margin: 0;
     padding: 0;
     background-color: #f4f4f9;
@@ -19,12 +23,6 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-}
-
-
-.sidebar ul li a i {
-    font-size: 2em; /
-    margin: 1rem;
 }
 
 .sidebar h2 {
@@ -53,7 +51,11 @@ body {
 }
 
 .sidebar ul li a i {
-    margin-right: 10px;
+    /*padding: 11px 0;*/
+    padding-right: 11px;
+    font-size: 1em;
+    margin: 11px 0;
+    color: white;
 }
 
 .sidebar ul li a:hover {
@@ -192,5 +194,192 @@ canvas {
 }
 
 .tab-content h2 {
+    color: #333;
+}
+
+
+/* Welcome Section */
+.welcome-section {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.welcome-content {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.welcome-icon {
+    font-size: 3rem;
+    color: #1976d2;
+    flex-shrink: 0;
+}
+
+.welcome-text h2 {
+    color: #1976d2;
+    margin-bottom: 15px;
+}
+
+.welcome-text p {
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+/* Dashboard Guide */
+.dashboard-guide {
+    margin-bottom: 30px;
+}
+
+.dashboard-guide h2 {
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.dashboard-guide > p {
+    color: #666;
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+}
+
+.guide-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 10px;
+}
+
+.guide-card {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.guide-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.guide-icon {
+    font-size: 2rem;
+    color: #1976d2;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.guide-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.guide-content h3 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.guide-content p {
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    flex: 1;
+}
+
+.guide-link {
+    color: #1976d2;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    margin-top: auto;
+}
+
+.guide-link:hover {
+    text-decoration: underline;
+}
+
+/* Make sure the last row is properly spaced even if it doesn't have 3 cards */
+.guide-cards::after {
+    content: '';
+    display: block;
+    grid-column: 1 / -1;
+}
+
+/* Encouragement Section */
+.encouragement-section {
+    background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.encouragement-content {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.encouragement-icon {
+    font-size: 2.5rem;
+    color: #7b1fa2;
+    flex-shrink: 0;
+}
+
+.encouragement-text h3 {
+    color: #7b1fa2;
+    margin-bottom: 15px;
+}
+
+.encouragement-text p {
+    color: #333;
+    line-height: 1.6;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .welcome-content, .encouragement-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .guide-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section, .encouragement-section {
+        padding: 20px;
+    }
+}
+
+/* Suggestions Section Styling */
+.suggestions {
+    background: #fff8e1;
+    border-radius: 10px;
+    padding: 25px;
+    border-left: 4px solid #ffc107;
+}
+
+.suggestions h3 {
+    color: #ff9800;
+    margin-top: 0;
+}
+
+.suggestions ul {
+    margin: 15px 0;
+}
+
+.suggestions li {
+    margin-bottom: 10px;
     color: #333;
 }

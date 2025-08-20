@@ -15,7 +15,7 @@ import javax.servlet.http.HttpServletRequest;
 @ControllerAdvice
 public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
-    public Object handleException(Exception ex, Model model, HttpServletRequest request) {
+    public Object handleException(Exception ex, HttpServletRequest request) {
         if (request.getRequestURI().startsWith("/api")) {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(new ErrorDto(ex.getMessage()));
     }
