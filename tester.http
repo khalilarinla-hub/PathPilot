@@ -33,8 +33,9 @@ Accept: application/json
 {
   "latitude": 54.5200,
   "longitude": 4.4070,
-  "time": "2025-08-20T11:11:12",
+  "time": "2025-08-20T12:12:12",
   "distance": 8,
   "serialNumber": "SS-001",
-  "startFlag": true
+  "startFlag": true,
+  "emergencyTrigger": true
 }

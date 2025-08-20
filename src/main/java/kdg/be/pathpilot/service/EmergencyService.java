@@ -13,5 +13,7 @@ public interface EmergencyService {
 
     SmartStick getStickBySerialNum(String serialNumber);
 
+    List<EmergencyEvent> getAllEmergenciesForCareReceiver(int careReceiverId);
+
 
 }

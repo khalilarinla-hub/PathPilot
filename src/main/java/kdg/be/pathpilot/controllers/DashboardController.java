@@ -2,6 +2,7 @@ package kdg.be.pathpilot.controllers;
 
 
 import kdg.be.pathpilot.domain.CareReceiver;
+import kdg.be.pathpilot.domain.EmergencyEvent;
 import kdg.be.pathpilot.domain.GpsData;
 
 import kdg.be.pathpilot.domain.CareGiver;
@@ -20,6 +21,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 
 @Controller
@@ -30,6 +32,9 @@ public class DashboardController {
 
     @Autowired
     private CareReceiverService careReceiverService;
+
+    @Autowired
+    private EmergencyService emergencyService;
 
     @Autowired
     private LocationService locationService;
@@ -62,6 +67,16 @@ public class DashboardController {
         model.addAttribute("smartStickId", receiver.getSmartStick().getId());
         model.addAttribute("receiver", receiver);
         return "dashboard";
+    }
+
+    @GetMapping("/dashboard/emergency-events")
+    public String getEmergencyEvents(@RequestParam("receiverId") int receiverId, Model model){
+        CareReceiver receiver = careReceiverService.findById(receiverId);
+        List<EmergencyEvent> emList = emergencyService.getAllEmergenciesForCareReceiver(receiverId);
+        model.addAttribute("emergencyList", emList);
+        model.addAttribute("receiver", receiver);
+        return "emergency_events";
+
     }
 
     @GetMapping("/caregiver")

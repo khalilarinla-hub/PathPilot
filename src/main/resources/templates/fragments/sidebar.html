@@ -39,12 +39,16 @@
       </a>
     </li>
     <li>
-      <a th:href="@{/caregiver}">
-        <i class="fas fa-user-nurse"></i> Select CareReceiver
+      <a th:href="@{/dashboard/emergency-events(receiverId=${receiverId})}">
+        <i class="fas fa-bell"></i> Emergency Events
       </a>
     </li>
+  <li>
+    <a th:href="@{/caregiver}">
+      <i class="fas fa-user-nurse"></i> Select CareReceiver
+    </a>
+  </li>
   </ul>
-
   <!-- Logout Section -->
   <ul class="logout">
     <li>

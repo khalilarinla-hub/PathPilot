@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css" />
+    <th:block th:replace="~{fragments/heading :: heading (title = 'Emergency Events')}"/>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div id="emergency-notifications" class="notifications-container"></div>
+<div class="dashboard-container">
+    <div th:replace="~{fragments/sidebar :: sidebar(${receiver.id})}"></div>
+    <main class="content">
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Emergency Events</h2>
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Time</th>
+            <th>Latitude</th>
+            <th>Longitude</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="em : ${emergencyList}">
+            <td th:text="${em.id}"></td>
+            <td th:text="${#temporals.format(em.time, 'yyyy-MM-dd HH:mm:ss')}"></td>
+            <td th:text="${em.gpsData?.latitude} ?: 'N/A'"></td>
+            <td th:text="${em.gpsData?.longitude} ?: 'N/A'"></td>
+            <td>
+                <span th:if="${em.active}" class="badge bg-danger">Active</span>
+                <span th:unless="${em.active}" class="badge bg-secondary">Resolved</span>
+            </td>
+            <td>
+                <form th:if="${em.active}" th:action="@{/api/emergencies/{id}/resolve(id=${em.id})}" method="post">
+                    <button type="submit" class="btn btn-success btn-sm">Resolve</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <div th:if="${emergencyList.isEmpty()}" class="alert alert-info">
+        No emergency events found for this care receiver.
+    </div>
+</div>
+
+    </main></div>
+        <!-- WebSocket Libraries -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.5.2/sockjs.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+
+        <!-- Emergency Notifications JS -->
+        <script type="module" th:src="@{/js/emergency-notifications.js}"></script>
+
+</body>
+</html>
